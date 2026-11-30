@@ -1,6 +1,7 @@
 import Neoplatonic.LTR.QFTLatticeDomainResidual
 import Neoplatonic.LTR.QFTLatticeSchur
 import Neoplatonic.LTR.Reconstruction
+import Neoplatonic.LTR.ProofMutationInvariance
 import Neoplatonic.LTR.GoalQuotientAliasing
 import Neoplatonic.LTR.UniqueGamesFinite
 import Neoplatonic.LTR.MorphospaceSemiconjugacy
@@ -2388,3 +2389,10 @@ open Neoplatonic.LTR
 #print axioms Neoplatonic.LTR.sixMatrix_fullExchange_exists_rightFactor
 #print axioms Neoplatonic.LTR.sixMatrix_rightFactor_sandwich_zero_forces_corner_zero
 #print axioms Neoplatonic.LTR.sixMatrix_fullRankExchange_sandwich_zero_forces_corner_zero
+
+-- PM-01: Audit binder invariance and specification mutations.
+#print axioms Neoplatonic.LTR.proofMutation_forallAlphaEq
+#print axioms Neoplatonic.LTR.proofMutation_nestedAlphaEq
+#print axioms Neoplatonic.LTR.proofMutation_lookupPrefixRenamed
+#print axioms Neoplatonic.LTR.proofMutation_quantifierSwapRefuted
+#print axioms Neoplatonic.LTR.proofMutation_captureRefuted
