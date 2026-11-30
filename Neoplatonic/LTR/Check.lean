@@ -1,3 +1,5 @@
+import Neoplatonic.LTR.QFTLatticeDomainResidual
+import Neoplatonic.LTR.QFTLatticeSchur
 import Neoplatonic.LTR.Reconstruction
 import Neoplatonic.LTR.ProofMutationInvariance
 import Neoplatonic.LTR.GoalQuotientAliasing
@@ -44,6 +46,203 @@ import Neoplatonic.LTR.BooleanCubeCapacity
 import Neoplatonic.LTR.BooleanCubeHamming
 import Neoplatonic.LTR.BooleanCubeUnitPairs
 import Neoplatonic.LTR.BooleanCubeConnesDistance
+import Neoplatonic.LTR.BooleanCubeExactDualSupremum
+import Neoplatonic.LTR.TwoDirectionContractions
+import Neoplatonic.LTR.TwoDirectionExtremalEigenspaces
+import Neoplatonic.LTR.IdempotentGradingPairing
+import Neoplatonic.LTR.TwoDirectionTraceZero
+import Neoplatonic.LTR.TwoBitSquareSupport
+import Neoplatonic.LTR.ScalarFibreNonzeroComposition
+import Neoplatonic.LTR.FiveDimensionalSpectralResidual
+import Neoplatonic.LTR.FiveDimensionalOrthonormalExtension
+import Neoplatonic.LTR.FiveDimensionalSignedVectors
+import Neoplatonic.LTR.FiveDimensionalNormExtremal
+import Neoplatonic.LTR.FiveDimensionalGradedZeroProduct
+import Neoplatonic.LTR.TwoDirectionResidualReduction
+import Neoplatonic.LTR.TwoDirectionResidualSubmodule
+import Neoplatonic.LTR.TwoDirectionResidualCompression
+import Neoplatonic.LTR.TwoDimensionalPauliResidual
+import Neoplatonic.LTR.OrthogonalTraceDecomposition
+import Neoplatonic.LTR.EigenquartetTrace
+import Neoplatonic.LTR.SignedResidualTraceZero
+import Neoplatonic.LTR.SixDimensionalResidualPauli
+import Neoplatonic.LTR.SixDimensionalResidualQuadratics
+import Neoplatonic.LTR.TwoDimensionalPauliOperatorNorm
+import Neoplatonic.LTR.ResidualIsometricConjugation
+import Neoplatonic.LTR.TwoDimensionalCstarMatrixTransport
+import Neoplatonic.LTR.ResidualMatrixIdentification
+import Neoplatonic.LTR.SixDimensionalPauliNecessaryBounds
+import Neoplatonic.LTR.SixDimensionalRealPauliGram
+import Neoplatonic.LTR.TwoDimensionalRealPauliVectors
+import Neoplatonic.LTR.SixDimensionalTruePauliBounds
+import Neoplatonic.LTR.TwoDirectionQuartetExistence
+import Neoplatonic.LTR.SixDimensionalResidualCounterexample
+import Neoplatonic.LTR.FiveFibreSquareProducts
+import Neoplatonic.LTR.FiveFibreHermitianSupport
+import Neoplatonic.LTR.FiveFibreIsolatedVertex
+import Neoplatonic.LTR.FiveFibreConnesDualObstruction
+import Neoplatonic.LTR.FiveFibreCoordinateSpectralFacts
+import Neoplatonic.LTR.FiveFibreCanonicalNoGo
+import Neoplatonic.LTR.FiveFibreFaithfulLabels
+import Neoplatonic.LTR.SixSevenFibrePatterns
+import Neoplatonic.LTR.SixDimensionalTruthFibreBranching
+import Neoplatonic.LTR.SixDimensionalLabelledCommutators
+import Neoplatonic.LTR.SixDimensionalMixedTraceBridge
+import Neoplatonic.LTR.SixDimensionalLabelledExtremalSystem
+import Neoplatonic.LTR.SixDimensionalLabelledWitnesses
+import Neoplatonic.LTR.SixDimensionalLabelledPauliBridge
+import Neoplatonic.LTR.SixDimensionalExactHammingAttainment
+import Neoplatonic.LTR.SixDimensionalOppositeCornerTrace
+import Neoplatonic.LTR.SixDimensionalOppositeCornerPauliBudget
+import Neoplatonic.LTR.SixDimensionalOppositeCornerEntryBound
+import Neoplatonic.LTR.SixDimensionalOppositeFibreBlockNorm
+import Neoplatonic.LTR.SixDimensionalTruthBlockColumnEnergy
+import Neoplatonic.LTR.SixDimensionalTruthBlockHermitianEnergy
+import Neoplatonic.LTR.SixDimensionalOppositeEnergyPatterns
+import Neoplatonic.LTR.SixDimensionalOppositeBlockTraceIdentity
+import Neoplatonic.LTR.SixDimensionalPauliOppositeEnergyRegions
+import Neoplatonic.LTR.SixDimensionalExactHammingPauliSaturation
+import Neoplatonic.LTR.SixDimensionalZeroEnergyBlocks
+import Neoplatonic.LTR.SixDimensionalSaturatedRankOneBlocks
+import Neoplatonic.LTR.SixDimensionalResidualPauliHalfSatEquality
+import Neoplatonic.LTR.SixDimensionalExactHammingResidualWitnessExtinction
+import Neoplatonic.LTR.SixDimensionalOppositeBlockSignSelection
+import Neoplatonic.LTR.SixDimensionalResidualPauliInvolution
+import Neoplatonic.LTR.SixDimensionalExactHammingResidualInvolution
+import Neoplatonic.LTR.SixDimensionalHilbertResidualInvolution
+import Neoplatonic.LTR.SixDimensionalResidualScalarSquareLift
+import Neoplatonic.LTR.SixDimensionalAmbientPauliDefectNorm
+import Neoplatonic.LTR.SixDimensionalRealPauliDefectLeakage
+import Neoplatonic.LTR.SixDimensionalSignedBitFlipTransport
+import Neoplatonic.LTR.SixDimensionalNegativeNearHalfDefect
+import Neoplatonic.LTR.SixDimensionalNegativeNearHalfLeakage
+import Neoplatonic.LTR.SixDimensionalAmbientSignedInvolution
+import Neoplatonic.LTR.SixDimensionalExactHammingAmbientInvolution
+import Neoplatonic.LTR.SixDimensionalNeutralTraceDecomposition
+import Neoplatonic.LTR.SixDimensionalSignedWitnessCornerWeights
+import Neoplatonic.LTR.SixDimensionalSignedWitnessTraceEnergy
+import Neoplatonic.LTR.SixDimensionalSaturatedFibreClassification
+import Neoplatonic.LTR.SixDimensionalUnconditionalSaturationCases
+import Neoplatonic.LTR.SixDimensionalNeutralCornerTripotence
+import Neoplatonic.LTR.SixDimensionalSignedCornerTripotence
+import Neoplatonic.LTR.SixDimensionalZeroNeutralBlockEquations
+import Neoplatonic.LTR.SixDimensionalSignedWitnessPartialIsometry
+import Neoplatonic.LTR.SixDimensionalCornerSpectralRank
+import Neoplatonic.LTR.SixDimensionalSignedCornerRankTwo
+import Neoplatonic.LTR.SixDimensionalCornerComplementaryProjections
+import Neoplatonic.LTR.SixDimensionalSignedCornerComplementaryProjections
+import Neoplatonic.LTR.SixDimensionalOppositeDoubleUnitaryObstruction
+import Neoplatonic.LTR.SixDimensionalOppositeDoubleCanonicalSquares
+import Neoplatonic.LTR.SixDimensionalOppositeDoubleCanonicalNormObstruction
+import Neoplatonic.LTR.SixDimensionalOppositeDoubleRankOne
+import Neoplatonic.LTR.SixDimensionalSignedOppositeRankOne
+import Neoplatonic.LTR.SixDimensionalSignedOppositeRankOneMinus
+import Neoplatonic.LTR.SixDimensionalSignedOppositeMinors
+import Neoplatonic.LTR.SixDimensionalSignedOppositeGram
+import Neoplatonic.LTR.SixDimensionalSingletonInputGramScalar
+import Neoplatonic.LTR.SixDimensionalTransitionGramPositivity
+import Neoplatonic.LTR.SixDimensionalActualTransitionHalfEnergy
+import Neoplatonic.LTR.SixDimensionalOppositeFibreProjectionDefect
+import Neoplatonic.LTR.SixDimensionalSingletonOppositeExhaustion
+import Neoplatonic.LTR.SixDimensionalSingletonNeutralRowExtinction
+import Neoplatonic.LTR.SixDimensionalSingleton11NeutralRowExtinction
+import Neoplatonic.LTR.SixDimensionalSignedOppositeGramCornerBridge
+import Neoplatonic.LTR.SixDimensionalTriple03SeparatingProbe
+import Neoplatonic.LTR.SixDimensionalTriple03ProbeHammingNoGo
+import Neoplatonic.LTR.SixDimensionalTriple11ProbeHammingNoGo
+import Neoplatonic.LTR.SixDimensionalSaturated03Singleton11NoGo
+import Neoplatonic.LTR.SixDimensionalTruthRelabelSaturation
+import Neoplatonic.LTR.SixDimensionalSaturated03Singleton00NoGo
+import Neoplatonic.LTR.SixDimensionalSignedNeutralExchangeDefect
+import Neoplatonic.LTR.SixDimensionalOffDiagonalNeutralEdgeOrthogonality
+import Neoplatonic.LTR.SixDimensionalApproximateNeutralEdgeOrthogonality
+import Neoplatonic.LTR.SixDimensionalActualNearHalfNeutralEdgeLeakage
+import Neoplatonic.LTR.SixDimensionalActualCornerOffDiagonal
+import Neoplatonic.LTR.SixDimensionalActualNeutralEdgeOrthogonality
+import Neoplatonic.LTR.SixDimensionalNeutralEdgeOriginalBridge
+import Neoplatonic.LTR.SixDimensionalActualNeutralEdgeIdentification
+import Neoplatonic.LTR.SixDimensionalSaturatedHalfCornerNorm
+import Neoplatonic.LTR.SixDimensionalSignedCornerTrueEdge
+import Neoplatonic.LTR.SixDimensionalBistochasticThreeEdgeNoGo
+import Neoplatonic.LTR.SixDimensionalSaturated03ActualNormNoGo
+import Neoplatonic.LTR.SixDimensionalBothSignedSaturationNoGo
+import Neoplatonic.LTR.SixDimensionalPositiveMaxImbalanceNoGo
+import Neoplatonic.LTR.SixDimensionalStrictPauliImbalance
+import Neoplatonic.LTR.SixDimensionalNearSaturatedPauliStability
+import Neoplatonic.LTR.SixDimensionalActualNearPauliStability
+import Neoplatonic.LTR.SixDimensionalNearSignedDefect
+import Neoplatonic.LTR.SixDimensionalNonSaturatedCornerDefect
+import Neoplatonic.LTR.SixDimensionalDefectCompressionNorm
+import Neoplatonic.LTR.SixDimensionalResidualDefectProjection
+import Neoplatonic.LTR.SixDimensionalOrthogonalHermitianNormGate
+import Neoplatonic.LTR.SixDimensionalPerturbedThreeChannelNorm
+import Neoplatonic.LTR.SixDimensionalPerturbedFourChannelNorm
+import Neoplatonic.LTR.SixDimensionalSignedCoordinateThreeEdges
+import Neoplatonic.LTR.SixDimensionalNonsaturatedCoordinateFourEdges
+import Neoplatonic.LTR.SixDimensionalFourthEdgeHermitian
+import Neoplatonic.LTR.SixDimensionalUniformHalfCornerBound
+import Neoplatonic.LTR.SixDimensionalNearPositiveSingletonEnergy
+import Neoplatonic.LTR.SixDimensionalSingletonOppositeNeutralEdgeEnergy
+import Neoplatonic.LTR.SixDimensionalPositiveNearHalfFourthEdgeBudget
+import Neoplatonic.LTR.SixDimensionalNearHalfTraceRigidity
+import Neoplatonic.LTR.SixDimensionalNearHalfNeutralSingletons
+import Neoplatonic.LTR.SixDimensionalApproxBistochasticFourChannelGate
+import Neoplatonic.LTR.SixDimensionalNearHalfTransitionGramBudget
+import Neoplatonic.LTR.SixDimensionalNearHalfActualBistochasticBudgets
+import Neoplatonic.LTR.SixDimensionalRationalNearHalfFourChannelGate
+import Neoplatonic.LTR.SixDimensionalPositiveNearHalfOppositeDoubleNoGo
+import Neoplatonic.LTR.SixDimensionalNearHalfSingletonRowBudget
+import Neoplatonic.LTR.SixDimensionalSingletonOutputProbeBridge
+import Neoplatonic.LTR.SixDimensionalNearHalfSingleton00ProbeNoGo
+import Neoplatonic.LTR.SixDimensionalUniformSignedPauliMargin
+import Neoplatonic.LTR.SixDimensionalPositiveDefectDiagonal
+import Neoplatonic.LTR.SixDimensionalSharpenedNearHalfEnergy
+import Neoplatonic.LTR.SixDimensionalOverneutralSignedRank
+import Neoplatonic.LTR.SixDimensionalOverneutralResidualDefect
+import Neoplatonic.LTR.SixDimensionalAmbientResidualRankTransport
+import Neoplatonic.LTR.SixDimensionalActualResidualRankPauliZero
+import Neoplatonic.LTR.SixDimensionalActualMinusResidualRankZero
+import Neoplatonic.LTR.SixDimensionalOverneutralPauliSign
+import Neoplatonic.LTR.SixDimensionalOppositePauliSignChambers
+import Neoplatonic.LTR.SixDimensionalOverneutralPauliGramEquality
+import Neoplatonic.LTR.SixDimensionalOverneutralExchangeRank
+import Neoplatonic.LTR.SixDimensionalOverneutralQuartetFullRank
+import Neoplatonic.LTR.SixDimensionalFullExchangeSandwichCancellation
+import Neoplatonic.LTR.SixDimensionalOverneutralResidualMatrixZero
+import Neoplatonic.LTR.SixDimensionalOverneutralMinusCubic
+import Neoplatonic.LTR.SixDimensionalSingletonInputOperatorNorm
+import Neoplatonic.LTR.SixDimensionalSingletonNeutralEdgeEnergy
+import Neoplatonic.LTR.SixDimensionalNeutralUndirectedEdgeNorm
+import Neoplatonic.LTR.SixDimensionalSaturated03TwoDefectChannels
+import Neoplatonic.LTR.SixDimensionalSaturated03TransitionTrace
+import Neoplatonic.LTR.SixDimensionalSignedFibreNeutralGram
+import Neoplatonic.LTR.SixDimensionalSignedNeutralGramCross
+import Neoplatonic.LTR.FiveFibreFourTruthDual
+import Neoplatonic.LTR.FiveFibreChartPermutation
+import Neoplatonic.LTR.FiveFibrePermutationNorm
+import Neoplatonic.LTR.FiveFibreLabelledConnesDistance
+import Neoplatonic.LTR.FiveFibreLabelledMetricTransport
+import Neoplatonic.LTR.FiveFibreFaithfulDiagonalNoGo
+import Neoplatonic.LTR.FiveFibreUnitaryTransport
+import Neoplatonic.LTR.FiveFibreAtomicJointSpectrum
+import Neoplatonic.LTR.FiveFibreAtomicRangeDecomposition
+import Neoplatonic.LTR.FiveFibreAtomicBasisLabels
+import Neoplatonic.LTR.FiveFibreAtomicUnitary
+import Neoplatonic.LTR.FiveFibreAtomicConjugacy
+import Neoplatonic.LTR.FiveFibreAtomicConnesNoGo
+import Neoplatonic.LTR.FiveFibreFaithfulStarRepresentation
+import Neoplatonic.LTR.FiveFibreTruthTranslations
+import Neoplatonic.LTR.FiveFibreCanonicalPermutation
+import Neoplatonic.LTR.FiveFibreSquareOrientations
+import Neoplatonic.LTR.TwoBitOppositeWitnesses
+import Neoplatonic.LTR.FiveFibreOppositeContractions
+import Neoplatonic.LTR.FiveFibreAdjacentNorms
+import Neoplatonic.LTR.FiveFibreDiracContinuity
+import Neoplatonic.LTR.FiveFibreExactHammingAttainment
+import Neoplatonic.LTR.FiveFibreConnesDualDistance
+import Neoplatonic.LTR.FiveFibreAttainerNormalization
+import Neoplatonic.LTR.FiveFibreAttainedHammingWitnesses
+import Neoplatonic.LTR.FiveFibreCompactAttainment
 import Neoplatonic.LTR.NullaryContinuity
 import Neoplatonic.LTR.AtomicTheorySeminorm
 import Neoplatonic.LTR.LogicalPullback
@@ -991,7 +1190,1207 @@ open Neoplatonic.LTR
 #print axioms Neoplatonic.LTR.booleanCubeDistanceObservable_attains
 #print axioms Neoplatonic.LTR.booleanCubeConnesDistance_operator_witness
 
--- PM-01: benign binder renaming, real LTR prefix lookup, and refuted statement mutations.
+#print axioms qftLattice_residual_identity
+#print axioms qftLattice_residual_norm_le
+#print axioms qftLattice_schur_norm_le
+#print axioms qftLattice_schur_rate
+
+-- Domain-aware, unbounded-Hilbert resolvent certificates.
+#print axioms qftLattice_domain_residual_norm_le
+#print axioms qftLattice_domain_residual_certificate
+#print axioms qftLattice_complexBlockDirac_residual_norm_le
+
+-- LTR-MAN-12: Hilbert parallelogram contraction underlying low-dimensional no-go.
+#print axioms Neoplatonic.LTR.twoDirection_parallelogram_contraction
+#print axioms Neoplatonic.LTR.twoDirection_first_saturating_annihilates_second
+#print axioms Neoplatonic.LTR.twoDirection_second_saturating_annihilates_first
+
+-- LTR-MAN-13: cross-direction extremal eigenspaces and orthogonality certificate.
+#print axioms Neoplatonic.LTR.twoDirection_unitEigenvector_annihilates_second
+#print axioms Neoplatonic.LTR.twoDirection_unitEigenvector_annihilates_first
+#print axioms Neoplatonic.LTR.twoDirection_unitEigenspace_le_ker_second
+#print axioms Neoplatonic.LTR.twoDirection_unitEigenspace_le_ker_first
+#print axioms Neoplatonic.LTR.twoDirection_extremalEigenvectors_orthogonal
+#print axioms Neoplatonic.LTR.twoDirection_extremalEigenspaces_orthogonal
+#print axioms Neoplatonic.LTR.twoDirection_signedExtremalEigenspaces_le_ker
+#print axioms Neoplatonic.LTR.twoDirection_signedExtremalEigenspaces_le_ker_first
+
+-- LTR-MAN-14: idempotent grading, commutator anticommutation and spectral pairing.
+#print axioms Neoplatonic.LTR.idempotent_grading_square_one
+#print axioms Neoplatonic.LTR.idempotent_grading_commutator_anticommutes
+#print axioms Neoplatonic.LTR.idempotent_commutator_grading_anticommutes
+#print axioms Neoplatonic.LTR.anticommuting_endomorphism_flips_eigenvector
+#print axioms Neoplatonic.LTR.linearInvolution_map_ne_zero
+#print axioms Neoplatonic.LTR.anticommuting_involution_pairs_eigenvectors
+
+-- LTR-MAN-15: trace-zero coordinate commutators and exact square-support obstruction.
+#print axioms Neoplatonic.LTR.complexEndomorphism_commutator_trace_zero
+#print axioms Neoplatonic.LTR.imaginary_commutator_trace_zero
+#print axioms Neoplatonic.LTR.twoBitSquare_threeEdges_force_twoBranches
+#print axioms Neoplatonic.LTR.twoBitSquare_oneBranch_atMost_twoEdges
+
+-- LTR-MAN-16: nonvanishing composition through one-dimensional complex fibres.
+#print axioms Neoplatonic.LTR.complexLine_linearMap_apply_one
+#print axioms Neoplatonic.LTR.complexLine_linearMap_one_ne_zero
+#print axioms Neoplatonic.LTR.complexLine_nonzero_maps_comp_ne_zero
+
+-- LTR-MAN-17: five-dimensional joint spectral normal form and zero products.
+#print axioms Neoplatonic.LTR.fiveDim_jointExtremalEigenbasis_zeroProducts
+
+-- LTR-MAN-18: lift the 5D matrix certificate through an orthonormal basis extension.
+#print axioms Neoplatonic.LTR.fiveDim_extremalOrthonormalFour_zeroProducts
+
+-- LTR-MAN-19: signed unit eigenvectors generate the 5D zero-product certificate.
+#print axioms Neoplatonic.LTR.selfAdjoint_oppositeSignedEigenvectors_orthogonal
+#print axioms Neoplatonic.LTR.fiveDim_signedUnitEigenvectors_zeroProducts
+
+-- LTR-MAN-20: norm-one Hermitian operator has signed extremal eigenvector.
+#print axioms Neoplatonic.LTR.normOneSelfAdjoint_exists_signedEigenvector
+
+-- LTR-MAN-21: signed unit eigenvectors and 5D cross-products from graded norm-one operators.
+#print axioms Neoplatonic.LTR.nonzeroEigenvector_exists_unitEigenvector
+#print axioms Neoplatonic.LTR.gradedNormOne_exists_signedUnitEigenvectors
+#print axioms Neoplatonic.LTR.fiveDim_gradedCoordinates_zeroProducts
+
+-- LTR-MAN-22: exact 5x5 coordinate-commutator block product identities.
+#print axioms Neoplatonic.LTR.fiveFibreSquare_product_zero_entries
+
+-- LTR-MAN-23: Hermitian opposite-corner elimination and singleton branch exclusions.
+#print axioms Neoplatonic.LTR.fiveFibreSquare_oppositeCouplings_zero
+#print axioms Neoplatonic.LTR.fiveFibreSquare_singletonBranches
+
+-- LTR-MAN-24: canonical 5D isolated-11 support and kernel-constancy obstruction.
+#print axioms Neoplatonic.LTR.fiveFibreSquare_vertex11_isolated
+#print axioms Neoplatonic.LTR.fiveFibreSquare_vertex11_commutes
+#print axioms Neoplatonic.LTR.fiveFibreSquare_noFiniteOppositeMetric
+
+-- LTR-MAN-25: coordinate commutator identities and explicit 00/11 dual metric contradiction.
+#print axioms Neoplatonic.LTR.fiveFibreSquareA_eq_diagonal_commutator
+#print axioms Neoplatonic.LTR.fiveFibreSquareB_eq_diagonal_commutator
+#print axioms Neoplatonic.LTR.fiveFibreSquare_scaledVertex11_commutes
+#print axioms Neoplatonic.LTR.fiveFibreSquare_connesDual_hamming_noGo
+
+-- LTR-MAN-26: complemented coordinate gradings cover all four labelled orientations.
+#print axioms Neoplatonic.LTR.fiveFibreSquareOrientedA_eq
+#print axioms Neoplatonic.LTR.fiveFibreSquareOrientedB_eq
+#print axioms Neoplatonic.LTR.fiveFibreSquare_orientedProducts_to_canonical
+#print axioms Neoplatonic.LTR.fiveFibreSquare_fourOrientations_connesDual_noGo
+
+-- LTR-MAN-27: exact complex Hamming midpoint and opposite-witness rigidity.
+#print axioms Neoplatonic.LTR.complex_two_unit_discs_tangent
+#print axioms Neoplatonic.LTR.twoBitOppositeCornerSum_unique
+#print axioms Neoplatonic.LTR.twoBitOppositeCornerDifference_unique
+#print axioms Neoplatonic.LTR.twoBitOppositeAttainers_force_coordinateWitnesses
+
+-- LTR-MAN-28: exact 5D commutator identities and opposite-witness norm bounds.
+#print axioms Neoplatonic.LTR.fiveFibreSquareLift_sum_eq
+#print axioms Neoplatonic.LTR.fiveFibreSquareLift_difference_eq
+#print axioms Neoplatonic.LTR.fiveFibreSquare_sumWitness_matrix
+#print axioms Neoplatonic.LTR.fiveFibreSquare_differenceWitness_matrix
+#print axioms Neoplatonic.LTR.fiveFibreSquare_imaginaryOperator_norm
+#print axioms Neoplatonic.LTR.fiveFibreSquare_oppositeWitnesses_contractions
+
+-- LTR-MAN-29: scalar homogeneous commutator dual bounds force coordinate norms = 1.
+#print axioms Neoplatonic.LTR.fiveFibreSquareDiracComm_smul
+#print axioms Neoplatonic.LTR.complexUnitBallDual_norm_ge_one
+#print axioms Neoplatonic.LTR.fiveFibreSquare_firstCoordinate_norm_ge_one
+#print axioms Neoplatonic.LTR.fiveFibreSquare_secondCoordinate_norm_ge_one
+#print axioms Neoplatonic.LTR.twoDirection_norms_le_one
+#print axioms Neoplatonic.LTR.fiveFibreSquare_adjacentDual_normOne
+
+-- LTR-MAN-30: actual extended Connes dual sup implies Hamming edge/diagonal bounds.
+#print axioms Neoplatonic.LTR.fiveFibreSquareConnesDualDistance_bounds
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactEdgeDistance_normOne
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactOppositeDistance_dualBound
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactOppositeDistance_noGo
+
+-- LTR-MAN-31: unit-phase and scalar-translation normalization of Connes attainers.
+#print axioms Neoplatonic.LTR.fiveFibreSquareDiracComm_sub_const
+#print axioms Neoplatonic.LTR.fiveFibreSquare_normalizeDistanceTwoAttainer
+#print axioms Neoplatonic.LTR.fiveFibreSquare_normalizeSubtypeAttainer
+
+-- LTR-MAN-32: attained exact Hamming diagonals force explicit witnesses and norm-one directions.
+#print axioms Neoplatonic.LTR.fiveFibreSquareLift_restrict
+#print axioms Neoplatonic.LTR.fiveFibreSquare_attainedOpposites_force_witnesses
+#print axioms Neoplatonic.LTR.fiveFibreSquare_attainedHamming_normOne
+
+-- LTR-MAN-33: compact normalized Connes unit ball and exact distance attainer.
+#print axioms Neoplatonic.LTR.fiveFibreSquare_normalizedAdmissible_compact
+#print axioms Neoplatonic.LTR.fiveFibreSquare_normalizedAdmissible_nonempty
+#print axioms Neoplatonic.LTR.fiveFibreSquare_distanceTwo_attained_of_continuous
+
+-- LTR-MAN-34: finite-dimensional complex-linearity of the represented Dirac commutator.
+#print axioms Neoplatonic.LTR.fiveFibreSquareLift_add
+#print axioms Neoplatonic.LTR.fiveFibreSquareLift_smul
+#print axioms Neoplatonic.LTR.fiveFibreSquareDiracComm_add
+#print axioms Neoplatonic.LTR.fiveFibreSquareDiracFourNorm_continuous
+
+-- LTR-MAN-35: unconditional finite dual attainment under exact Hamming distances.
+#print axioms Neoplatonic.LTR.fiveFibreSquare_distanceTwo_attained
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactHamming_force_witnesses
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactHamming_normOne
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactHamming_noGo_of_zeroProducts
+
+-- LTR-MAN-36: literal Boolean projection and Dirac commutator spectral certificates.
+#print axioms Neoplatonic.LTR.fiveFibreSquarePMatrix_idempotent
+#print axioms Neoplatonic.LTR.fiveFibreSquareQMatrix_idempotent
+#print axioms Neoplatonic.LTR.fiveFibreSquareA_selfAdjoint
+#print axioms Neoplatonic.LTR.fiveFibreSquareB_selfAdjoint
+#print axioms Neoplatonic.LTR.fiveFibreSquareA_trace_zero
+#print axioms Neoplatonic.LTR.fiveFibreSquareB_trace_zero
+#print axioms Neoplatonic.LTR.fiveFibreSquareGradeP_anticommutes
+#print axioms Neoplatonic.LTR.fiveFibreSquareGradeQ_anticommutes
+
+-- LTR-MAN-37: canonical 5D spectral-to-metric no-go and matrix/operator bridges.
+#print axioms Neoplatonic.LTR.fiveFibreSquare_matrixSelfAdjoint_toCLM
+#print axioms Neoplatonic.LTR.fiveFibreSquare_trace_toEuclidean
+#print axioms Neoplatonic.LTR.fiveFibreSquare_toEuclidean_mul
+#print axioms Neoplatonic.LTR.fiveFibreSquare_zeroMatrix_of_zeroEndomorphism
+#print axioms Neoplatonic.LTR.fiveFibreSquare_zeroProducts_of_spectralNorms
+#print axioms Neoplatonic.LTR.fiveFibreSquare_exactHamming_canonical_noGo
+
+-- LTR-MAN-38: faithfulness implies exactly one doubled truth fibre in dimension 5.
+#print axioms Neoplatonic.LTR.fiveFibreTruthMultiplicity_pos
+#print axioms Neoplatonic.LTR.fiveFibreTruthMultiplicity_sum
+#print axioms Neoplatonic.LTR.fiveFibreFaithful_uniqueDouble
+
+-- LTR-MAN-39: fibrewise Hilbert coordinate permutations of faithful diagonal truth charts.
+#print axioms Neoplatonic.LTR.fiveFibreCanonicalLabel_multiplicity
+#print axioms Neoplatonic.LTR.fiveFibre_equalMultiplicities_permutation
+#print axioms Neoplatonic.LTR.fiveFibre_faithful_doubleZero_chart
+
+-- LTR-MAN-40: arbitrary doubled truth atoms admit standard coordinate-permutation charts.
+#print axioms Neoplatonic.LTR.fiveFibreStandardLabel_multiplicity
+#print axioms Neoplatonic.LTR.fiveFibreStandardLabel_zero
+#print axioms Neoplatonic.LTR.fiveFibreFaithful_exists_standardPermutation
+
+-- LTR-MAN-40: every faithful five-dimensional diagonal truth chart is a square-isometric relabeling of canonical.
+#print axioms Neoplatonic.LTR.twoBitSquareTranslation_self_to_zero
+#print axioms Neoplatonic.LTR.twoBitSquareTranslation_hamming
+#print axioms Neoplatonic.LTR.fiveFibre_faithful_allLabels_chart
+
+-- LTR-MAN-41: unitary Hilbert coordinate reindexing preserves the C*-operator commutator norm.
+#print axioms Neoplatonic.LTR.fiveFibre_reindex_operatorNorm
+#print axioms Neoplatonic.LTR.fiveFibre_reindex_diagonal
+#print axioms Neoplatonic.LTR.fiveFibre_reindex_commutator
+#print axioms Neoplatonic.LTR.fiveFibre_reindex_commutator_norm
+
+-- LTR-MAN-42: four-truth-value iSup equals the original five-coordinate dual Connes distance.
+#print axioms Neoplatonic.LTR.fiveFibreFourTruthDualDistance_eq_connes
+
+-- LTR-MAN-42: invariance of the labelled extended Connes dual metric under Hilbert basis reindexing.
+#print axioms Neoplatonic.LTR.fiveFibreLabelledDiracComm_reindex_norm
+#print axioms Neoplatonic.LTR.fiveFibreLabelledConnesDistance_reindex
+
+-- LTR-MAN-44: canonical admissible equivalence and truth-atom relabeling invariance.
+#print axioms Neoplatonic.LTR.fiveFibreLift_eq_canonical_comp
+#print axioms Neoplatonic.LTR.fiveFibreLabelledConnesDistance_canonical
+#print axioms Neoplatonic.LTR.fiveFibreLabelledConnesDistance_truthEquiv
+#print axioms Neoplatonic.LTR.fiveFibre_reindex_hermitian
+
+-- LTR-MAN-45: universal faithful diagonal two-bit exact Hamming no-go.
+#print axioms Neoplatonic.LTR.fiveFibreFaithfulDiagonal_exactHamming_noGo
+
+-- LTR-MAN-46: unitary covariance of the genuine Connes dual distance.
+#print axioms Neoplatonic.LTR.fiveFibre_unitaryAut_operatorNorm
+#print axioms Neoplatonic.LTR.fiveFibreConjugatedDiracComm_norm
+#print axioms Neoplatonic.LTR.fiveFibreConjugatedConnesDistance_eq_labelled
+#print axioms Neoplatonic.LTR.fiveFibre_unitaryAut_hermitian
+#print axioms Neoplatonic.LTR.fiveFibreUnitaryFaithful_exactHamming_noGo
+
+-- LTR-MAN-47: joint spectral completeness for faithful atomic truth resolutions.
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.commute
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.symmetric
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.commute_linear
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.jointEigenspaces_span
+
+-- LTR-MAN-48: orthogonal ranges, internal sum, and subordinate orthonormal basis.
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicRange_orthogonal
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicRanges_span
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicRanges_internal
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicBasis_subordinate
+
+-- LTR-MAN-49: nonzero atomic ranges produce faithful truth labels and eigenbasis.
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicRange_nonzero
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicBasisLabel_surjective
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicProjection_onRange
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicBasis_eigen
+
+-- LTR-MAN-50: explicit unitary from the common atomic eigenbasis.
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicBasisUnitary_mulVec
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicBasisUnitary_star_mulVec
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicBasis_mulVec_eigen
+
+-- LTR-MAN-51: simultaneous unitary conjugacy for all atomic truth projectors.
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicProjection_mul_unitary
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicProjection_eq_unitaryConj
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicProjection_diagonalized
+
+-- LTR-MAN-52: arbitrary faithful atomic representations and Connes exact-Hamming no-go.
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.sum_diagonalIndicators
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.representedObservable_eq_unitaryConj
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicDiracComm_eq_conjugated
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.atomicConnesDistance_eq_conjugated
+#print axioms Neoplatonic.LTR.FiveFibreAtomicResolution.exactHamming_noGo
+
+-- LTR-MAN-53: faithful unital star representations and universal 5D exact-Hamming no-go.
+#print axioms Neoplatonic.LTR.fiveFibreTruthAtom_star
+#print axioms Neoplatonic.LTR.fiveFibreTruthAtom_idempotent
+#print axioms Neoplatonic.LTR.fiveFibreTruthAtom_orthogonal
+#print axioms Neoplatonic.LTR.fiveFibreTruthAtom_sum_one
+#print axioms Neoplatonic.LTR.fiveFibreTruthAtom_sum_repr
+#print axioms Neoplatonic.LTR.fiveFibreStarRep_eq_atomicObservable
+#print axioms Neoplatonic.LTR.fiveFibreStarRepDiracComm_eq_atomic
+#print axioms Neoplatonic.LTR.fiveFibreStarRepConnesDistance_eq_atomic
+#print axioms Neoplatonic.LTR.fiveFibreFaithfulStarRep_exactHamming_noGo
+
+-- LTR-MAN-54: literal dual supremum and eight-coordinate square realization.
+#print axioms Neoplatonic.LTR.booleanCubeConnesDualSupremum_eq_hamming
+#print axioms Neoplatonic.LTR.booleanSquare_edge_count
+#print axioms Neoplatonic.LTR.booleanSquare_hilbert_coordinate_count
+#print axioms Neoplatonic.LTR.booleanSquare_exactHamming_eightCoordinates
+
+-- LTR-MAN-55: exhaustive faithful truth-fibre multiplicities in dimensions 6 and 7.
+#print axioms Neoplatonic.LTR.truthMultiplicity_sum
+#print axioms Neoplatonic.LTR.truthMultiplicity_pos
+#print axioms Neoplatonic.LTR.truthMultiplicity6_complete
+#print axioms Neoplatonic.LTR.truthMultiplicity7_complete
+
+-- LTR-MAN-56: invariant two-direction residual, product support, and residual dimensions.
+#print axioms Neoplatonic.LTR.selfAdjoint_preserves_orthogonal_to_eigenvector
+#print axioms Neoplatonic.LTR.twoDirection_extremalResidual_invariant
+#print axioms Neoplatonic.LTR.twoDirection_extremalProducts_vanish_on_quartet
+#print axioms Neoplatonic.LTR.twoDirection_extremalQuartet_span_finrank
+#print axioms Neoplatonic.LTR.twoDirection_sixDim_residual_finrank
+#print axioms Neoplatonic.LTR.twoDirection_sevenDim_residual_finrank
+
+-- LTR-MAN-57: six-dimensional spectral contractions with nonvanishing residual products.
+#print axioms Neoplatonic.LTR.sixResidualA_selfAdjoint
+#print axioms Neoplatonic.LTR.sixResidualB_selfAdjoint
+#print axioms Neoplatonic.LTR.sixResidualA_trace_zero
+#print axioms Neoplatonic.LTR.sixResidualA_norm_one
+#print axioms Neoplatonic.LTR.sixResidual_sum_contraction
+#print axioms Neoplatonic.LTR.sixResidual_difference_contraction
+#print axioms Neoplatonic.LTR.sixResidual_product_nonzero
+#print axioms Neoplatonic.LTR.sixDim_spectralHypotheses_doNotForce_zeroProducts
+
+-- LTR-MAN-58: construct extremal quartet and residual dimensions from graded norm hypotheses.
+#print axioms Neoplatonic.LTR.twoDirection_gradedCoordinates_exists_orthonormalQuartet
+#print axioms Neoplatonic.LTR.twoDirection_sixDim_graded_exists_residual2
+#print axioms Neoplatonic.LTR.twoDirection_sevenDim_graded_exists_residual3
+
+-- LTR-MAN-59: genuine invariant Hilbert residual submodule and rank certificates.
+#print axioms Neoplatonic.LTR.finiteQuartet_mem_orthogonalSpan_iff
+#print axioms Neoplatonic.LTR.twoDirectionResidualSubmodule_mem_iff
+#print axioms Neoplatonic.LTR.twoDirection_residualSubmodule_invariant
+#print axioms Neoplatonic.LTR.twoDirection_residualSubmodule_products_invariant
+#print axioms Neoplatonic.LTR.twoDirection_sixDim_signedResidual_finrank
+#print axioms Neoplatonic.LTR.twoDirection_sevenDim_signedResidual_finrank
+
+-- LTR-MAN-60: genuine residual CLMs, inherited Hermitian symmetry and contractions.
+#print axioms Neoplatonic.LTR.invariantHilbertRestriction_norm_le
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualA_symmetric
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualB_symmetric
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residual_plus_le
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residual_minus_le
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residual_pythagorean
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualA_norm_le_one
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualB_norm_le_one
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualAB_apply_coe
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualBA_apply_coe
+
+-- LTR-MAN-61: exact 2x2 Pauli-form residual algebra and scalar products.
+#print axioms Neoplatonic.LTR.pauliResidualMatrix_trace_zero
+#print axioms Neoplatonic.LTR.pauliResidualMatrix_isHermitian
+#print axioms Neoplatonic.LTR.pauliResidualMatrix_square_scalar
+#print axioms Neoplatonic.LTR.pauliResidualMatrix_anticommutator_scalar
+#print axioms Neoplatonic.LTR.twoDim_tracelessHermitian_pauli_normal_form
+#print axioms Neoplatonic.LTR.twoDim_tracelessHermitian_square_scalar
+#print axioms Neoplatonic.LTR.twoDim_tracelessHermitian_anticommutator_scalar
+
+-- LTR-MAN-62: exact trace decomposition of an orthogonal invariant subspace pair.
+#print axioms Neoplatonic.LTR.orthogonalTwoSummands_isInternal
+#print axioms Neoplatonic.LTR.orthogonalTwoSummands_trace
+
+-- LTR-MAN-63: invariant eigenquartet span trace and residual trace zero bridge.
+#print axioms Neoplatonic.LTR.eigenquartet_span_invariant
+#print axioms Neoplatonic.LTR.eigenquartet_span_restrict_trace
+#print axioms Neoplatonic.LTR.eigenquartet_residual_restrict_trace_zero
+
+-- LTR-MAN-64: signed coordinate eigenvalues and genuine residual zero-trace results.
+#print axioms Neoplatonic.LTR.twoDirectionAQuartetEigenvalues_sum
+#print axioms Neoplatonic.LTR.twoDirectionBQuartetEigenvalues_sum
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.eigenquartet_A
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.eigenquartet_B
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualA_trace_zero
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualB_trace_zero
+
+-- LTR-MAN-65: actual 6D residual 2x2 Pauli matrices and scalar anticommutator.
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidualMatrixA_isHermitian
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidualMatrixB_isHermitian
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidualMatrixA_trace_zero
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidualMatrixB_trace_zero
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidualMatrices_pauli
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_anticommutator_scalar
+
+-- LTR-MAN-66: exact scalar-square formula for 6D compressed Pauli sum/difference.
+#print axioms Neoplatonic.LTR.twoDim_pauli_add_square
+#print axioms Neoplatonic.LTR.twoDim_pauli_sub_square
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_sum_square
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_difference_square
+
+-- LTR-MAN-67: C*-operator squared norm and Pauli contraction coefficients.
+#print axioms Neoplatonic.LTR.twoDim_pauli_operator_norm_sq
+#print axioms Neoplatonic.LTR.twoDim_pauli_sum_operator_norm_sq
+#print axioms Neoplatonic.LTR.twoDim_pauli_difference_operator_norm_sq
+#print axioms Neoplatonic.LTR.twoDim_pauli_simultaneous_contraction_coefficients
+
+-- LTR-MAN-68: isometric residual change of basis and genuine operator contractions.
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_norm
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_add
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_sub
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_simultaneous_norm
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimEuclideanResidual_contracts
+
+-- LTR-MAN-69: true 2D matrix C*-norm transport and residual contractions.
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_norm
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_simultaneous_norm
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimCstarResidual_contracts
+
+-- LTR-MAN-70: genuine 6D Hermitian trace-zero residual matrices and Pauli coefficient bounds.
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_trace
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_isHermitian
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimEuclideanResidualA_trace
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimCstarMatrices_hermitian
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimCstarMatrices_trace_zero
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDim_truePauliCoefficientBounds
+
+-- LTR-MAN-70: exact identification of residual matrix representations and C*-norm contractions.
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_apply_inner
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_isometricConjugate
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimCstarResidualMatrixA_eq
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimCstarResidualMatrixB_eq
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidualMatrix_contracts
+
+-- LTR-MAN-71: actual six-dimensional residual Pauli coefficient inequalities.
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_pauliCoefficients_le_one
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_quadraticBound
+
+
+-- LTR-MAN-72: real Gram budget for the true six-dimensional residual.
+#print axioms Neoplatonic.LTR.complex_simultaneous_real_abs_bound
+#print axioms Neoplatonic.LTR.twoDim_pauli_realGram_bound
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_realGram_bound
+
+
+-- LTR-MAN-72: real three-vector identification and positive semidefinite Gram cone.
+#print axioms Neoplatonic.LTR.pauliRealQuadratic_eq_dot
+#print axioms Neoplatonic.LTR.pauliRealMixed_eq_two_dot
+#print axioms Neoplatonic.LTR.pauliRealDot_lagrange
+#print axioms Neoplatonic.LTR.twoDim_pauli_realGram_psd
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_realGram_cone
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_realVectorGram_bound
+
+
+-- LTR-MAN-73: truth-fibre dimension budgets and necessary six-dimensional path patterns.
+#print axioms Neoplatonic.LTR.squareBranchSupported_dimension_budget
+#print axioms Neoplatonic.LTR.squareBranchSupported_fourEdges_dimension_eight
+#print axioms Neoplatonic.LTR.squareBranchSupported_sixDim_threeEdges_adjacentDoubles
+#print axioms Neoplatonic.LTR.squareBranchSupported_sevenDim_noFullSquare
+
+
+-- LTR-MAN-74: concrete labelled truth coordinates, actual Dirac commutators and mixed trace.
+#print axioms Neoplatonic.LTR.squareTruthOpposite_iff_bits
+#print axioms Neoplatonic.LTR.labelledSquareA_eq_diagonal_commutator
+#print axioms Neoplatonic.LTR.labelledSquareA_trace_zero
+#print axioms Neoplatonic.LTR.labelledSquare_opposite03_entry_equal
+#print axioms Neoplatonic.LTR.labelledSquare_opposite12_entry_negative
+#print axioms Neoplatonic.LTR.labelledSquare_crossTrace_zero_of_noOpposite
+
+
+-- LTR-MAN-75: ambient operator product trace, residual matrices, and true Pauli mixed coefficient.
+#print axioms Neoplatonic.LTR.twoDim_pauli_mixed_eq_product_trace
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_mul
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_trace
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.ambientProduct_trace_eq_residual
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_product_matrixTrace
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDim_ambientProduct_trace_eq_pauliMixed
+
+
+-- LTR-MAN-76: genuine labelled six-dimensional coordinate gradings and spectral quartet.
+#print axioms Neoplatonic.LTR.sixLabelledSquareP_idempotent
+#print axioms Neoplatonic.LTR.sixLabelledSquareA_selfAdjoint
+#print axioms Neoplatonic.LTR.sixLabelledSquareGradeP_anticommutes
+#print axioms Neoplatonic.LTR.sixLabelledSquare_exists_extremalSystem
+
+
+-- LTR-MAN-76: actual labelled Connes witness-to-extremal system bridge.
+#print axioms Neoplatonic.LTR.sixTruthSum_eq_bits
+#print axioms Neoplatonic.LTR.sixLabelled_oppositeWitnesses_contractions
+#print axioms Neoplatonic.LTR.sixLabelled_firstCoordinate_norm_ge_one
+#print axioms Neoplatonic.LTR.sixLabelledConnesDistance_bounds
+#print axioms Neoplatonic.LTR.sixLabelled_exactEdges_witnessed_extremalSystem
+
+
+-- LTR-MAN-76: concrete labelled Dirac to MAN-75 Pauli coefficient and orthogonality.
+#print axioms Neoplatonic.LTR.sixLabelled_ambientProduct_matrixTrace
+#print axioms Neoplatonic.LTR.sixLabelled_operatorTrace_zero
+#print axioms Neoplatonic.LTR.sixLabelled_extremal_pauliMixed_eq_matrixTrace
+#print axioms Neoplatonic.LTR.sixLabelled_witnessed_noOpposite_pauliOrthogonal
+
+
+-- LTR-MAN-77: compact dual attainment and exact 6D Hamming witness derivation.
+#print axioms Neoplatonic.LTR.sixLabelledDiracComm_sub_const
+#print axioms Neoplatonic.LTR.sixLabelledDiracFourNorm_continuous
+#print axioms Neoplatonic.LTR.sixLabelled_normalizedAdmissible_compact
+#print axioms Neoplatonic.LTR.sixLabelled_distanceTwo_attained
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_force_witnesses
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_exists_extremalSystem
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_noOpposite_pauliOrthogonal
+#print axioms Neoplatonic.LTR.sixLabelled_fullHamming_force_witnesses
+
+
+-- LTR-MAN-78: signed opposite-corner support and exact ambient mixed-trace identity.
+#print axioms Neoplatonic.LTR.squareOppositeSignedWeight_eq_bitDifferences
+#print axioms Neoplatonic.LTR.labelledSquare_crossTerm_signed
+#print axioms Neoplatonic.LTR.labelledSquare_crossTrace_signed
+#print axioms Neoplatonic.LTR.labelledSquare_crossTrace_eq_energyDifference
+
+
+-- LTR-MAN-78: true six-dimensional exact-Hamming opposite-corner energy and Pauli balance.
+#print axioms Neoplatonic.LTR.complex_twoSided_mixed_norm_le_one
+#print axioms Neoplatonic.LTR.sixLabelled_extremal_oppositeEnergy_eq_pauliMixed
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeEnergy_budget
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_balancedOpposites_pauliOrthogonal
+
+
+-- LTR-MAN-79: Euclidean matrix entry norm and exact Hamming half-unit opposite-corner bounds.
+#print axioms Neoplatonic.LTR.sixMatrix_entryNorm_le_operatorNorm
+#print axioms Neoplatonic.LTR.sixLabelled_sumWitness_opposite03_entry
+#print axioms Neoplatonic.LTR.sixLabelled_differenceWitness_opposite12_entry
+#print axioms Neoplatonic.LTR.sixLabelled_opposite03_entry_half
+#print axioms Neoplatonic.LTR.sixLabelled_opposite12_entry_half
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeEntry_half
+
+
+-- LTR-MAN-80: compressed truth-fibre matrix blocks and exact Hamming half-unit operator norms.
+#print axioms Neoplatonic.LTR.sixTruthFibreProjection_norm_le_one
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_entry
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_norm_le
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_smul_of_entries
+#print axioms Neoplatonic.LTR.sixLabelled_sumWitness_opposite03_block
+#print axioms Neoplatonic.LTR.sixLabelled_differenceWitness_opposite12_block
+#print axioms Neoplatonic.LTR.sixLabelled_opposite03_block_half
+#print axioms Neoplatonic.LTR.sixLabelled_opposite12_block_half
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeBlock_half
+
+
+-- LTR-MAN-81: column norm-square and full-fibre rank-sensitive energy bound.
+#print axioms Neoplatonic.LTR.sixMatrix_columnEnergy_le_operatorNorm_sq
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_le_inputMultiplicity_quarter
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeBlock_energyBudget
+
+
+-- LTR-MAN-82: Hermitian block adjoints, reversed energy, and min-fibre squared energy budget.
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_conjTranspose
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_norm_reverse
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_reverse
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_le_minMultiplicity_quarter
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeBlock_minEnergy
+
+
+-- LTR-MAN-83: faithful six-fibre multiplicity patterns and numerical opposite-energy budgets.
+#print axioms Neoplatonic.LTR.sixTruthOppositeMinimums_threeCases
+#print axioms Neoplatonic.LTR.sixTruthOppositeMinimums_sum_le_three
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeEnergy_threeCases
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeEnergy_sum_le_threeQuarters
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oneOppositeEnergy_le_quarter
+
+
+-- LTR-MAN-84: actual complex quadratic trace equals two times real oriented energy difference.
+#print axioms Neoplatonic.LTR.complex_cast_norm_sq_eq_mul_star
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_cast_eq_orientedProduct
+#print axioms Neoplatonic.LTR.sixOrientedTruthProduct_reverse
+#print axioms Neoplatonic.LTR.sixTruthPair_bidirectional_eq_two_oriented
+#print axioms Neoplatonic.LTR.sixLabelled_opposite03Energy_eq_two_blockEnergy
+#print axioms Neoplatonic.LTR.sixLabelled_opposite12Energy_eq_two_blockEnergy
+#print axioms Neoplatonic.LTR.sixLabelled_crossTrace_eq_two_orientedEnergyDifference
+
+
+-- LTR-MAN-84: concrete residual Pauli real energy overlap, signed regions, and sharpened |c| ≤ 1/2.
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_nonneg
+#print axioms Neoplatonic.LTR.sixLabelled_extremal_pauliMixed_eq_realImbalance
+#print axioms Neoplatonic.LTR.sixLabelled_extremal_pauliDot_eq_blockEnergyDifference
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_realPauli_threeIntervals
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeMinOne_pauliMixed_half
+
+
+-- LTR-MAN-85: sharp residual Pauli Gram spectral bound and actual Dirac saturation rigidity.
+#print axioms Neoplatonic.LTR.realGram_mixed_abs_le_half
+#print axioms Neoplatonic.LTR.realGram_half_saturation_rigid
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_pauliMixed_abs_le_half
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_half_saturation_rigid
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeEnergyDiff_abs_le_quarter
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_universalPauliMixed_half
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_energySaturation_residualRigid
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_energyExclusive
+
+
+-- LTR-MAN-86: zero squared block energy is precisely zero Dirac support.
+#print axioms Neoplatonic.LTR.sixMatrix_squaredEntryEnergy_eq_zero_iff
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_zero_iff_block_zero
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_zero_iff_couplings_zero
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_zero_reverse
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_blocksExclusive
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_oppositeCouplingsZero
+
+
+-- MAN-86: fibre singleton, support geometry, all 2x2 minors and saturated rank-one dichotomy.
+#print axioms Neoplatonic.LTR.sixTruthFibreMultiplicity_one_unique
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_nonzero_support
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_minOne_nonzero_share_index
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_minOne_disjoint_product_zero
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_minOne_allTwoByTwoMinors_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_rankOneDichotomy
+
+
+-- MAN-87: saturated real Pauli coordinates force exact residual matrix equality or negation.
+#print axioms Neoplatonic.LTR.pauliRealVectors_halfSat_equal_or_opposite
+#print axioms Neoplatonic.LTR.twoDim_pauliRealVector_equal_implies_matrix_equal
+#print axioms Neoplatonic.LTR.twoDim_pauliRealVector_opposite_implies_matrix_negative
+#print axioms Neoplatonic.LTR.twoDim_pauli_halfSat_matrices_equal_or_negative
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.sixDimResidual_halfSat_matrixEqualOrNeg
+
+
+-- MAN-87: actual exact-Hamming residual spectral matrix equality and signed witness extinction.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_energySat_residualPauli_equalOrNeg
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_energySat_residualWitness_zero
+
+
+-- MAN-88: signed real Pauli overlap selects the exact matrix equality and residual witness.
+#print axioms Neoplatonic.LTR.pauliRealMixed_neg_left
+#print axioms Neoplatonic.LTR.pauliRealMixed_self_eq_twoQuadratic
+#print axioms Neoplatonic.LTR.twoDim_pauli_halfSat_positive_select_equal
+#print axioms Neoplatonic.LTR.twoDim_pauli_halfSat_negative_select_opposite
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_residualDifference_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_residualSum_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_signMatchedBlocks
+
+-- LTR-MAN-89: true Hermitian Pauli residual involution at maximal overlap.
+#print axioms Neoplatonic.LTR.pauliQuadratic_eq_realQuadratic_of_hermitian
+#print axioms Neoplatonic.LTR.twoDim_pauli_quarter_double_involution
+#print axioms Neoplatonic.LTR.twoDim_pauli_quarter_negDouble_involution
+
+-- LTR-MAN-89: saturated actual Hamming signed witness residual squares to identity.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_residualPlus_involution
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_residualMinus_involution
+
+-- LTR-MAN-90: lift actual saturated Pauli residual involution through isometric Hilbert conjugation.
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_involution_lift
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_involution_lift
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualPlus_involution_of_pauli
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualMinus_involution_of_pauli
+
+
+-- MAN-91: orthogonal eigenspace decomposition promotes genuine 2D residual involution to 6D.
+#print axioms Neoplatonic.LTR.hilbert_square_one_of_span_and_orthogonal
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.plus_square_one_on_quartet
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.minus_square_one_on_quartet
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.ambientPlus_involution_of_residual
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.ambientMinus_involution_of_residual
+
+
+-- MAN-91: exact labelled Connes Hamming saturation yields genuine 6D matrix involutions.
+#print axioms Neoplatonic.LTR.sixMatrix_involution_of_trueHilbert_involution
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_ambientPlus_involution
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_ambientMinus_involution
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_trueMatrixPlus_involution
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_trueMatrixMinus_involution
+
+
+-- MAN-92: trace decomposition of matrix involution by a neutral truth sector.
+#print axioms Neoplatonic.LTR.sixMatrix_trace_square_neutral_decomposition
+#print axioms Neoplatonic.LTR.sixMatrix_involution_neutral_card_budget
+
+
+-- MAN-92: exact plus/minus witness neutral-sector support and opposite corner product table.
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_neutral_pair_zero
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_neutral_pair_zero
+#print axioms Neoplatonic.LTR.squarePlusWitness_complement_product_truthTable
+#print axioms Neoplatonic.LTR.squareMinusWitness_complement_product_truthTable
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_complement_product
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_complement_product
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_complement_energy
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_complement_energy
+
+
+-- MAN-92: genuine plus/minus Hamming witness full trace and saturated neutral multiplicity budgets.
+#print axioms Neoplatonic.LTR.sixPlusNeutral_card_eq_fibreSum
+#print axioms Neoplatonic.LTR.sixMinusNeutral_card_eq_fibreSum
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_involution_trace_energy
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_involution_trace_energy
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_saturated_neutral_fibreSum_two
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_saturated_neutral_fibreSum_two
+
+
+-- MAN-92: exact-Hamming saturated opposite witness fixes singleton neutral atoms and six fibre patterns.
+#print axioms Neoplatonic.LTR.sixLabelled_saturated03_neutralFibres_singleton
+#print axioms Neoplatonic.LTR.sixLabelled_saturated12_neutralFibres_singleton
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_sixFibreCases
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minOne_saturation_noAdjacentDoubles
+
+
+-- MAN-92: adjacent-double saturation excluded without min-one premises; exactly six candidates.
+#print axioms Neoplatonic.LTR.sixDimAdjacentDoubles_oppositeMinima_one
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturation_noAdjacentDoubles
+#print axioms Neoplatonic.LTR.sixTruthFibre_noAdjacent_sixCases
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturation_sixFibreCases
+
+
+-- MAN-93: tripotent compressed corner block of any involution with zero neutral block.
+#print axioms Neoplatonic.LTR.sixMatrix_involution_zeroNeutral_corner_tripotent
+#print axioms Neoplatonic.LTR.sixMatrix_involution_neutralColumns_orthonormal
+
+
+-- MAN-93: true saturated Hamming witness corner tripotence and neutral isometry.
+#print axioms Neoplatonic.LTR.sixTruthSectorProjection_idempotent
+#print axioms Neoplatonic.LTR.sixTruthSectorProjection_W_zero
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_neutral_entry_zero
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_neutral_entry_zero
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_isHermitian
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_isHermitian
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_corner_tripotent
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_corner_tripotent
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_neutral_isometry
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_neutral_isometry
+
+
+-- MAN-94: exact four block equations of an involution and Hermitian corner-to-neutral partial isometry.
+#print axioms Neoplatonic.LTR.sixMatrix_involution_zeroNeutral_fullBlockEquations
+#print axioms Neoplatonic.LTR.sixCornerToNeutralBlock_conjTranspose
+#print axioms Neoplatonic.LTR.sixMatrix_hermitianInvolution_zeroNeutral_partialIsometry
+
+
+-- MAN-94: original six-dimensional Dirac Hamming witnesses obey exact partial-isometry block equations.
+#print axioms Neoplatonic.LTR.sixTruthSectorProjection_isHermitian
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_partialIsometry
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_partialIsometry
+
+
+-- MAN-94: idempotent corner-square trace gives exact rank two in a neutral-trace-two involution.
+#print axioms Neoplatonic.LTR.sixMatrix_involution_zeroNeutral_cornerSquare_trace
+#print axioms Neoplatonic.LTR.sixMatrix_tripotent_square_idempotent
+#print axioms Neoplatonic.LTR.sixMatrix_idempotent_trace_eq_rank
+#print axioms Neoplatonic.LTR.sixMatrix_involution_neutralTraceTwo_cornerRankTwo
+
+
+-- MAN-94: signed saturated Hamming Dirac witness corner rank two, including opposite-double chart.
+#print axioms Neoplatonic.LTR.sixTruthSectorProjection_trace_eq_card
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_cornerRankTwo
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_cornerRankTwo
+
+
+-- MAN-95: 2x2 idempotent trace, determinant, and scaled partial-isometry rank-one certificate.
+#print axioms Neoplatonic.LTR.twoMatrix_idempotent_trace_eq_rank
+#print axioms Neoplatonic.LTR.twoMatrix_idempotent_traceOne_det_zero
+#print axioms Neoplatonic.LTR.twoMatrix_scaledPartialIsometry_traceOne_rankOne
+#print axioms Neoplatonic.LTR.twoMatrix_doubleImagPartialIsometry_traceOne_rankOne
+
+#print axioms Neoplatonic.LTR.twoFibreOppositeCorner_tripotent_projection
+#print axioms Neoplatonic.LTR.twoFibreOppositeCorner_tripotent_traceOne_rankOne
+#print axioms Neoplatonic.LTR.twoFibreOppositeCorner_doubleImag_tripotent_rankOne
+
+#print axioms Neoplatonic.LTR.fourMatrix_diagonalBlock_trace
+#print axioms Neoplatonic.LTR.twoFibreOppositeCorner_square_trace
+#print axioms Neoplatonic.LTR.twoFibreOppositeCorner_tripotent_squareTraceTwo_rankOne
+#print axioms Neoplatonic.LTR.twoFibreOppositeCorner_doubleImag_squareTraceTwo_rankOne
+
+#print axioms Neoplatonic.LTR.sixMatrix_bipartite_partialIsometry_rankOne
+#print axioms Neoplatonic.LTR.sixMatrix_bipartite_tripotent_extract
+#print axioms Neoplatonic.LTR.sixMatrix_bipartite_tripotent_traceTwo_rankOne
+
+#print axioms Neoplatonic.LTR.sixPlus_complement_eq_oppositeFibreProjections
+#print axioms Neoplatonic.LTR.sixOpposite03_fibreProjections_orthogonal
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_oppositeInternalBlocks_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_oppositeBlockRankOne
+
+#print axioms Neoplatonic.LTR.sixMinus_complement_eq_oppositeFibreProjections
+#print axioms Neoplatonic.LTR.sixOpposite12_fibreProjections_orthogonal
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_oppositeInternalBlocks_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_oppositeBlockRankOne
+
+#print axioms Neoplatonic.LTR.sixMatrix_rankOne_allTwoByTwoMinors_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_oppositeBlock_allMinors_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_oppositeBlock_allMinors_zero
+
+-- MAN-95: original-chart minor certificates also cover the 2+2 opposite-double case.
+
+-- MAN-96: exact energy-to-Gram spectral polynomial on original six-coordinate Dirac blocks.
+#print axioms Neoplatonic.LTR.sixMatrix_gram_trace_eq_entryEnergy
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_gram_trace_eq_energy
+#print axioms Neoplatonic.LTR.sixMatrix_rankOne_gram_cubic
+#print axioms Neoplatonic.LTR.sixMatrix_rankOne_quarterGram_projection
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_oppositeBlock_quarterGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_oppositeBlock_quarterGram
+
+-- MAN-97: complementary idempotents and genuine Hermitian rank-two corner splitting.
+#print axioms Neoplatonic.LTR.sixMatrix_involution_zeroNeutral_complementaryCornerProjections
+#print axioms Neoplatonic.LTR.sixMatrix_involution_neutralTraceTwo_bothCornerRanksTwo
+#print axioms Neoplatonic.LTR.sixMatrix_hermitianInvolution_zeroNeutral_orthogonalCornerSplit
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_cornerOrthogonalSplit
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_cornerOrthogonalSplit
+
+-- MAN-98: exact U(2) unitary row-energy obstruction, conditional step toward saturated metric no-go.
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_firstRow_energy
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_firstRow_halfDichotomy
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_firstRow_cannotBothUnit
+
+-- MAN-99: canonical finite 6×6 Hermitian coordinate commutators and diagonal squares.
+#print axioms Neoplatonic.LTR.sixOppositeDoubleCanonicalA_square
+#print axioms Neoplatonic.LTR.sixOppositeDoubleCanonicalB_square
+#print axioms Neoplatonic.LTR.sixOppositeDoubleCanonicalA_hermitian
+#print axioms Neoplatonic.LTR.sixOppositeDoubleCanonicalB_hermitian
+
+-- MAN-100: true six-coordinate corner square equals the two oriented scaled Gram terms.
+#print axioms Neoplatonic.LTR.sixMatrix_disjointCorner_square
+#print axioms Neoplatonic.LTR.sixMatrix_disjointCorner_hermitianGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_cornerSquare_oppositeGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_cornerSquare_oppositeGram
+
+-- MAN-101: exact complex unitary paired moduli and canonical coordinate norm contradiction.
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_firstColumn_energy
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_secondRow_energy
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_pairedModuli
+#print axioms Neoplatonic.LTR.sixOppositeDoubleCanonicalA_norm_lt_one
+#print axioms Neoplatonic.LTR.sixOppositeDoubleCanonicalB_norm_lt_one
+#print axioms Neoplatonic.LTR.twoMatrix_unitary_canonicalSignedWitness_normObstruction
+
+-- MAN-102: original-coordinate neutral-exchange defect equals the complement of the two oriented Gram projections.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_neutralExchange_defect
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_neutralExchange_defect
+
+-- MAN-103: rank-one true doubled-fibre projection defect.
+#print axioms Neoplatonic.LTR.sixMatrix_rankTwoProjection_sub_rankOneProjection
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_doubleFibre_gramDefectRankOne
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_double00_gramDefectRankOne
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_double01_gramDefectRankOne
+
+-- MAN-104: exact fibre-local neutral exchange Gram compression equals the opposite Dirac Gram defect.
+#print axioms Neoplatonic.LTR.sixMatrix_twoFibre_neutralGram_compressions
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_fibreNeutralGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_fibreNeutralGram
+
+-- MAN-105: a saturated rank-one opposite Gram channel fully occupies any singleton truth fibre.
+#print axioms Neoplatonic.LTR.sixMatrix_idempotent_traceZero_eq_zero
+#print axioms Neoplatonic.LTR.sixMatrix_nestedTraceOneProjectors_equal
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_singleton_finalGram_eq_fibre
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton00_finalGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_singleton01_finalGram
+
+-- MAN-106: saturation forces neutral exchange to vanish at singleton opposite truth atoms.
+#print axioms Neoplatonic.LTR.sixMatrix_hermitianGramCompression_zero_forces_zero
+#print axioms Neoplatonic.LTR.sixMatrix_scalarGram
+#print axioms Neoplatonic.LTR.sixMatrix_positiveDoubleImagGram
+#print axioms Neoplatonic.LTR.sixMatrix_negativeDoubleImagGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton00_neutralRow_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_singleton01_neutralRow_zero
+
+-- MAN-107: exact triple-corner separating probe truth-table and sign conjugation.
+#print axioms Neoplatonic.LTR.squareTriple03Probe_coefficient_of_notBad
+#print axioms Neoplatonic.LTR.squareTriple03Sign_square_one
+#print axioms Neoplatonic.LTR.sixTriple03SignMatrix_involution
+#print axioms Neoplatonic.LTR.sixTriple03Probe_signConjugate_plusWitness
+#print axioms Neoplatonic.LTR.squareTriple03Probe_gap01
+#print axioms Neoplatonic.LTR.squareTriple03Probe_gap02
+
+-- MAN-108: exact Connes-Hamming triple-probe contradiction given zero 00-neutral support.
+#print axioms Neoplatonic.LTR.sixTriple03SignMatrix_hermitian
+#print axioms Neoplatonic.LTR.sixMatrix_hermitianInvolution_operatorNorm_one
+#print axioms Neoplatonic.LTR.sixMatrix_hermitianInvolution_signConjugate_norm_one
+#print axioms Neoplatonic.LTR.sixTriple03ProbeImagComm_eq_iDirac
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_zeroNeutralRows_impossible
+
+-- MAN-109: exact labelled Dirac singleton00 no-go under positive saturated Hamming geometry.
+#print axioms Neoplatonic.LTR.sixMatrix_neutralRow_zero_implies_fullRow_zero
+#print axioms Neoplatonic.LTR.sixPlusNeutral_fibre00_orthogonal
+#print axioms Neoplatonic.LTR.sixPlusWitness_00neutral_entry
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton00_noNeutralDirac
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton00_impossible
+
+-- MAN-110: reverse oriented saturated Gram and singleton 11 neutral-row extinction.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_reverseBlock_quarterGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton11_finalGram
+#print axioms Neoplatonic.LTR.sixMatrix_scalarReverseGram
+#print axioms Neoplatonic.LTR.sixMatrix_positiveDoubleImagReverseGram
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton11_neutralRow_zero
+
+-- MAN-111: mirrored triple probe f=(2,3,3,0) and conditional saturated Hamming contradiction.
+#print axioms Neoplatonic.LTR.squareTriple11Probe_coefficient_of_notBad
+#print axioms Neoplatonic.LTR.sixTriple11SignMatrix_involution
+#print axioms Neoplatonic.LTR.sixTriple11SignMatrix_hermitian
+#print axioms Neoplatonic.LTR.sixTriple11Probe_signConjugate_plusWitness
+#print axioms Neoplatonic.LTR.sixTriple11ProbeImagComm_eq_iDirac
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_zeroNeutral11Rows_impossible
+
+-- MAN-112: singleton11 no-go and sharp pure-positive-saturation opposite-double classification.
+#print axioms Neoplatonic.LTR.sixPlusNeutral_fibre11_orthogonal
+#print axioms Neoplatonic.LTR.sixPlusWitness_11neutral_entry
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton11_noNeutralDirac
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_singleton11_impossible
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_onlyOppositeDoubles
+
+-- MAN-113: true 2+2 neutral exchange splits into two rank-one defect channels.
+#print axioms Neoplatonic.LTR.sixMatrix_neutralGram_eq_sum_oppositeDefects
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_neutralGram_twoDefects
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_double00_defect
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_double11_defect
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_oppositeDouble_twoRankOneChannels
+
+-- MAN-114: neutral exchange Gram orthogonality across opposite truth fibres.
+#print axioms Neoplatonic.LTR.sixMatrix_twoFibre_neutralGram_cross_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_neutralCrossGram_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_neutralCrossGram_zero
+
+-- MAN-117: original 6D 2x2 neutral-channel transition traces are doubly stochastic.
+#print axioms Neoplatonic.LTR.twoByTwo_complex_bistochastic_oppositeEqual
+#print axioms Neoplatonic.LTR.sixMatrix_twoByTwo_transitionTrace_bistochastic
+#print axioms Neoplatonic.LTR.sixPlusNeutral_eq_fibre01_add_fibre10
+#print axioms Neoplatonic.LTR.sixMatrix_trace_doubleCompression_eq_leftCompression
+#print axioms Neoplatonic.LTR.sixMatrix_isometry_columnTrace
+#print axioms Neoplatonic.LTR.sixPlusNeutral_mul_fibre1_or_fibre2
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_oppositeDouble_transitionTrace
+
+-- MAN-116: Connes truth-equivariance and negative saturated fibre classification.
+#print axioms Neoplatonic.LTR.sixLabelledConnesDistance_truthEquiv
+#print axioms Neoplatonic.LTR.sixTruthMultiplicity_truthEquiv
+#print axioms Neoplatonic.LTR.sixTruthFibreBlock_truthEquiv
+#print axioms Neoplatonic.LTR.sixTruthFibreBlockEnergy_truthEquiv
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_truthTranslation
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_onlyOppositeDoubles
+
+-- MAN-118: positive transition energies and doubly-stochastic half-energy gate.
+#print axioms Neoplatonic.LTR.sixMatrix_transitionTrace_eq_gramTrace
+#print axioms Neoplatonic.LTR.sixMatrix_transitionTrace_nonnegativeReal
+#print axioms Neoplatonic.LTR.twoTransitionNonnegative_rowHalf
+#print axioms Neoplatonic.LTR.twoTransitionNonnegative_bistochastic_bounds
+
+-- MAN-119: original 6D nonnegative neutral-transition half-energy obstruction.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_transitionHalfEnergy
+
+-- MAN-119: scalar Gram spectrum for singleton truth input columns.
+#print axioms Neoplatonic.LTR.sixMatrix_singletonInput_gram_eq_trace_smul_fibre
+#print axioms Neoplatonic.LTR.sixMatrix_singletonInput_gram_nonnegativeScalar
+
+-- MAN-123: abstract opposite-corner zero-product splitting into three actual-sized neutral edges.
+#print axioms Neoplatonic.LTR.sixMatrix_offdiagonal_XY_zero_split
+#print axioms Neoplatonic.LTR.sixMatrix_neutralUndirectedEdge_hermitian
+#print axioms Neoplatonic.LTR.sixMatrix_neutralUndirectedEdge_X_product_zero
+#print axioms Neoplatonic.LTR.sixMatrix_disjointNeutralEdges_product_zero
+#print axioms Neoplatonic.LTR.sixMatrix_offdiagonal_threeEdgeProducts_zero
+
+-- MAN-124: positive signed witness corner off-diagonal in original coordinates.
+#print axioms Neoplatonic.LTR.sixMatrix_corner_offdiagonal_of_zeroSelfBlocks
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_selfFibre_zero
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_actualCorner_offdiagonal
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_actualCorner_twoRows_zero
+
+-- MAN-125: six actual Dirac neutral-edge orthogonality products.
+#print axioms Neoplatonic.LTR.sixTruthFibreProjection_mul_zero_of_distinct
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_actual_neutralEdges_products_zero
+
+-- MAN-128: exact C*-norm of an orthogonal Hermitian edge.
+#print axioms Neoplatonic.LTR.sixMatrix_neutralUndirectedEdge_normSq_eq_orientedNormSq
+
+-- MAN-126: integrated staged norms and original signed three-edge split.
+#print axioms Neoplatonic.LTR.sixMatrix_threeOrthogonalHermitian_unitNorm_obstruction
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_zero12_coordinateA_threeEdges
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_zero12_coordinateB_threeEdges
+#print axioms Neoplatonic.LTR.sixMatrix_singletonInput_opNormSq_eq_entryEnergy
+
+-- MAN-127: corner-neutral Hermitian edge equals original signed truth block.
+#print axioms Neoplatonic.LTR.sixMatrix_cornerNeutralBlock_forward
+#print axioms Neoplatonic.LTR.sixMatrix_neutralUndirectedEdge_eq_originalTruthEdge
+
+-- MAN-130: singleton neutral edge norm square is a trace energy.
+#print axioms Neoplatonic.LTR.sixMatrix_singletonNeutralEdge_trace_eq_normSq
+#print axioms Neoplatonic.LTR.sixMatrix_singletonNeutralEdge_halfEnergy_normSq_le
+
+-- MAN-129: actual labelled positive neutral edge equals original truth block.
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_actualNeutralEdge_eq_truthBlock
+
+-- MAN-134: integrate actual signed corner norm, true undirected opposite edge, and scalar three-channel no-go.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_halfCorner_norm_le
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_corner_eq_undirected03
+#print axioms Neoplatonic.LTR.sixLabelled_plusActiveHalf_eq_trueCornerHalf
+#print axioms Neoplatonic.LTR.sixMatrix_bistochastic_threeEdge_unitNorm_impossible
+
+-- MAN-135: actual labelled six-dimensional positive Hamming saturation norm no-go.
+#print axioms Neoplatonic.LTR.sixTruthUndirectedBlock_swap
+#print axioms Neoplatonic.LTR.sixMatrix_singletonNeutralEdge_normSq_of_trace
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated03_actualNorm_impossible
+
+-- MAN-136: mirrored negative saturation and both pure signed six-dimensional no-go.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_saturated12_actualNorm_impossible
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_pureSaturation_impossible
+
+-- MAN-137: maximum positive residual Pauli overlap forces excluded pure saturation.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_maxPositiveImbalance_plusInvolution
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_maxPositiveImbalance_pure
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_maxPositiveImbalance_impossible
+
+-- MAN-138: negative endpoint no-go and strict original six-dimensional residual Pauli overlap.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_maxNegativeImbalance_impossible
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_oppositeEnergyDiff_abs_lt_quarter
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_realPauliMixed_strict_half
+
+-- MAN-139: quantitative real Gram stability approaching forbidden Pauli endpoint.
+#print axioms Neoplatonic.LTR.realGram_nearHalf_oneSignedEnergy_small
+#print axioms Neoplatonic.LTR.realGram_nearHalf_sum_length_near_quarter
+#print axioms Neoplatonic.LTR.realGram_nearHalf_length_difference_sq_le
+
+-- MAN-141: genuine exact-Hamming residual near-saturation quantitative stability.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_nearHalf_realPauli_stability
+
+-- MAN-142: quantitative signed spectral-defect dichotomy at near sharp Pauli overlap.
+#print axioms Neoplatonic.LTR.realGram_nearHalf_positive_signedDefects
+#print axioms Neoplatonic.LTR.realGram_nearHalf_negative_signedDefects
+#print axioms Neoplatonic.LTR.realGram_nearHalf_signedDefect_dichotomy
+
+-- MAN-140: genuine nonsaturated signed corner and neutral exchange defect equations.
+#print axioms Neoplatonic.LTR.sixMatrix_zeroNeutral_fullBlockDefect
+#print axioms Neoplatonic.LTR.sixMatrix_hermitian_zeroNeutral_blockDefect
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_nonSaturated_blockDefect
+
+-- MAN-143: actual labelled nonsaturated spectral-defect Hilbert norm bounds.
+#print axioms Neoplatonic.LTR.sixMatrix_twoContraction_compression_norm_le
+#print axioms Neoplatonic.LTR.sixTruthSectorProjection_generic_norm_le_one
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_nonSaturated_normDefect
+
+-- MAN-144: original Hilbert-square spectral defect is scalar residual projection.
+#print axioms Neoplatonic.LTR.hilbert_square_defect_eq_residual_projection
+#print axioms Neoplatonic.LTR.hilbert_square_defect_norm_eq_residual_scalar
+
+-- MAN-145: exact scalar square transport through actual residual Hilbert representation.
+#print axioms Neoplatonic.LTR.twoEuclideanCstarMatrix_scalarSquare_lift
+#print axioms Neoplatonic.LTR.hilbertIsometricConjugate_scalarSquare_lift
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.residualPlus_scalarSquare_of_pauli
+
+-- MAN-146: exact original Dirac six-dimensional signed defect from residual Pauli scalar.
+#print axioms Neoplatonic.LTR.TwoDirectionExtremalSystem.ambientPlus_defect_norm_eq_pauliScalar
+#print axioms Neoplatonic.LTR.sixMatrix_squaredDefect_opNorm_transport
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_plusDefect_norm_eq_pauliScalar
+
+-- MAN-147: exact real Pauli spectral defect and quantitative 6D leakage.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_plusDefect_norm_eq_realPauli
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_defect_norm_le
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_cornerLeakage
+
+-- MAN-149: exact XY fibre projection and approximate three-channel orthogonality.
+#print axioms Neoplatonic.LTR.sixMatrix_offdiagonal_XY_split_exact
+#print axioms Neoplatonic.LTR.sixMatrix_offdiagonal_XY_split_norm_le
+#print axioms Neoplatonic.LTR.sixMatrix_neutralUndirectedEdge_X_product_eq
+#print axioms Neoplatonic.LTR.sixMatrix_neutralUndirectedEdge_X_norm_le
+#print axioms Neoplatonic.LTR.sixMatrix_offdiagonal_threeEdge_approxOrthogonal
+
+-- MAN-148: original signed witness and neutral projector bit-translation identities.
+#print axioms Neoplatonic.LTR.squareTruthBitP_translationOne
+#print axioms Neoplatonic.LTR.squareTruthBitQ_translationOne
+#print axioms Neoplatonic.LTR.squarePlusNeutral_translationOne_iff
+#print axioms Neoplatonic.LTR.sixLabelled_firstCoordinate_translationOne
+#print axioms Neoplatonic.LTR.sixLabelled_secondCoordinate_translationOne
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_translationOne_eq_negMinus
+#print axioms Neoplatonic.LTR.sixTruthPlusNeutralProjection_translationOne
+
+-- MAN-151: sign-flipped real Pauli imbalance and negative signed defect bound.
+#print axioms Neoplatonic.LTR.sixOrientedOppositeEnergyImbalance_translationOne_neg
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_negativeNearHalf_minusDefect_norm_le
+
+-- MAN-153: quantitative C*-norm gap for almost orthogonal Hermitian channels.
+#print axioms Neoplatonic.LTR.sixMatrix_twoHermitian_sum_normSq_le
+#print axioms Neoplatonic.LTR.sixMatrix_orthogonalHermitian_edgePair_normSq_eq_max
+#print axioms Neoplatonic.LTR.sixMatrix_threeChannel_perturbed_normSq_le
+#print axioms Neoplatonic.LTR.sixMatrix_threeChannel_perturbed_halfEnergy_norm_lt_one
+
+-- MAN-150: actual near-half neutral edge product bound for each signed coordinate.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_actualEdges_smallProducts
+
+-- MAN-152: actual negative-signed corner-neutral leakage and isometry defect bounds.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_negativeNearHalf_cornerLeakage
+
+-- MAN-154: true nonsaturated coordinate four-edge signed Dirac decompositions.
+#print axioms Neoplatonic.LTR.sixLabelled_coordinateA_fourEdges
+#print axioms Neoplatonic.LTR.sixLabelled_coordinateB_fourEdges
+
+-- MAN-155: robust four-channel C*-norm obstruction with extra opposite neutral edge.
+#print axioms Neoplatonic.LTR.sixMatrix_fourChannel_perturbed_halfEnergy_norm_lt_one
+#print axioms Neoplatonic.LTR.sixMatrix_fourChannel_perturbed_unitNorm_impossible
+
+-- MAN-156: Hermitian first coordinate and additional unsaturated neutral-opposite channel.
+#print axioms Neoplatonic.LTR.sixLabelled_firstCoordinate_isHermitian
+#print axioms Neoplatonic.LTR.sixPlusOppositeNeutralEdge_isHermitian
+
+-- MAN-157: exact-Hamming positive signed and unsaturated active half-corner uniform contractions.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_plusWitness_norm_le_one
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_plusActiveHalf_norm_le
+
+-- MAN-158: quantitative opposite Dirac energy concentration near positive Pauli saturation.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_nearPositive_singleton03_energy12_le
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_nearPositive_singleton03_energy03_band
+
+-- MAN-159: opposite-neutral fourth-edge singleton squared norm equals original E12.
+#print axioms Neoplatonic.LTR.sixLabelled_firstCoordinate_opposite12_orientedBlock
+#print axioms Neoplatonic.LTR.sixLabelled_firstCoordinate_opposite12_energy_eq
+#print axioms Neoplatonic.LTR.sixLabelled_singletonNeutral2_fourthEdge_normSq_eq_energy12
+#print axioms Neoplatonic.LTR.sixLabelled_singletonNeutral1_fourthEdge_normSq_eq_energy12
+#print axioms Neoplatonic.LTR.sixLabelled_singletonNeutralEither_fourthEdge_normSq_eq_energy12
+
+-- MAN-160: positive near-half original fourth-edge squared and scalar delta budgets.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_singletonFourthEdge_normSq_le
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_singletonFourthEdge_norm_le
+
+-- MAN-161: exact signed trace defect and near-half 12-epsilon rigidity.
+#print axioms Neoplatonic.LTR.sixMatrix_signedDiagonalSum_norm_le_six
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_traceDefect_signedIdentity
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_traceRigidity
+
+-- MAN-162: epsilon<1/8 forces neutral fibre singletons and suppresses E12/J.
+#print axioms Neoplatonic.LTR.sixTruth_plusNeutral_multiplicity_positive
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_neutralSingletons
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_E03_upper
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_E12_le_twoEpsilon
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_J_normSq_le_twoEpsilon
+
+-- MAN-163: approximate bistochastic half-pair and robust four-channel unit obstruction.
+#print axioms Neoplatonic.LTR.fourTransition_approxBistochastic_halfPair
+#print axioms Neoplatonic.LTR.sixMatrix_approxBistochastic_fourChannel_unitNorm_impossible
+
+-- MAN-164: nonsaturated local Gram identities and rank-sensitive trace bounds.
+#print axioms Neoplatonic.LTR.sixMatrix_twoFibre_neutralGram_perturbedCompressions
+#print axioms Neoplatonic.LTR.sixTruthFibreProjection_defectTrace_norm_le
+#print axioms Neoplatonic.LTR.sixMatrix_neutralColumnTrace_defect
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_nonsaturated_fibreNeutralGram
+#print axioms Neoplatonic.LTR.sixMatrix_transitionTrace_rowSum
+#print axioms Neoplatonic.LTR.sixMatrix_transitionTrace_columnSum
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_nonsaturated_transitionTable_traceIdentities
+
+-- MAN-165: genuine 2+2 near-half transition energy row and column bounds.
+#print axioms Neoplatonic.LTR.sixTruthFibre_transitionTrace_real_nonneg
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_oppositeDouble_transitionBudgets
+
+-- MAN-166: rational 1/250 Pauli window gives a strict four-channel norm obstruction.
+#print axioms Neoplatonic.LTR.sixMatrix_fourthEdge_twoOver250_norm_le_nineOver100
+#print axioms Neoplatonic.LTR.sixMatrix_approxBistochastic_fourChannel_oneOver250_impossible
+
+-- MAN-167: original 6D positive near-half (2,1,1,2) contradiction.
+#print axioms Neoplatonic.LTR.sixMatrix_singletonNeutralEdge_normSq_eq_transitionTraceRe
+#print axioms Neoplatonic.LTR.sixMatrix_halfCorner_edgeProduct_oneOver250
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_oppositeDouble_impossible
+
+-- MAN-168: nonsaturated singleton output neutral-row energy budget.
+#print axioms Neoplatonic.LTR.sixMatrix_nearHalf_singletonRow_scalarBudget
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_singletonCorner_rowBudget
+
+-- MAN-169: singleton output trace-norm equality and exact triple-probe deviation.
+#print axioms Neoplatonic.LTR.sixMatrix_singletonOutputEdge_normSq_eq_transitionTraceRe
+#print axioms Neoplatonic.LTR.sixTriple03Probe_deviation_eq_fourNeutralEdges
+#print axioms Neoplatonic.LTR.sixMatrix_signPerturbedProbe_norm_le_two
+
+-- MAN-170: true original 6D singleton 00 near-half separating-probe contradiction.
+#print axioms Neoplatonic.LTR.sixLabelled_plusWitness_singleton00_neutralEdge_normSq_eq_rowEnergy
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_singleton00_impossible
+
+-- MAN-171: uniform six-dimensional signed Pauli exclusion margin.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_singleton11_impossible
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_uniform_impossible
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_negativeNearHalf_uniform_impossible
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_realPauliMixed_abs_lt_62over125
+
+-- MAN-172: positive contraction diagonal and one-sided spectral defect traces.
+#print axioms Neoplatonic.LTR.sixMatrix_contraction_squareDefect_diagonal_re_nonneg
+#print axioms Neoplatonic.LTR.sixTruthFibre_contraction_squareDefect_trace_re_nonneg
+#print axioms Neoplatonic.LTR.sixMatrix_signedDiagonal_re_lower_of_nonneg
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_plusDefect_fibreTrace_re_nonneg
+
+-- MAN-173: sharpened one-sided near-half fourth-edge and transition row budgets.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_E03_upper_sharp
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_E12_le_epsilon
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_J_normSq_le_epsilon
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_oppositeDouble_rows_sharp
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_positiveNearHalf_oppositeDouble_transitionBudgets_sharp
+
+-- MAN-174: neutral 4x4 block forces rank≤4 of original signed witness.
+#print axioms Neoplatonic.LTR.sixMatrix_rank_add_le
+#print axioms Neoplatonic.LTR.sixMatrix_zeroNeutral_rank_le_twoComplement
+#print axioms Neoplatonic.LTR.sixTruthFibreProjection_rank_eq_multiplicity
+#print axioms Neoplatonic.LTR.sixMinusNeutral_complement_eq_plusNeutral
+#print axioms Neoplatonic.LTR.sixPlusNeutral_projection_rank_eq_fibreSum
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_rank_le_four_of_neutralSingletons
+
+-- MAN-175: rank deficiency forces full scalar residual projection defect.
+#print axioms Neoplatonic.LTR.sixMatrix_scalarProjection_defect_rightInverse
+#print axioms Neoplatonic.LTR.sixMatrix_scalarProjection_defect_fullRank
+#print axioms Neoplatonic.LTR.sixMatrix_rank_le_four_scalarProjection_defect_eq_one
+#print axioms Neoplatonic.LTR.sixLabelled_minusWitness_overneutral_scalarDefect_eq_one
+
+-- MAN-176: ambient scalar spectral projection transfers to genuine 6x6 rank obstruction.
+#print axioms Neoplatonic.LTR.sixMatrix_residualProjection_transport_idempotent
+#print axioms Neoplatonic.LTR.sixMatrix_residualScalarSquare_transport
+#print axioms Neoplatonic.LTR.sixMatrix_rank_le_four_residualSquare_scalar_zero
+
+-- MAN-177: original exact-Hamming 6D residual Pauli sum vanishes under rank≤4.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_plusRankLeFour_pauliScalar_zero
+
+-- MAN-178: original negative signed residual Pauli scalar vanishes on singleton neutral fibres.
+#print axioms Neoplatonic.LTR.sixMatrix_rank_neg_eq
+#print axioms Neoplatonic.LTR.sixLabelled_minusNeutralSingletons_translatedPlus_rank_le_four
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_minusResidualPauli_zero
+
+-- MAN-179: full Hermitian residual matrix vanishes under overneutral signed rank obstruction.
+#print axioms Neoplatonic.LTR.sixMatrix_twoDim_hermitian_square_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_translatedResidual_sum_zero
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_translatedResidual_opposites
+
+-- MAN-180: original negative Hamming witness obeys the exact cubic W³=W.
+#print axioms Neoplatonic.LTR.sixMatrix_complement_projection_idempotent
+#print axioms Neoplatonic.LTR.sixMatrix_hermitian_square_idempotent_cubic
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_translatedPlus_square_idempotent
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_minus_square_idempotent
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_minus_cubic
+
+-- MAN-181: exact original overneutral Pauli overlap sign and opposite energy ordering.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_pauliImbalance_eq_residualSquares
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_pauliImbalance_nonneg
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_oppositeEnergy_order
+
+-- MAN-182: interior signed Pauli chambers for the two opposite singleton pairs.
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_opposite00and11Singletons_pauliImbalance_nonpos
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_opposite01and10Singletons_positivePauliChamber
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_opposite00and11Singletons_negativePauliChamber
+
+-- MAN-183: overneutral interior Pauli Gram lengths and original energy equality.
+#print axioms Neoplatonic.LTR.realGram_sum_eq_mixed_forces_equal_lengths
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_residualPauli_lengths_equal
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_energyDiff_eq_residualPauliLength
+
+-- MAN-184: overneutral cubic exchange cancellation and sharp rank gate.
+#print axioms Neoplatonic.LTR.sixMatrix_zeroNeutral_rank_le_complement_plus_exchange
+#print axioms Neoplatonic.LTR.sixMatrix_zeroNeutral_cubic_exchange_sandwich_zero
+#print axioms Neoplatonic.LTR.sixMatrix_zeroNeutral_exchange_rank_two
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_minus_cubic_exchange_sandwich_zero
+
+-- MAN-185: genuine minus signed quartet certifies rank four and rank-two exchange.
+#print axioms Neoplatonic.LTR.sixMatrix_rank_eq_finrank_range_toEuclideanLin
+#print axioms Neoplatonic.LTR.sixMatrix_rank_ge_four_of_orthonormal_square_one
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_minusWitness_rank_ge_four
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_minusWitness_rank_eq_four
+#print axioms Neoplatonic.LTR.sixLabelled_exactHamming_overneutral_minus_exchange_rank_two
+
+-- MAN-186: full-rank exchange factorization and exact Hermitian corner cancellation.
+#print axioms Neoplatonic.LTR.sixMatrix_fullExchange_exists_rightFactor
+#print axioms Neoplatonic.LTR.sixMatrix_rightFactor_sandwich_zero_forces_corner_zero
+#print axioms Neoplatonic.LTR.sixMatrix_fullRankExchange_sandwich_zero_forces_corner_zero
+
+-- PM-01: Audit binder invariance and specification mutations.
 #print axioms Neoplatonic.LTR.proofMutation_forallAlphaEq
 #print axioms Neoplatonic.LTR.proofMutation_nestedAlphaEq
 #print axioms Neoplatonic.LTR.proofMutation_lookupPrefixRenamed
