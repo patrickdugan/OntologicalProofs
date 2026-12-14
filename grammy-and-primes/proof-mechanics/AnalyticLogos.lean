@@ -555,3 +555,218 @@ theorem rh_of_exact_moment_extension (G : ℂ → ℂ)
 #print axioms rh_of_prime_germ_extension
 
 end GrammyAndPrimes.ExactXiState
+
+
+/-! # GAP-DEC-07: actual xi and reflected Hadamard sum.
+
+The explicit Hadamard hypothesis below matches the pinned upstream
+hasSum_hadamard_riemannXi statement (with its constant C). The theorem
+does not assume RH to obtain the reflected sum or positive normalization
+of its real part. Nonemptiness of the zero set is a separate input.
+-/
+
+namespace GrammyAndPrimes.ExactXiState
+open Complex Filter Set
+open scoped Topology
+
+abbrev XiZero := {s : ℂ // xi s = 0}
+
+def multiplicity (ρ : XiZero) : ℕ := analyticOrderNatAt xi ρ.1
+
+theorem xi_zero_strip (ρ : XiZero) : 0 < ρ.1.re ∧ ρ.1.re < 1 := by
+  constructor
+  · by_contra hn
+    have hs : 1 ≤ (1 - ρ.1).re := by
+      simp only [Complex.sub_re, Complex.one_re]
+      linarith [le_of_not_gt hn]
+    exact xi_right_ne_zero hs (by rw [xi_symm, ρ.2])
+  · by_contra hn
+    exact xi_right_ne_zero (le_of_not_gt hn) ρ.2
+
+theorem multiplicity_pos (ρ : XiZero) : 0 < multiplicity ρ := by
+  unfold multiplicity analyticOrderNatAt
+  apply ENat.toNat_pos
+  · exact (xi_analytic ρ.1).analyticOrderAt_ne_zero.mpr ρ.2
+  · apply GrammyAndPrimes.AnalyticLogos.finite_order xi_analytic
+    rw [xi_one]
+    norm_num
+
+theorem xi_deriv_reflect (s : ℂ) : deriv xi (1-s) = -deriv xi s := by
+  have h : HasDerivAt (fun z : ℂ => 1-z) (-1) s := by
+    simpa using (hasDerivAt_const s (1 : ℂ)).sub (hasDerivAt_id s)
+  have hd := ((xi_entire (1-s)).hasDerivAt.comp s h).deriv
+  have he : (fun z : ℂ => xi (1-z)) = xi := funext xi_symm
+  change deriv (fun z : ℂ => xi (1-z)) s = deriv xi (1-s) * (-1) at hd
+  rw [he] at hd
+  linear_combination hd
+
+/-- The exact interface to the upstream genus-one Hadamard theorem.
+C cancels when the identity is compared at s and 1-s. -/
+def HadamardContract (C : ℂ) : Prop :=
+  ∀ s : ℂ, xi s ≠ 0 →
+    HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) *
+      (1/(s-ρ.1) + 1/ρ.1)) (deriv xi s / xi s + C)
+
+theorem reflected_hadamard {C : ℂ} (hh : HadamardContract C)
+    (s : ℂ) (hs : xi s ≠ 0) :
+    HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) *
+      (1/(s-ρ.1) - 1/(1-s-ρ.1))) (2 * (deriv xi s / xi s)) := by
+  have hs' : xi (1-s) ≠ 0 := by rwa [xi_symm]
+  have h := (hh s hs).sub (hh (1-s) hs')
+  rw [xi_symm, xi_deriv_reflect] at h
+  convert h using 1
+  · funext ρ
+    ring
+  · ring
+
+theorem raw_zero_is_germ : rawMoment 0 = germ 0 :=
+  arithmeticSeries_valid.coeff_zero _
+
+theorem raw_zero_value : rawMoment 0 = (deriv xi (3/2) / xi (3/2)) / 2 := by
+  rw [raw_zero_is_germ]
+  simp [germ, point_zero]
+
+private theorem inv_re_pos (z : ℂ) (h : 0 < z.re) : 0 < (1/z).re := by
+  rw [one_div, Complex.inv_re]
+  apply div_pos h
+  apply Complex.normSq_pos.mpr
+  intro he
+  rw [he, Complex.zero_re] at h
+  exact lt_irrefl _ h
+
+private theorem inv_re_neg (z : ℂ) (h : z.re < 0) : (1/z).re < 0 := by
+  rw [one_div, Complex.inv_re]
+  apply div_neg_of_neg_of_pos h
+  apply Complex.normSq_pos.mpr
+  intro he
+  rw [he, Complex.zero_re] at h
+  exact lt_irrefl _ h
+
+/-- Every zero, even an off-line zero, contributes strictly positive
+real mass to the reflected sum at 3/2. -/
+theorem reflected_mass_term_pos (ρ : XiZero) :
+    0 < ((multiplicity ρ : ℂ) *
+      (1/((3/2 : ℂ)-ρ.1) - 1/((1-(3/2 : ℂ))-ρ.1))).re := by
+  obtain ⟨hlo, hhi⟩ := xi_zero_strip ρ
+  have hp : 0 < ((3/2 : ℂ)-ρ.1).re := by
+    simp only [Complex.sub_re]
+    norm_num
+    linarith
+  have hn : (((1-(3/2 : ℂ))-ρ.1)).re < 0 := by
+    simp only [Complex.sub_re, Complex.one_re]
+    norm_num
+    linarith
+  have ha := inv_re_pos _ hp
+  have hb := inv_re_neg _ hn
+  simp only [Complex.mul_re, Complex.natCast_re, Complex.natCast_im,
+    zero_mul, sub_zero, Complex.sub_re]
+  exact mul_pos (by exact_mod_cast multiplicity_pos ρ) (by linarith)
+
+theorem reflected_normalizer_hasSum {C : ℂ} (hh : HadamardContract C) :
+    HasSum (fun ρ : XiZero => ((multiplicity ρ : ℂ) *
+      (1/((3/2 : ℂ)-ρ.1) - 1/((1-(3/2 : ℂ))-ρ.1))) / 4)
+      (rawMoment 0) := by
+  have hs : xi (3/2 : ℂ) ≠ 0 := xi_right_ne_zero (by norm_num)
+  have h := (reflected_hadamard hh _ hs).div_const 4
+  rw [raw_zero_value]
+  convert h using 1 <;> ring
+
+theorem normalizer_re_positive {C : ℂ} (hh : HadamardContract C)
+    (hne : Nonempty XiZero) : 0 < (rawMoment 0).re := by
+  obtain ⟨ρ₀⟩ := hne
+  have h := Complex.hasSum_re (reflected_normalizer_hasSum hh)
+  have hpos (ρ : XiZero) :
+      0 < (((multiplicity ρ : ℂ) *
+        (1/((3/2 : ℂ)-ρ.1) - 1/((1-(3/2 : ℂ))-ρ.1))) / 4).re := by
+    rw [div_eq_mul_inv, Complex.mul_re]
+    norm_num
+    linarith [reflected_mass_term_pos ρ]
+  have hp := h.summable.tsum_pos (fun ρ => (hpos ρ).le) ρ₀ (hpos ρ₀)
+  simpa only [h.tsum_eq] using hp
+
+def ordinateNode (ρ : XiZero) : ℝ := (1 + ρ.1.im^2)⁻¹
+def ordinateWeight (ρ : XiZero) : ℝ := (multiplicity ρ : ℝ) * ordinateNode ρ / 2
+
+theorem ordinateNode_pos (ρ : XiZero) : 0 < ordinateNode ρ := by
+  unfold ordinateNode
+  positivity
+
+theorem ordinateNode_le_one (ρ : XiZero) : ordinateNode ρ ≤ 1 := by
+  unfold ordinateNode
+  exact inv_le_one_of_one_le₀ (by nlinarith [sq_nonneg ρ.1.im])
+
+theorem ordinateWeight_pos (ρ : XiZero) : 0 < ordinateWeight ρ := by
+  unfold ordinateWeight
+  exact div_pos (mul_pos (by exact_mod_cast multiplicity_pos ρ) (ordinateNode_pos ρ))
+    (by norm_num)
+
+/-- On RH, the reflected sum at 3/2 becomes a genuine positive atomic
+measure, with all zeros counted by their actual multiplicity. -/
+theorem reflected_term_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
+    ((multiplicity ρ : ℂ) *
+      (1/((3/2 : ℂ)-ρ.1) - 1/((1-(3/2 : ℂ))-ρ.1))) / 4 =
+      (ordinateWeight ρ : ℂ) := by
+  have hre := xi_zero_line_of_rh hRH ρ.2
+  let y : ℝ := ρ.1.im
+  have hr : ρ.1 = (1/2 : ℂ) + Complex.I * (y : ℂ) := by
+    apply Complex.ext <;> simp [hre, y]
+  have ha : (1 : ℂ) - Complex.I * (y : ℂ) ≠ 0 := by
+    intro h
+    have hh := congrArg Complex.re h
+    simp at hh
+  have hb : (-1 : ℂ) - Complex.I * (y : ℂ) ≠ 0 := by
+    intro h
+    have hh := congrArg Complex.re h
+    simp at hh
+  have hd : (1 : ℂ) + (y : ℂ)^2 ≠ 0 := by
+    have h : (0 : ℝ) < 1 + y^2 := by positivity
+    exact_mod_cast h.ne'
+  have hp : ((1 : ℂ) - Complex.I * (y : ℂ)) *
+      ((-1 : ℂ) - Complex.I * (y : ℂ)) = -(1+(y : ℂ)^2) := by
+    calc
+      _ = -1 + Complex.I^2 * (y : ℂ)^2 := by ring
+      _ = _ := by rw [Complex.I_sq]; ring
+  have hdiff : 1/((1 : ℂ) - Complex.I * (y : ℂ)) -
+      1/((-1 : ℂ) - Complex.I * (y : ℂ)) = 2/(1+(y : ℂ)^2) := by
+    calc
+      _ = (-2 : ℂ) / (((1 : ℂ) - Complex.I * (y : ℂ)) *
+        ((-1 : ℂ) - Complex.I * (y : ℂ))) := by
+        field_simp [ha, hb] <;> ring
+      _ = _ := by rw [hp]; ring
+  have h1 : (3/2 : ℂ) - ρ.1 = 1 - Complex.I * (y : ℂ) := by rw [hr]; ring
+  have h2 : (1-(3/2 : ℂ)) - ρ.1 = -1 - Complex.I * (y : ℂ) := by rw [hr]; ring
+  rw [h1, h2, hdiff]
+  unfold ordinateWeight ordinateNode
+  push_cast
+  change (multiplicity ρ : ℂ) * (2/(1+(y : ℂ)^2)) / 4 =
+    (multiplicity ρ : ℂ) * (1+(y : ℂ)^2)⁻¹ / 2
+  ring
+
+theorem normalizer_atoms_of_rh {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) :
+    HasSum (fun ρ : XiZero => (ordinateWeight ρ : ℂ)) (rawMoment 0) := by
+  apply (reflected_normalizer_hasSum hh).congr_fun
+  exact reflected_term_of_rh hRH
+
+theorem normalizer_real_of_rh {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) : (rawMoment 0).im = 0 := by
+  have h := Complex.hasSum_im (normalizer_atoms_of_rh hh hRH)
+  simpa using h.tsum_eq.symm
+
+theorem ordinate_weights_summable {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) : Summable ordinateWeight :=
+  Complex.summable_ofReal.mp (normalizer_atoms_of_rh hh hRH).summable
+
+#print axioms xi_zero_strip
+#print axioms multiplicity_pos
+#print axioms xi_deriv_reflect
+#print axioms reflected_hadamard
+#print axioms raw_zero_value
+#print axioms reflected_mass_term_pos
+#print axioms normalizer_re_positive
+#print axioms reflected_term_of_rh
+#print axioms normalizer_atoms_of_rh
+#print axioms normalizer_real_of_rh
+#print axioms ordinate_weights_summable
+
+end GrammyAndPrimes.ExactXiState
