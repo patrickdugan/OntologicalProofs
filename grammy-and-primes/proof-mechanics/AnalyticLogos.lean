@@ -858,3 +858,136 @@ theorem germ_hasSum_centered_near_zero {C : ℂ} (hh : HadamardContract C) :
 #print axioms germ_hasSum_centered_near_zero
 
 end GrammyAndPrimes.ExactXiState
+
+
+/-! # GAP-DEC-08: absolute double-series extraction.
+
+A fixed norm bound on complex nodes and absolutely summable weights
+suffices. No assumption that the nodes are real or on the critical
+line is needed. The radius 1/2 is a convenient conservative choice
+for xi (the sharper written majorant is 3/4).
+-/
+namespace GrammyAndPrimes.AtomicSeries
+open Filter Set
+open scoped Topology NNReal ENNReal
+
+variable {ι : Type*}
+
+def powerCoeff (a t : ι → ℂ) (n : ℕ) : ℂ :=
+  ∑' i, a i * t i ^ n
+
+def powerSeries (a t : ι → ℂ) : FormalMultilinearSeries ℂ ℂ ℂ :=
+  fun n => ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (powerCoeff a t n)
+
+def resolvent (a t : ι → ℂ) (w : ℂ) : ℂ :=
+  ∑' i, a i / (1 - w * t i)
+
+theorem powerCoeff_norm_bound (a t : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (ht : ∀ i, ‖t i‖ ≤ 2) (n : ℕ) :
+    ‖powerCoeff a t n‖ ≤ (∑' i, ‖a i‖) * (2 : ℝ)^n := by
+  apply tsum_of_norm_bounded (ha.hasSum.mul_right ((2 : ℝ)^n))
+  intro i
+  rw [norm_mul, norm_pow]
+  exact mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg _) (ht i) _) (norm_nonneg _)
+
+/-- This is the coefficient interchange, with an actual convergence
+majorant for the product-indexed family and Mathlib's Fubini theorem. -/
+theorem double_series_identity (a t : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (ht : ∀ i, ‖t i‖ ≤ 2)
+    (w : ℂ) (hw : ‖w‖ < 1/2) :
+    HasSum (fun n : ℕ => powerCoeff a t n * w^n) (resolvent a t w) := by
+  let q : ℝ := 2 * ‖w‖
+  have hq0 : 0 ≤ q := by dsimp [q]; positivity
+  have hq1 : q < 1 := by dsimp [q]; linarith
+  have hgeo : Summable (fun n : ℕ => q^n) :=
+    summable_geometric_of_lt_one hq0 hq1
+  have hmajor : Summable (fun x : ι × ℕ => ‖a x.1‖ * q^x.2) :=
+    ha.mul_of_nonneg hgeo (fun _ => norm_nonneg _) (fun _ => pow_nonneg hq0 _)
+  let f : ι → ℕ → ℂ := fun i n => a i * (w*t i)^n
+  have hs : Summable (Function.uncurry f) := by
+    apply Summable.of_norm_bounded hmajor
+    intro x
+    change ‖a x.1 * (w*t x.1)^x.2‖ ≤ ‖a x.1‖ * q^x.2
+    rw [norm_mul, norm_pow, norm_mul]
+    apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+    apply pow_le_pow_left₀ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    dsimp [q]
+    nlinarith [mul_le_mul_of_nonneg_left (ht x.1) (norm_nonneg w)]
+  have hrow (i : ι) : (∑' n, f i n) = a i / (1 - w*t i) := by
+    have hb : ‖w*t i‖ < 1 := by
+      rw [norm_mul]
+      calc
+        ‖w‖ * ‖t i‖ ≤ q := by
+          dsimp [q]
+          nlinarith [mul_le_mul_of_nonneg_left (ht i) (norm_nonneg w)]
+        _ < 1 := hq1
+    have h := (hasSum_geometric_of_norm_lt_one hb).mul_left (a i)
+    simpa only [f, div_eq_mul_inv] using h.tsum_eq
+  have hcol (n : ℕ) : (∑' i, f i n) = powerCoeff a t n * w^n := by
+    unfold powerCoeff
+    rw [← tsum_mul_right]
+    apply tsum_congr
+    intro i
+    dsimp [f]
+    rw [mul_pow]
+    ring
+  have hsum : Summable (fun n : ℕ => powerCoeff a t n * w^n) := by
+    have h := hs.prod_symm.prod
+    exact h.congr (fun n => hcol n)
+  apply hsum.hasSum_iff.mpr
+  calc
+    (∑' n : ℕ, powerCoeff a t n * w^n) = ∑' n : ℕ, ∑' i, f i n :=
+      tsum_congr (fun n => (hcol n).symm)
+    _ = ∑' i, ∑' n : ℕ, f i n := hs.tsum_comm
+    _ = resolvent a t w := tsum_congr hrow
+
+theorem resolvent_powerSeries (a t : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (ht : ∀ i, ‖t i‖ ≤ 2) :
+    HasFPowerSeriesAt (resolvent a t) (powerSeries a t) 0 := by
+  let r : ℝ≥0 := 1/2
+  refine ⟨(r : ℝ≥0∞), ?_⟩
+  refine {
+    r_le := ?_
+    r_pos := by norm_num [r]
+    hasSum := ?_
+  }
+  · apply FormalMultilinearSeries.le_radius_of_bound (∑' i, ‖a i‖)
+    intro n
+    change ‖ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (powerCoeff a t n)‖ *
+      (r : ℝ)^n ≤ _
+    rw [ContinuousMultilinearMap.norm_mkPiRing]
+    calc
+      _ ≤ ((∑' i, ‖a i‖) * (2 : ℝ)^n) * (r : ℝ)^n :=
+        mul_le_mul_of_nonneg_right (powerCoeff_norm_bound a t ha ht n)
+          (pow_nonneg r.coe_nonneg _)
+      _ = ∑' i, ‖a i‖ := by
+        rw [mul_assoc, ← mul_pow]
+        have he : (2 : ℝ) * (r : ℝ) = 1 := by norm_num [r]
+        rw [he, one_pow, mul_one]
+  · intro w hw
+    have hn : ‖w‖ < (1/2 : ℝ) := by
+      have h := ENNReal.coe_lt_coe.mp (mem_eball_zero_iff.mp hw)
+      exact_mod_cast h
+    simpa [powerSeries, smul_eq_mul, mul_comm, zero_add] using
+      double_series_identity a t ha ht w hn
+
+/-- Matching an actual analytic germ to a summable resolvent identifies
+its coefficient at every degree by uniqueness of analytic series. -/
+theorem coefficients_of_germ (a t : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (ht : ∀ i, ‖t i‖ ≤ 2)
+    (F : ℂ → ℂ) (p : FormalMultilinearSeries ℂ ℂ ℂ)
+    (hp : HasFPowerSeriesAt F p 0)
+    (he : F =ᶠ[𝓝 (0 : ℂ)] resolvent a t) (n : ℕ) :
+    p n (fun _ => 1) = powerCoeff a t n := by
+  have h := hp.eq_formalMultilinearSeries_of_eventually
+    (resolvent_powerSeries a t ha ht) he
+  rw [h]
+  simp [powerSeries]
+
+#print axioms powerCoeff_norm_bound
+#print axioms double_series_identity
+#print axioms resolvent_powerSeries
+#print axioms coefficients_of_germ
+
+end GrammyAndPrimes.AtomicSeries
