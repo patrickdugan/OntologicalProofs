@@ -4,6 +4,7 @@ import Mathlib.Analysis.Complex.Convex
 import Mathlib.Tactic
 import Mathlib.Analysis.Complex.SqrtDeriv
 import Mathlib.NumberTheory.LSeries.Dirichlet
+import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
 /-!
 # Analytic converse interface for the arithmetic moment model
@@ -1128,5 +1129,50 @@ theorem rawMoment_real_of_rh {C : ℂ} (hh : HadamardContract C)
 #print axioms rawMoment_centered_all
 #print axioms rawMoment_ordinate_all
 #print axioms rawMoment_real_of_rh
+
+end GrammyAndPrimes.ExactXiState
+
+
+/-! # GAP-DEC-09: nonempty xi spectrum from the Hadamard contract.
+
+This uses the exact special value xi(2)=pi/6 and the reflected sum.
+A separate numerical first-zero certificate is unnecessary for this
+existence step.
+-/
+
+namespace GrammyAndPrimes.ExactXiState
+open Complex
+
+theorem xi_two : xi 2 = (Real.pi : ℂ)/6 := by
+  have hz : riemannZeta (2 : ℂ) = (Real.pi : ℂ)^2/6 := by
+    have h := riemannZeta_two_mul_nat (k := 1) (by decide)
+    convert h using 1 <;> norm_num [bernoulli_two] <;> ring
+  have hg : Gammaℝ (2 : ℂ) = (Real.pi : ℂ)⁻¹ := by
+    rw [Gammaℝ_def, show -(2 : ℂ)/2 = -1 by norm_num,
+      show (2 : ℂ)/2 = 1 by norm_num, Complex.cpow_neg_one,
+      Complex.Gamma_one, mul_one]
+  have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  rw [xi_factor (s := (2 : ℂ)) (by norm_num), arch, hg, hz]
+  field_simp [hp] <;> ring
+
+theorem xi_nonempty_of_hadamard {C : ℂ} (hh : HadamardContract C) :
+    Nonempty XiZero := by
+  classical
+  by_contra hn
+  letI : IsEmpty XiZero := ⟨fun ρ => hn ⟨ρ⟩⟩
+  have hs (s : ℂ) : xi s ≠ 0 := fun h => hn ⟨⟨s,h⟩⟩
+  have hd (s : ℂ) : deriv xi s = 0 := by
+    have h := (reflected_hadamard hh s (hs s)).tsum_eq
+    rw [tsum_empty] at h
+    have h0 := (mul_eq_zero.mp h.symm).resolve_left (two_ne_zero : (2 : ℂ) ≠ 0)
+    exact (div_eq_zero_iff.mp h0).resolve_right (hs s)
+  have he := is_const_of_deriv_eq_zero xi_entire hd (2 : ℂ) 1
+  rw [xi_two, xi_one] at he
+  have hr := congrArg Complex.re he
+  simp at hr
+  linarith [Real.pi_gt_three]
+
+#print axioms xi_two
+#print axioms xi_nonempty_of_hadamard
 
 end GrammyAndPrimes.ExactXiState
