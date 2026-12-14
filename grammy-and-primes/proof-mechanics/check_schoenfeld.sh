@@ -38,3 +38,14 @@ if grep -q 'sorryAx' "$tmp/replay.log"; then
   echo "unexpected sorryAx in integrated declaration audit" >&2
   exit 1
 fi
+
+# Replay the actual xi correspondence and its analytic continuation reduction.
+xi="$tmp/VerifiedXi.lean"
+printf 'import SchoenfeldRH.Main\n' > "$xi"
+cat "$root/grammy-and-primes/proof-mechanics/AnalyticLogos.lean" >> "$xi"
+cat "$root/grammy-and-primes/proof-mechanics/VerifiedXi.lean.inc" >> "$xi"
+lake env bash -c 'export LEAN_PATH="$1/.lake/build/lib/lean:$LEAN_PATH"; lean "$2"' _ "$root" "$xi" | tee "$tmp/xi-replay.log"
+if grep -q 'sorryAx' "$tmp/xi-replay.log"; then
+  echo "unexpected sorryAx in xi declaration audit" >&2
+  exit 1
+fi
