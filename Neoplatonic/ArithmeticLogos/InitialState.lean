@@ -249,6 +249,7 @@ def polynomialStarAlgebra : StarSubalgebra ℂ Algebra where
   star_mem' := by
     intro g hg
     obtain ⟨p, rfl⟩ := (Polynomial.aeval coordinate : Polynomial ℂ →ₐ[ℂ] Algebra).mem_range.mp hg
+    clear hg
     induction p using Polynomial.induction_on' with
     | add p q hp hq =>
       rw [map_add, star_add]
