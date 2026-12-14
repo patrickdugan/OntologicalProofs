@@ -117,7 +117,7 @@ finite-dimensional, finite-rank, or strict-positivity assumption. -/
 def completeModel (L : Poly →ₗ[ℝ] ℝ) (h : Localizers L) : Model L := by
   let core := formCore L (gram_nonneg h)
   letI : PreInnerProductSpace.Core ℝ Poly := core
-  letI : SeminormedAddCommGroup Poly := InnerProductSpace.Core.toSeminormedAddCommGroup
+  letI : SeminormedAddCommGroup Poly := InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ) (F := Poly)
   letI : InnerProductSpace ℝ Poly := InnerProductSpace.ofCore core
   have hnorm (p : Poly) : ‖shift p‖ ≤ ‖p‖ := by
     change Real.sqrt (L ((X * p) * (X * p))) ≤ Real.sqrt (L (p * p))
@@ -198,7 +198,7 @@ theorem localizers_iff_model (L : Poly →ₗ[ℝ] ℝ) :
 /-- The unit polynomial gives a normalized cyclic state whenever L(1)=1. -/
 theorem model_unit {L : Poly →ₗ[ℝ] ℝ} (M : Model L) (h : L 1 = 1) :
     inner ℝ (M.obs 1) (M.obs 1) = 1 := by
-  simpa using (M.reproduces 1 1).trans (by simpa using h)
+  rw [M.reproduces, one_mul, h]
 
 /-- All polynomial moments are exact. -/
 theorem model_moment {L : Poly →ₗ[ℝ] ℝ} (M : Model L) (n : ℕ) :
