@@ -140,7 +140,7 @@ theorem no_split_of_envelope {α : Type u} {prior : α → α → Prop}
     calc
       _ ≤ PrimeExcess t k + C * t ^ (2 * k) := hledger
       _ ≤ A * t * t ^ (2 * k) + C * t ^ (2 * k) :=
-        add_le_add_right (hb t htT) _
+        by linarith only [hb t htT]
       _ = _ := by ring
   have hcancel : (d : ℝ) * t ^ 2 ≤ A * t + C :=
     by
@@ -185,6 +185,36 @@ theorem rh_unique_first_principle {α : Type u}
   unique_first_principle_of_envelope prior wf commonEffect seed
     (power_envelope_of_schoenfeld (rhToSchoenfeld rh)) ledger
 
+/-- Once the analytic envelope is available, the ledger has exactly the
+strength of ruling out coalescing distinct roots. This is a dependency
+audit, not an arithmetic construction of the ledger. -/
+theorem split_ledger_iff_no_split {α : Type u} {prior : α → α → Prop}
+    (env : PowerEnvelope) :
+    SplitLedger prior ↔
+      ∀ r s z : α, Root prior r → Root prior s →
+        Reach prior r z → Reach prior s z → r = s := by
+  constructor
+  · intro ledger r s z hr hs hrz hsz
+    exact no_split_of_envelope env ledger r s z hr hs hrz hsz
+  · intro h r s z hr hs hrz hsz hrs
+    exact False.elim (hrs (h r s z hr hs hrz hsz))
+
+/-- The earlier conditional theorem's remaining premise is equivalent to
+the desired conclusion when its other mathematical assumptions are fixed. -/
+theorem split_ledger_iff_unique_first_principle {α : Type u}
+    (prior : α → α → Prop) (wf : WellFounded prior)
+    (commonEffect : ∀ x y : α, ∃ z : α, Reach prior x z ∧ Reach prior y z)
+    (seed : α) (env : PowerEnvelope) :
+    SplitLedger prior ↔ ∃! g : α, FirstPrinciple prior g := by
+  constructor
+  · exact unique_first_principle_of_envelope prior wf commonEffect seed env
+  · rintro ⟨g, hg, _⟩
+    intro r s z hr hs _ _ hrs
+    exact False.elim (hrs ((ancestor_of_root_eq hr (hg.2 r)).symm.trans
+      (ancestor_of_root_eq hs (hg.2 s))))
+
+#print axioms split_ledger_iff_no_split
+#print axioms split_ledger_iff_unique_first_principle
 #print axioms log_sq_le_four_mul
 #print axioms power_envelope_of_schoenfeld
 #print axioms contrast_separates
