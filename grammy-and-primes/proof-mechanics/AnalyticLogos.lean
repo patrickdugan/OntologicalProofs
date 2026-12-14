@@ -1036,7 +1036,11 @@ theorem centeredWeight_hasSum {C : ℂ} (hh : HadamardContract C) :
     HasSum centeredWeight (rawMoment 0) := by
   have h := (germ_hasSum_centered_near_zero hh).self_of_nhds
   rw [← raw_zero_is_germ] at h
-  simpa [centeredWeight, centeredDen] using h
+  change HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) /
+    (2*(1-0-(ρ.1-(1/2 : ℂ))^2))) (rawMoment 0) at h
+  change HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) /
+    (2*(1-(ρ.1-(1/2 : ℂ))^2))) (rawMoment 0)
+  simpa only [sub_zero] using h
 
 theorem centeredWeight_norm_summable {C : ℂ} (hh : HadamardContract C) :
     Summable (fun ρ : XiZero => ‖centeredWeight ρ‖) :=
@@ -1091,10 +1095,14 @@ theorem centeredNode_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
 
 theorem centeredWeight_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
     centeredWeight ρ = (ordinateWeight ρ : ℂ) := by
+  have hn : (1 : ℂ) + (ρ.1.im : ℂ)^2 ≠ 0 := by
+    have h : (0 : ℝ) < 1 + ρ.1.im^2 := by positivity
+    exact_mod_cast h.ne'
   unfold centeredWeight ordinateWeight ordinateNode
   rw [centeredDen_of_rh hRH ρ]
   push_cast
-  ring
+  field_simp [hn]
+  <;> ring
 
 /-- The precise positive real moment identity at every order. -/
 theorem rawMoment_ordinate_all {C : ℂ} (hh : HadamardContract C)
