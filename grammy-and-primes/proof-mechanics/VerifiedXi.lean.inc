@@ -193,3 +193,34 @@ theorem pinned_polynomial_witness (hn : ¬ RiemannHypothesis) (K : ℝ) :
 #print axioms pinned_polynomial_witness
 
 end GrammyAndPrimes.ExactXiState
+
+
+namespace GrammyAndPrimes.ExactXiState
+open GrammyAndPrimes.ChebyshevLogos
+open scoped ENNReal
+
+/-! GAP-DEC-14: the finite Chebyshev trace and its analytic continuation
+criterion specialized to the previously checked actual xi theorem. -/
+
+theorem pinned_diskMoment_eq_traceMoment (n : ℕ) :
+    diskMoment n = traceMoment n :=
+  diskMoment_eq_traceMoment pinned_xi_hadamard n
+
+theorem pinned_rh_iff_trace_bound :
+    RiemannHypothesis ↔ ∀ n : ℕ, ‖traceMoment n‖ ≤ ‖rawMoment 0‖ :=
+  rh_iff_trace_bound pinned_xi_hadamard
+
+theorem pinned_rh_iff_bounded_trace :
+    RiemannHypothesis ↔ ∃ K : ℝ, ∀ n : ℕ, ‖traceMoment n‖ ≤ K :=
+  rh_iff_bounded_trace pinned_xi_hadamard
+
+theorem pinned_rh_iff_unit_radius :
+    RiemannHypothesis ↔ (1:ℝ≥0∞) ≤ diskSeries.radius :=
+  rh_iff_unit_radius pinned_xi_hadamard
+
+#print axioms pinned_diskMoment_eq_traceMoment
+#print axioms pinned_rh_iff_trace_bound
+#print axioms pinned_rh_iff_bounded_trace
+#print axioms pinned_rh_iff_unit_radius
+
+end GrammyAndPrimes.ExactXiState
