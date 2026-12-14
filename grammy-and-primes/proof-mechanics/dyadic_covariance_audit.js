@@ -89,17 +89,20 @@ function auditDyadicCovariance(){
       decimalLower8:fmt(a,den,false),decimalUpper8:fmt(b,den,true)};
   }
   let triangleChecks=0,pairChecks=0,parsevalChecks=0,overlapChecks=0,scaleCount=0;
-  const shells=[];
-  for(let j=0;j<J;j++){
-    const X=2**j,R=2*X,xb=BigInt(X);
+  const shells=[],prefixes=[];
+  const windows=[];
+  for(let j=0;j<J;j++)windows.push({kind:"shell",j,X:2**j,L:2**j,R:2**(j+1)});
+  for(let j=0;j<=J;j++)windows.push({kind:"prefix",j,X:2**j,L:0,R:2**j});
+  for(const {kind,j,X,L,R} of windows){
+    const xb=BigInt(X);
     const den=12n*S*S*xb**3n;
     const res=S*S*xb*xb;
-    const m0=prefixLo[R]-prefixLo[X]-xb*S/2n;
-    const m1=prefixHi[R]-prefixHi[X]-xb*S/2n;
+    const m0=prefixLo[R]-prefixLo[L]-xb*S/2n;
+    const m1=prefixHi[R]-prefixHi[L]-xb*S/2n;
     const [ml,mh]=sqInterval(m0,m1);
     const M0=12n*ml,M1=12n*mh;
     let B0=0n,B1=0n,Bsur=0n,BsurHi=0n;
-    for(let n=X;n<R;n++){
+    for(let n=L;n<R;n++){
       const [lo,hi]=integralInterval(dLo[n],dHi[n]);
       B0+=4n*xb*lo;B1+=4n*xb*hi;
       Bsur+=4n*xb*(3n*sq(dLo[n]-S/2n)+S*S/4n);
@@ -110,7 +113,7 @@ function auditDyadicCovariance(){
     for(let h=2;h<=X;h*=2){
       const scale=12n*xb/BigInt(h);
       let lh=0n,uh=0n,ld=0n,ud=0n,cs=0n;
-      for(let start=X;start<R;start+=h){
+      for(let start=L;start<R;start+=h){
         const mid=start+h/2,end=start+h;
         let g0=0n,g1=0n,di0=0n,di1=0n,diagSur=0n,pairSur=0n;
         for(let m=start+1;m<end;m++){
@@ -147,12 +150,15 @@ function auditDyadicCovariance(){
     assert(reconstructed0<=B1&&B0<=reconstructed1,"direct and Haar enclosures overlap");
     overlapChecks++;
     const C0=H0-D1,C1=H1-D0;
-    shells.push({j,X,R,energy:interval(B0,B1,den),mean:interval(M0,M1,den),
+    const row={j,X,L,R,energy:interval(B0,B1,den),mean:interval(M0,M1,den),
       haar:interval(H0,H1,den),diagonal:interval(D0,D1,den),
       covariance:interval(C0,C1,den),unitResidual:interval(res,res,den),
       reconstructed:interval(reconstructed0,reconstructed1,den),
-      covarianceSign:C1<0n?"negative":C0>0n?"positive":"unresolved",levels});
+      covarianceSign:C1<0n?"negative":C0>0n?"positive":"unresolved"};
+    if(kind==="shell")shells.push({...row,levels});
+    else prefixes.push({...row,negativeLevels:levels.filter(x=>x.covarianceSign==="negative").length,
+      root:levels.at(-1)||null});
   }
-  return {scope:"actual finite prime discrepancy, directed integer log enclosures and exact dyadic Haar covariance; no infinite bound or RH certificate",scale:S.toString(),atanhTerms:terms,N,primes,primePowers:powers,sieveControls,logControls,triangleChecks,pairChecks,parsevalChecks,overlapChecks,scaleCount,totalChecks:sieveControls+logControls+triangleChecks+pairChecks+parsevalChecks+overlapChecks,shells};
+  return {scope:"actual finite prime discrepancy, directed integer log enclosures and exact dyadic Haar covariance; no infinite bound or RH certificate",scale:S.toString(),atanhTerms:terms,N,primes,primePowers:powers,sieveControls,logControls,triangleChecks,pairChecks,parsevalChecks,overlapChecks,scaleCount,totalChecks:sieveControls+logControls+triangleChecks+pairChecks+parsevalChecks+overlapChecks,shells,prefixes};
 }
 console.log(JSON.stringify(auditDyadicCovariance(),null,2));
