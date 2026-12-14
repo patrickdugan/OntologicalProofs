@@ -42,6 +42,9 @@ jobs:
         run: python3 grammy-and-primes/divisor_gram_experiment.py
       - name: Check Logos projection controls and centered prime measure
         run: python3 grammy-and-primes/logos-quasicrystal/experiment.py
+      - name: Check root defect rank, amplification and spectral controls
+        shell: bash
+        run: diff -u grammy-and-primes/proof-mechanics/results.json <(node grammy-and-primes/proof-mechanics/audit.js)
       - name: Compile every new Lean script and report all errors
         shell: bash
         run: |
