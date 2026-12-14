@@ -453,3 +453,241 @@ theorem traceSeries_radius {C : ℂ} (hh : HadamardContract C) :
 #print axioms traceSeries_radius
 
 end GrammyAndPrimes.ChebyshevLogos
+
+
+/-! The local analytic identification uses the already verified absolute
+double-series theorem, at half-scaled Cayley nodes. -/
+namespace GrammyAndPrimes.ChebyshevLogos
+open Complex Filter Set
+open scoped Topology NNReal ENNReal
+open GrammyAndPrimes.ExactXiState
+open GrammyAndPrimes.AtomicSeries
+
+private theorem power_summable_four {ι : Type*} (a q : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (hq : ∀ i, ‖q i‖ ≤ 4)
+    (n : ℕ) : Summable (fun i => a i * q i^n) := by
+  apply Summable.of_norm_bounded (ha.mul_right ((4:ℝ)^n))
+  intro i
+  rw [norm_mul,norm_pow]
+  exact mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg _) (hq i) n) (norm_nonneg _)
+
+private theorem double_series_four {ι : Type*} (a q : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (hq : ∀ i, ‖q i‖ ≤ 4)
+    (r : ℂ) (hr : ‖r‖ < 1/4) :
+    HasSum (fun n : ℕ => powerCoeff a q n * r^n) (resolvent a q r) := by
+  let q' : ι → ℂ := fun i => q i/2
+  have hq' (i : ι) : ‖q' i‖ ≤ 2 := by
+    dsimp [q']
+    rw [norm_div,show ‖(2:ℂ)‖ = 2 by norm_num]
+    linarith [hq i]
+  have hr' : ‖(2:ℂ)*r‖ < 1/2 := by
+    rw [norm_mul,show ‖(2:ℂ)‖ = 2 by norm_num]
+    linarith
+  have h := double_series_identity a q' ha hq' (2*r) hr'
+  have he : resolvent a q' (2*r) = resolvent a q r := by
+    unfold resolvent
+    apply tsum_congr
+    intro i
+    dsimp [q']
+    congr 2
+    ring
+  rw [he] at h
+  apply h.congr_fun
+  intro n
+  unfold powerCoeff
+  rw [← tsum_mul_right,← tsum_mul_right]
+  apply tsum_congr
+  intro i
+  dsimp [q']
+  calc
+    a i * q i^n * r^n = a i*(q i*r)^n := by rw [mul_pow]; ring
+    _ = a i*((q i/2)*(2*r))^n := by congr 2; ring
+    _ = _ := by rw [mul_pow]; ring
+
+private theorem resolvent_family_summable {ι : Type*} (a q : ι → ℂ)
+    (ha : Summable (fun i => ‖a i‖)) (hq : ∀ i, ‖q i‖ ≤ 4)
+    (r : ℂ) (hr : ‖r‖ < 1/4) :
+    Summable (fun i => a i/(1-r*q i)) := by
+  let d : ℝ := 1-‖r‖*4
+  have hd : 0 < d := by dsimp [d]; linarith
+  apply Summable.of_norm_bounded (ha.div_const d)
+  intro i
+  rw [norm_div]
+  apply div_le_div_of_nonneg_left (norm_nonneg _) hd
+  calc
+    d ≤ 1-‖r*q i‖ := by
+      rw [norm_mul]
+      dsimp [d]
+      linarith [mul_le_mul_of_nonneg_left (hq i) (norm_nonneg r)]
+    _ ≤ ‖1-r*q i‖ := by
+      simpa using norm_sub_norm_le (1:ℂ) (r*q i)
+
+private theorem root_den_ne (q r : ℂ) (hq : ‖q‖ ≤ 4) (hr : ‖r‖ < 1/4) :
+    1-r*q ≠ 0 := by
+  intro he
+  have h := congrArg norm (sub_eq_zero.mp he)
+  rw [norm_mul,show ‖(1:ℂ)‖ = 1 by norm_num] at h
+  have hc := mul_le_mul_of_nonneg_left hq (norm_nonneg r)
+  linarith
+
+private theorem traceMoment_pair_coeff {C : ℂ} (hh : HadamardContract C)
+    (n : ℕ) :
+    traceMoment n = (powerCoeff centeredWeight rootA n +
+      powerCoeff centeredWeight rootB n)/2 := by
+  rw [traceMoment_spectral hh]
+  unfold powerCoeff
+  rw [← tsum_add (power_summable_four centeredWeight rootA
+      (centeredWeight_norm_summable hh) rootA_bound n)
+    (power_summable_four centeredWeight rootB
+      (centeredWeight_norm_summable hh) rootB_bound n),← tsum_div_const]
+  apply tsum_congr
+  intro ρ
+  ring
+
+theorem trace_hasSum_pair {C : ℂ} (hh : HadamardContract C)
+    (r : ℂ) (hr : ‖r‖ < 1/4) :
+    HasSum (fun n : ℕ => traceMoment n*r^n)
+      ((resolvent centeredWeight rootA r+resolvent centeredWeight rootB r)/2) := by
+  have ha := centeredWeight_norm_summable hh
+  have h := ((double_series_four centeredWeight rootA ha rootA_bound r hr).add
+    (double_series_four centeredWeight rootB ha rootB_bound r hr)).div_const 2
+  apply h.congr_fun
+  intro n
+  rw [traceMoment_pair_coeff hh]
+  ring
+
+/-- An actual convergent scalar generating identity, not merely the
+formal recurrence, on a neighborhood of the arithmetic base point. -/
+theorem trace_warp_germ {C : ℂ} (hh : HadamardContract C) :
+    (fun r => traceSeries.sum r) =ᶠ[𝓝 (0:ℂ)]
+      (fun r => (rawMoment 0+cayley r*germ (warp r))/2) := by
+  have hw : ContinuousAt warp 0 := by
+    unfold warp
+    fun_prop (disch := norm_num)
+  have hw0 : warp 0 = 0 := by norm_num [warp]
+  have ht : Tendsto warp (𝓝 (0:ℂ)) (𝓝 (0:ℂ)) := by
+    simpa only [hw0] using hw.tendsto
+  have hn : ∀ᶠ r in 𝓝 (0:ℂ), ‖r‖ < 1/4 := by
+    filter_upwards [Metric.ball_mem_nhds (0:ℂ) (by norm_num : (0:ℝ)<1/4)] with r hr
+    simpa [Metric.mem_ball,dist_eq_norm] using hr
+  filter_upwards [hn,(germ_hasSum_centered_near_zero hh).comp_tendsto ht] with r hr hg
+  have ha := centeredWeight_norm_summable hh
+  have hsum := trace_hasSum_pair hh r hr
+  have htrace : traceSeries.sum r =
+      (resolvent centeredWeight rootA r+resolvent centeredWeight rootB r)/2 := by
+    simpa [traceSeries,FormalMultilinearSeries.sum,smul_eq_mul,mul_comm] using hsum.tsum_eq
+  have hA := resolvent_family_summable centeredWeight rootA ha rootA_bound r hr
+  have hB := resolvent_family_summable centeredWeight rootB ha rootB_bound r hr
+  have hleft := (hA.hasSum.add hB.hasSum).sub (centeredWeight_hasSum hh)
+  have hright : HasSum (fun ρ : XiZero =>
+      centeredWeight ρ/(1-warp r*centeredNode ρ)) (germ (warp r)) := by
+    change HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) /
+      (2*(1-warp r-(ρ.1-(1/2:ℂ))^2))) (germ (warp r)) at hg
+    exact hg.congr_fun (fun ρ => centered_resolvent_term ρ (warp r))
+  have hr1 : 1+r ≠ 0 := by
+    intro h
+    have he : r = -1 := by linear_combination h
+    rw [he] at hr
+    norm_num at hr
+  have hmatch (ρ : XiZero) :
+      centeredWeight ρ/(1-r*rootA ρ)+centeredWeight ρ/(1-r*rootB ρ)-centeredWeight ρ =
+      cayley r*(centeredWeight ρ/(1-warp r*centeredNode ρ)) := by
+    have he := two_root_generating_kernel r (centeredNode ρ) (rootA ρ) (rootB ρ)
+      (roots_product ρ) (roots_sum ρ) hr1
+      (root_den_ne _ _ (rootA_bound ρ) hr) (root_den_ne _ _ (rootB_bound ρ) hr)
+    have h := congrArg (fun z : ℂ => centeredWeight ρ*z) he
+    unfold cayley warp
+    simpa only [mul_add,mul_sub,mul_one,one_div,div_eq_mul_inv,mul_assoc,
+      mul_left_comm,mul_comm] using h
+  have he := hleft.unique ((hright.mul_left (cayley r)).congr_fun hmatch)
+  change resolvent centeredWeight rootA r+resolvent centeredWeight rootB r-rawMoment 0 =
+    cayley r*germ (warp r) at he
+  rw [htrace]
+  linear_combination he/2
+
+theorem diskGerm_warp_identity :
+    diskGerm =ᶠ[𝓝 (0:ℂ)]
+      (fun r => (rawMoment 0+cayley r*germ (warp r))/2) := by
+  have ht : Tendsto diskPoint (𝓝 (0:ℂ)) (𝓝 (3/2:ℂ)) := by
+    simpa only [diskPoint_zero] using diskPoint_analyticAt_zero.continuousAt.tendsto
+  have hnear : ∀ᶠ r in 𝓝 (0:ℂ), (1:ℝ)<(diskPoint r).re :=
+    ht.eventually ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by norm_num))
+  have hden : ∀ᶠ r in 𝓝 (0:ℂ), 1+r ≠ 0 := by
+    filter_upwards [Metric.ball_mem_nhds (0:ℂ) (by norm_num : (0:ℝ)<1)] with r hr
+    intro h
+    have he : r = -1 := by linear_combination h
+    simp [he] at hr
+  filter_upwards [hnear,hden,germ_xi_identity.comp_tendsto ht] with r hr hd hs
+  have he : diskPoint r-(1/2:ℂ) = cayley r := by unfold diskPoint; ring
+  change deriv xi (diskPoint r) = xi (diskPoint r) *
+    (2*(diskPoint r-(1/2:ℂ))*germ (1-(diskPoint r-(1/2:ℂ))^2)) at hs
+  rw [← warp_identity r hd,he] at hs
+  have hn := xi_right_ne_zero hr.le
+  have hl : deriv xi (diskPoint r)/xi (diskPoint r) =
+      2*cayley r*germ (warp r) := by
+    apply (div_eq_iff hn).mpr
+    rw [hs]
+    ring
+  unfold diskGerm
+  rw [hl]
+  ring
+
+/-- Identifies the actual analytic germ with the finite polynomial
+transform to every order. No RH hypothesis occurs. -/
+theorem diskMoment_eq_traceMoment {C : ℂ} (hh : HadamardContract C) (n : ℕ) :
+    diskMoment n = traceMoment n := by
+  have hr : 0 < traceSeries.radius := by
+    exact lt_of_lt_of_le (by norm_num : (0:ℝ≥0∞)<((1/4:ℝ≥0):ℝ≥0∞))
+      (traceSeries_radius hh)
+  have ht := (traceSeries.hasFPowerSeriesOnBall hr).hasFPowerSeriesAt
+  have he := diskSeries_valid.eq_formalMultilinearSeries_of_eventually ht
+    (diskGerm_warp_identity.trans (trace_warp_germ hh).symm)
+  rw [diskMoment,he]
+  simp [traceSeries]
+
+/-- The sharp bound on one scalar sequence is exactly RH. -/
+theorem rh_iff_trace_bound {C : ℂ} (hh : HadamardContract C) :
+    RiemannHypothesis ↔ ∀ n : ℕ, ‖traceMoment n‖ ≤ ‖rawMoment 0‖ := by
+  constructor
+  · exact traceMoment_sharp_of_rh hh
+  · intro h
+    apply rh_of_diskMoment_bound ‖rawMoment 0‖
+    intro n
+    rw [diskMoment_eq_traceMoment hh]
+    exact h n
+
+theorem rh_iff_bounded_trace {C : ℂ} (hh : HadamardContract C) :
+    RiemannHypothesis ↔ ∃ K : ℝ, ∀ n : ℕ, ‖traceMoment n‖ ≤ K := by
+  constructor
+  · intro h
+    exact ⟨‖rawMoment 0‖,traceMoment_sharp_of_rh hh h⟩
+  · rintro ⟨K,h⟩
+    apply rh_of_diskMoment_bound K
+    intro n
+    rw [diskMoment_eq_traceMoment hh]
+    exact h n
+
+theorem rh_iff_unit_radius {C : ℂ} (hh : HadamardContract C) :
+    RiemannHypothesis ↔ (1:ℝ≥0∞) ≤ diskSeries.radius := by
+  constructor
+  · intro hRH
+    have hb : ((1:ℝ≥0):ℝ≥0∞) ≤ diskSeries.radius := by
+      apply diskSeries.le_radius_of_bound ‖rawMoment 0‖
+      intro n
+      rw [FormalMultilinearSeries.norm_apply_eq_norm_coef]
+      change ‖diskMoment n‖ * ((1:ℝ≥0):ℝ)^n ≤ _
+      rw [diskMoment_eq_traceMoment hh]
+      simpa using traceMoment_sharp_of_rh hh hRH n
+    simpa using hb
+  · exact rh_of_diskSeries_radius
+
+#print axioms trace_hasSum_pair
+#print axioms trace_warp_germ
+#print axioms diskGerm_warp_identity
+#print axioms diskMoment_eq_traceMoment
+#print axioms rh_iff_trace_bound
+#print axioms rh_iff_bounded_trace
+#print axioms rh_iff_unit_radius
+
+end GrammyAndPrimes.ChebyshevLogos
