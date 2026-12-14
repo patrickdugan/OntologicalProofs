@@ -34,8 +34,7 @@ theorem reciprocal_excluded (v : ℂ) (hv : v ∈ Complex.slitPlane)
     have htzero : t = 0 := le_antisymm (le_of_not_gt hn) ht0
     simp [htzero] at hr
   have him : v.im = 0 := by
-    have hz : v.im * t = 0 := by linarith
-    exact (mul_eq_zero.mp hz).resolve_right ht.ne'
+    exact hi.resolve_right ht.ne'
   have hre : v.re ≤ 0 := by
     by_contra hn
     have hpos : 0 < v.re * t := mul_pos (lt_of_not_ge hn) ht
@@ -64,7 +63,7 @@ theorem unit_on_slit {T : B} (hs : IntervalSpectrum T) (v : ℂ)
   · let u := Units.mk0 (1 - v) hw
     suffices hu : IsUnit (u⁻¹ • (1 : B) - T) by
       rwa [IsUnit.smul_sub_iff_sub_inv_smul, inv_inv u] at hu
-    rw [Units.smul_def, ← Algebra.algebraMap_eq_smul_one, ← mem_resolventSet_iff]
+    rw [Units.smul_def, ← Algebra.algebraMap_eq_smul_one, ← spectrum.mem_resolventSet_iff]
     change (1 - v)⁻¹ ∈ resolventSet ℂ T
     by_contra hn
     have hm : (1 - v)⁻¹ ∈ spectrum ℂ T := hn
@@ -81,7 +80,8 @@ theorem scalar_analytic {T : B} (hs : IntervalSpectrum T) (φ : B →L[ℂ] ℂ)
     fun_prop
   have hi : AnalyticAt ℂ Ring.inverse (1 - (1 - v) • T) := by
     exact analyticAt_inverse (𝕜 := ℂ) hu.unit
-  have hf := hi.comp ha
+  have hf : AnalyticAt ℂ (fun z : ℂ => Ring.inverse (1 - (1 - z) • T)) v :=
+    hi.comp (f := fun z : ℂ => (1 : B) - (1 - z) • T) ha
   exact (φ.analyticAt _).comp hf
 
 def momentSeries (T : B) (φ : B →L[ℂ] ℂ) :
@@ -94,11 +94,12 @@ series. No estimate of individual zeta zeros enters. -/
 theorem scalar_has_series (T : B) (φ : B →L[ℂ] ℂ) :
     HasFPowerSeriesAt (scalarGerm T φ) (momentSeries T φ) 0 := by
   exact (φ.comp_hasFPowerSeriesOnBall
-    (hasFPowerSeriesOnBall_inverse_one_sub_smul ℂ T)).hasFPowerSeriesAt
+    (spectrum.hasFPowerSeriesOnBall_inverse_one_sub_smul ℂ T)).hasFPowerSeriesAt
 
 theorem moment_coefficient (T : B) (φ : B →L[ℂ] ℂ) (n : ℕ) :
     momentSeries T φ n (fun _ => 1) = φ (T ^ n) := by
-  simp [momentSeries, ContinuousLinearMap.compFormalMultilinearSeries_apply]
+  change φ (ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (T ^ n) (fun _ => 1)) = φ (T ^ n)
+  simp
 
 /-- Equality of ALL Taylor coefficients identifies the analytic germ.
 The theorem intentionally cannot accept a finite list of coefficients. -/
