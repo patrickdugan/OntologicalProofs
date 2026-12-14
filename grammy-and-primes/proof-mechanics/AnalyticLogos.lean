@@ -1,4 +1,4 @@
-import Neoplatonic.ArithmeticLogos.InitialState
+import Neoplatonic.ArithmeticLogos.ChebyshevLogos
 
 /-! Compatibility entry point. Canonical source moved to the ordinary
 Neoplatonic/ArithmeticLogos library so its theorems can be composed. -/
@@ -59,3 +59,12 @@ Neoplatonic/ArithmeticLogos library so its theorems can be composed. -/
 #print axioms GrammyAndPrimes.ExactXiState.initial_model_of_hadamard
 #print axioms GrammyAndPrimes.ExactXiState.rh_of_exact_interval_resolvent
 #print axioms GrammyAndPrimes.ExactXiState.rh_iff_concrete_interval_state
+
+#print axioms GrammyAndPrimes.ExactXiState.rh_iff_polynomial_bound
+#print axioms GrammyAndPrimes.ExactXiState.rh_iff_sharp_polynomial_bound
+#print axioms GrammyAndPrimes.ChebyshevLogos.shifted_eval_two_roots
+#print axioms GrammyAndPrimes.ChebyshevLogos.traceMoment_spectral
+#print axioms GrammyAndPrimes.ChebyshevLogos.trace_warp_germ
+#print axioms GrammyAndPrimes.ChebyshevLogos.diskMoment_eq_traceMoment
+#print axioms GrammyAndPrimes.ChebyshevLogos.rh_iff_trace_bound
+#print axioms GrammyAndPrimes.ChebyshevLogos.rh_iff_unit_radius
