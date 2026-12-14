@@ -421,6 +421,110 @@ theorem rh_of_prime_germ_extension (G : ℂ → ℂ)
     exact hnz _ hs (by rw [xi_symm, hx])
   · exact hnz s h hx
 
+/-- Under RH the actual entire xi has no zeros away from the line.
+This direction needs no assumed zero correspondence. -/
+theorem xi_zero_line_of_rh (hRH : RiemannHypothesis) {s : ℂ}
+    (hs : xi s = 0) : s.re = 1 / 2 := by
+  have hlt : s.re < 1 := by
+    by_contra hn
+    exact xi_right_ne_zero (le_of_not_gt hn) hs
+  have hpos : 0 < s.re := by
+    by_contra hn
+    have h1 : 1 ≤ (1 - s).re := by
+      simp only [Complex.sub_re, Complex.one_re]
+      linarith [le_of_not_gt hn]
+    exact xi_right_ne_zero h1 (by rw [xi_symm, hs])
+  have h0 : s ≠ 0 := by rintro rfl; norm_num at hpos
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hlt
+  have hprod : s * (s - 1) * completedRiemannZeta s = 0 := by
+    rw [xi_completed h0 h1] at hs
+    exact (div_eq_zero_iff.mp hs).resolve_right two_ne_zero
+  have hΛ := (mul_eq_zero.mp hprod).resolve_left
+    (mul_ne_zero h0 (sub_ne_zero.mpr h1))
+  apply hRH s
+  · rw [riemannZeta_def_of_ne_zero h0, hΛ, zero_div]
+  · rintro ⟨n, rfl⟩
+    have hneg : (-2 * ((n : ℂ) + 1)).re = -2 * ((n : ℝ) + 1) := by simp
+    rw [hneg] at hpos
+    linarith [Nat.cast_nonneg (α := ℝ) n]
+  · exact h1
+
+theorem sqrt_re_positive {v : ℂ} (hv : v ∈ Complex.slitPlane) :
+    0 < (Complex.sqrt v).re := by
+  rw [Complex.sqrt, Complex.cpow_inv_two_re]
+  apply Real.sqrt_pos.2
+  rcases Complex.mem_slitPlane_iff.mp hv with h | h
+  · linarith [norm_nonneg v]
+  · have hn := Complex.abs_re_lt_norm.mpr h
+    have hneg : -v.re ≤ |v.re| := neg_le_abs _
+    linarith
+
+/-- The genuine arithmetic germ itself extends to the slit plane under RH. -/
+theorem prime_germ_extension_of_rh (hRH : RiemannHypothesis) :
+    ∃ G : ℂ → ℂ, AnalyticOnNhd ℂ G Complex.slitPlane ∧
+      germ =ᶠ[𝓝 (0 : ℂ)] (fun w => G (1 - w)) := by
+  let G : ℂ → ℂ := fun v =>
+    (deriv xi (1 / 2 + Complex.sqrt v) / xi (1 / 2 + Complex.sqrt v)) /
+      (2 * Complex.sqrt v)
+  refine ⟨G, ?_, ?_⟩
+  · intro v hv
+    have hpos := sqrt_re_positive hv
+    have hs : (1 / 2 : ℝ) < ((1 / 2 : ℂ) + Complex.sqrt v).re := by
+      simp [Complex.add_re]
+      linarith
+    have hn : xi ((1 / 2 : ℂ) + Complex.sqrt v) ≠ 0 := by
+      intro h
+      exact (ne_of_gt hs) (xi_zero_line_of_rh hRH h)
+    have hden : 2 * Complex.sqrt v ≠ 0 := by
+      apply mul_ne_zero two_ne_zero
+      intro h
+      rw [h, Complex.zero_re] at hpos
+      exact lt_irrefl _ hpos
+    have hsqrt := sqrt_analytic_slit hv
+    have hpoint : AnalyticAt ℂ (fun z : ℂ => 1 / 2 + Complex.sqrt z) v :=
+      analyticAt_const.add hsqrt
+    have hnum : AnalyticAt ℂ (fun z => deriv xi (1 / 2 + Complex.sqrt z)) v :=
+      (xi_analytic ((1 / 2 : ℂ) + Complex.sqrt v)).deriv.comp hpoint
+    have hdiv : AnalyticAt ℂ (fun z => xi (1 / 2 + Complex.sqrt z)) v :=
+      (xi_analytic ((1 / 2 : ℂ) + Complex.sqrt v)).comp hpoint
+    have hdena : AnalyticAt ℂ (fun z : ℂ => 2 * Complex.sqrt z) v :=
+      analyticAt_const.mul hsqrt
+    exact (hnum.div hdiv hn).div hdena hden
+  · exact Filter.Eventually.of_forall (fun w => by rfl)
+
+theorem rh_iff_prime_germ_extension :
+    RiemannHypothesis ↔
+      ∃ G : ℂ → ℂ, AnalyticOnNhd ℂ G Complex.slitPlane ∧
+        germ =ᶠ[𝓝 (0 : ℂ)] (fun w => G (1 - w)) :=
+  ⟨prime_germ_extension_of_rh, fun ⟨G, hG, hm⟩ =>
+    rh_of_prime_germ_extension G hG hm⟩
+
+/-- A candidate's all-order moments are now compared to a fixed sequence,
+not to the coefficients of an arbitrary caller-supplied function. -/
+theorem rh_of_exact_moment_extension (G : ℂ → ℂ)
+    (hG : AnalyticOnNhd ℂ G Complex.slitPlane)
+    (p : FormalMultilinearSeries ℂ ℂ ℂ)
+    (hp : HasFPowerSeriesAt (fun w => G (1 - w)) p 0)
+    (hc : ∀ n, p n (fun _ => 1) = rawMoment n) :
+    RiemannHypothesis := by
+  have he : p = arithmeticSeries := by
+    funext n
+    rw [← ContinuousMultilinearMap.mkPiRing_apply_one_eq_self (p n),
+      ← ContinuousMultilinearMap.mkPiRing_apply_one_eq_self (arithmeticSeries n),
+      hc]
+    rfl
+  have hsub := arithmeticSeries_valid.sub hp
+  rw [he, sub_self] at hsub
+  apply rh_of_prime_germ_extension G hG
+  filter_upwards [hsub.eventually_eq_zero] with z hz
+  exact sub_eq_zero.mp hz
+
+#print axioms xi_zero_line_of_rh
+#print axioms sqrt_re_positive
+#print axioms prime_germ_extension_of_rh
+#print axioms rh_iff_prime_germ_extension
+#print axioms rh_of_exact_moment_extension
+
 #print axioms xi_entire
 #print axioms xi_symm
 #print axioms xi_completed
