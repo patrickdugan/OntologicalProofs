@@ -32,7 +32,7 @@ theorem finite_order {H : ℂ → ℂ}
     (hH : ∀ z, AnalyticAt ℂ H z) (h1 : H 1 ≠ 0) (z : ℂ) :
     analyticOrderAt H z ≠ ⊤ := by
   intro htop
-  have heq : H = 0 := (analyticOrderAt_eq_top_iff_eq_zero z hH).mp htop
+  have heq : H = 0 := (AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero z hH).mp htop
   apply h1
   exact congrFun heq 1
 
