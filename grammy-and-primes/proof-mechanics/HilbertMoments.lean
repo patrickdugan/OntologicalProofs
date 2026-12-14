@@ -30,8 +30,8 @@ Neoplatonic/ArithmeticLogos library so its theorems can be composed. -/
 #print axioms GrammyAndPrimes.HilbertMoments.universalMap_range
 #print axioms GrammyAndPrimes.HilbertMoments.universalMap_surjective_of_dense
 #print axioms GrammyAndPrimes.HilbertMoments.localizers_iff_initial
-#print axioms GrammyAndPrimes.GroundingBridge.embeds_trans
-#print axioms GrammyAndPrimes.GroundingBridge.arithmetic_root_class
+#print axioms GrammyAndPrimes.HilbertMoments.embeds_trans
+#print axioms GrammyAndPrimes.HilbertMoments.arithmetic_root_class
 #print axioms GrammyAndPrimes.GroundingBridge.firstPrinciple_of_universal_ancestor
 #print axioms GrammyAndPrimes.GroundingBridge.arithmetic_to_ground
 #print axioms GrammyAndPrimes.GroundingBridge.disjointPrior_wf
