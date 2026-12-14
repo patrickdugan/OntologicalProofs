@@ -1,0 +1,13 @@
+{
+  "scope": "exact rational finite positive cyclic models and larger ambient Hilbert representations; no xi computation",
+  "cases": 30,
+  "orthogonality": 60,
+  "uniqueRecovery": 60,
+  "intertwining": 60,
+  "observations": 360,
+  "gram": 30,
+  "hidden": 80,
+  "finitePrefix": 120,
+  "rejected": 60,
+  "total": 830
+}
