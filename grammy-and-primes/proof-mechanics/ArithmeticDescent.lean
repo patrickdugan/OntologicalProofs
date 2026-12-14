@@ -138,6 +138,24 @@ theorem symmetric_scalar_annihilates_contrast
 
 end Field
 
+section Naturality
+
+/-- Label-invariant additive observations of a root contrast vanish even
+in characteristic two as soon as there is a third distinct label.
+The hypotheses say the observations are differences (cocycle) and all
+ordered pairs of distinct labels are indistinguishable. -/
+theorem invariant_cocycle_zero {α A : Type*} [AddGroup A]
+    (obs : α → α → A)
+    (cocycle : ∀ x y z, obs x y + obs y z = obs x z)
+    (uniform : ∀ x y u v, x ≠ y → u ≠ v → obs x y = obs u v)
+    (r s t : α) (hrs : r ≠ s) (hst : s ≠ t) (hrt : r ≠ t) :
+    obs r s = 0 := by
+  have h := cocycle r s t
+  rw [uniform s t r s hst hrs, uniform r t r s hrt hrs] at h
+  exact add_right_cancel (h.trans (zero_add _).symm)
+
+end Naturality
+
 section Expansion
 
 /-- Equip the same natural-number arithmetic with an independent priority
@@ -207,6 +225,7 @@ end Expansion
 #print axioms contrast_nonzero
 #print axioms contrast_transport_injective
 #print axioms symmetric_scalar_annihilates_contrast
+#print axioms invariant_cocycle_zero
 #print axioms two_root_wf
 #print axioms zero_root
 #print axioms one_root
