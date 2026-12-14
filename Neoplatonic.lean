@@ -12,3 +12,4 @@ import Neoplatonic.Arithmetic
 import Neoplatonic.GodelScott
 import Neoplatonic.GodelAnderson
 import Neoplatonic.GodelGrounding
+import Neoplatonic.ArithmeticLogos.InitialState
