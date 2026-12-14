@@ -1,0 +1,10 @@
+{
+  "scope": "exact synthetic regression for completion and arbitrary-multiplicity analytic order; not an RH test",
+  "orderChecks": 360,
+  "productChecks": 1620,
+  "obstructionChecks": 1800,
+  "gramChecks": 400,
+  "csChecks": 400,
+  "contractChecks": 400,
+  "nullChecks": 192
+}
