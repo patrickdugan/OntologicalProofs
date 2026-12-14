@@ -1,0 +1,23 @@
+{
+  "scope": "finite synthetic controls, no RH or ontology claim",
+  "graphs": 33867,
+  "rankChecks": 135468,
+  "directed": 10106,
+  "splitDirected": 6624,
+  "uniqueDirected": 3482,
+  "matrices": 625,
+  "rankDivisibilityChecks": 1875,
+  "qSurviving": 480,
+  "tensorChecks": 1250,
+  "towerChecks": 64,
+  "ledgerChecks": 1620,
+  "spectralChecks": 10,
+  "negativeControls": [
+    "two-root merge",
+    "disconnected roots",
+    "rank-losing projection",
+    "higher elementary divisor",
+    "zero detector",
+    "doubled cyclic state"
+  ]
+}
