@@ -1,0 +1,12 @@
+{
+  "scope": "exact synthetic complex atomic series, including a closed-form infinite geometric weight family; not an RH test",
+  "models": 5,
+  "nodes": 12,
+  "coeffBounds": 105,
+  "gridFubini": 180,
+  "exactRemainders": 180,
+  "tailBounds": 180,
+  "denominatorControls": 72,
+  "infiniteWeightControls": 133,
+  "total": 862
+}
