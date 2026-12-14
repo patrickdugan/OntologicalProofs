@@ -1,0 +1,48 @@
+{
+  "scope": "exact rational complex synthetic paired zeros; not zeta zero data or a test of actual RH",
+  "horizon": 256,
+  "transformDegree": 32,
+  "models": [
+    {
+      "model": "positive-line",
+      "pairedAtoms": 3,
+      "firstSharpBoundViolation": null,
+      "minPoleRadiusSquared": "1/1"
+    },
+    {
+      "model": "central-even-multiplicity",
+      "pairedAtoms": 2,
+      "firstSharpBoundViolation": null,
+      "minPoleRadiusSquared": "1/1"
+    },
+    {
+      "model": "off-axis-low",
+      "pairedAtoms": 3,
+      "firstSharpBoundViolation": 2,
+      "minPoleRadiusSquared": "13/25"
+    },
+    {
+      "model": "off-axis-conjugate",
+      "pairedAtoms": 3,
+      "firstSharpBoundViolation": 2,
+      "minPoleRadiusSquared": "61/221"
+    },
+    {
+      "model": "off-axis-high",
+      "pairedAtoms": 3,
+      "firstSharpBoundViolation": 112,
+      "minPoleRadiusSquared": "1033/1049"
+    }
+  ],
+  "checks": {
+    "nodes": 14,
+    "rootIdentities": 476,
+    "transforms": 165,
+    "reality": 1290,
+    "positiveBounds": 514,
+    "generatingIdentities": 40,
+    "finiteRemainders": 336,
+    "offAxisMargins": 6
+  },
+  "total": 2841
+}
