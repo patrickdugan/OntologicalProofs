@@ -86,7 +86,7 @@ theorem rh_of_actual_xi_squared_extension (G : ℂ → ℂ)
     have hg := hG _ hmem
     have hf : AnalyticAt ℂ (fun z : ℂ => (z - (1 / 2 : ℂ)) ^ 2) s := by fun_prop
     have hlin : AnalyticAt ℂ (fun z : ℂ => 2 * (z - (1 / 2 : ℂ))) s := by fun_prop
-    exact hlin.mul (hg.comp hf)
+    exact hlin.mul (hg.comp (f := fun z : ℂ => (z - (1 / 2 : ℂ)) ^ 2) hf)
   · exact heq
 
 #print axioms xi_zero_of_critical_zero
@@ -94,3 +94,44 @@ theorem rh_of_actual_xi_squared_extension (G : ℂ → ℂ)
 #print axioms rh_of_actual_xi_squared_extension
 
 end GrammyAndPrimes.AnalyticLogos
+
+
+/-! GAP-DEC-10: verify the identity of the locally defined xi with
+the upstream xi in the existing xi correspondence fragment. The
+full Hilbert integration remains in its separate optional fragment.
+-/
+namespace GrammyAndPrimes.ExactXiState
+open Complex
+
+theorem xi_eq_pinned_xi : xi = Complex.riemannXi := rfl
+
+/-- The exact Hadamard interface is discharged by the existing
+pinned theorem, with no change to the upstream zero type or multiplicity. -/
+theorem pinned_xi_hadamard : HadamardContract (SchoenfeldRH.xiConst : ℂ) := by
+  intro s hs
+  exact SchoenfeldRH.hasSum_hadamard_riemannXi hs
+
+theorem pinned_xi_nonempty : Nonempty XiZero :=
+  xi_nonempty_of_hadamard pinned_xi_hadamard
+
+theorem pinned_xi_normalizer_positive : 0 < (rawMoment 0).re :=
+  normalizer_re_positive pinned_xi_hadamard pinned_xi_nonempty
+
+theorem pinned_xi_all_coefficients (n : ℕ) :
+    rawMoment n =
+      GrammyAndPrimes.AtomicSeries.powerCoeff centeredWeight centeredNode n :=
+  rawMoment_centered_all pinned_xi_hadamard n
+
+theorem pinned_xi_positive_moments (hRH : RiemannHypothesis) (n : ℕ) :
+    rawMoment n =
+      ((∑' ρ : XiZero, ordinateWeight ρ * ordinateNode ρ^n : ℝ) : ℂ) :=
+  rawMoment_ordinate_all pinned_xi_hadamard hRH n
+
+#print axioms xi_eq_pinned_xi
+#print axioms pinned_xi_hadamard
+#print axioms pinned_xi_nonempty
+#print axioms pinned_xi_normalizer_positive
+#print axioms pinned_xi_all_coefficients
+#print axioms pinned_xi_positive_moments
+
+end GrammyAndPrimes.ExactXiState
