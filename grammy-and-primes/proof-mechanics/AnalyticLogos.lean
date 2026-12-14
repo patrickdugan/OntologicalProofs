@@ -32,8 +32,9 @@ theorem finite_order {H : ℂ → ℂ}
     (hH : ∀ z, AnalyticAt ℂ H z) (h1 : H 1 ≠ 0) (z : ℂ) :
     analyticOrderAt H z ≠ ⊤ := by
   intro htop
-  have heq := (analyticOrderAt_eq_top_iff_eq_zero z hH).mp htop
-  exact h1 (by rw [heq]; rfl)
+  have heq : H = 0 := (analyticOrderAt_eq_top_iff_eq_zero z hH).mp htop
+  apply h1
+  exact congrFun heq 1
 
 /-- A holomorphic solution of H' = H G cannot have a zero of finite
 positive order: differentiation drops its order, multiplication by G
@@ -57,7 +58,7 @@ theorem no_zero_of_logderivative_germ {H G : ℂ → ℂ} {z : ℂ}
     (ENat.add_one_le_iff hderfinite).mp hder.le
   have hle : analyticOrderAt H z ≤ analyticOrderAt (deriv H) z := by
     rw [hprod]
-    exact le_add_of_nonneg_right (zero_le _)
+    exact le_add_of_nonneg_right (by exact bot_le)
   exact (not_lt_of_ge hle) hlt
 
 /-- The local logarithmic-derivative identity at v=1 propagates along
