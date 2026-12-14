@@ -161,3 +161,35 @@ theorem pinned_rh_iff_concrete_interval_state :
 #print axioms pinned_rh_iff_concrete_interval_state
 
 end GrammyAndPrimes.ExactXiState
+
+
+namespace GrammyAndPrimes.ExactXiState
+open GrammyAndPrimes.IntervalAlgebra
+
+/-! GAP-DEC-13: the finite-coefficient norm criterion is specialized
+to the same actual pinned Hadamard theorem as the interval criterion. -/
+
+theorem pinned_rh_iff_polynomial_bound :
+    RiemannHypothesis ↔ ∃ K : ℝ, ∀ p : Coeffs,
+      ‖coefficientFunctional rawMoment p‖ ≤ K * ‖polynomialEval p‖ :=
+  rh_iff_polynomial_bound pinned_xi_hadamard
+
+theorem pinned_rh_iff_sharp_polynomial_bound :
+    RiemannHypothesis ↔ ∀ p : Coeffs,
+      ‖coefficientFunctional rawMoment p‖ ≤ ‖rawMoment 0‖ * ‖polynomialEval p‖ :=
+  rh_iff_sharp_polynomial_bound pinned_xi_hadamard
+
+theorem pinned_unique_concrete_state (hRH : RiemannHypothesis) :
+    ∃! φ : Algebra →L[ℂ] ℂ, ∀ n : ℕ, φ (coordinate ^ n) = rawMoment n :=
+  unique_concrete_state_of_rh pinned_xi_hadamard hRH
+
+theorem pinned_polynomial_witness (hn : ¬ RiemannHypothesis) (K : ℝ) :
+    ∃ p : Coeffs, K * ‖polynomialEval p‖ < ‖coefficientFunctional rawMoment p‖ :=
+  polynomial_witness_of_not_rh pinned_xi_hadamard hn K
+
+#print axioms pinned_rh_iff_polynomial_bound
+#print axioms pinned_rh_iff_sharp_polynomial_bound
+#print axioms pinned_unique_concrete_state
+#print axioms pinned_polynomial_witness
+
+end GrammyAndPrimes.ExactXiState
