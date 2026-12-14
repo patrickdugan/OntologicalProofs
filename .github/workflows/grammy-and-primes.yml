@@ -45,6 +45,9 @@ jobs:
       - name: Check root defect rank, amplification and spectral controls
         shell: bash
         run: diff -u grammy-and-primes/proof-mechanics/results.json <(node grammy-and-primes/proof-mechanics/audit.js)
+      - name: Check cyclotomic descent and exact norm budgets
+        shell: bash
+        run: diff -u grammy-and-primes/proof-mechanics/cyclotomic_results.json <(node grammy-and-primes/proof-mechanics/cyclotomic_audit.js)
       - name: Compile every new Lean script and report all errors
         shell: bash
         run: |
@@ -61,3 +64,8 @@ jobs:
             echo "::endgroup::"
           done < <(find grammy-and-primes -type f -name '*.lean' -print0 | sort -z)
           exit "$status"
+
+      - name: Replay pinned Schoenfeld import and conditional theorem
+        timeout-minutes: 15
+        shell: bash
+        run: bash grammy-and-primes/proof-mechanics/check_schoenfeld.sh
