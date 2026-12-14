@@ -1,0 +1,72 @@
+{
+  "scope": "exact finite prime-conductor cyclotomic arithmetic, no zeta-zero test",
+  "conductors": [
+    3,
+    5,
+    7,
+    11,
+    13
+  ],
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "byConductor": [
+    {
+      "l": 3,
+      "splitPrimes": 11,
+      "pairs": 3
+    },
+    {
+      "l": 5,
+      "splitPrimes": 5,
+      "pairs": 10
+    },
+    {
+      "l": 7,
+      "splitPrimes": 3,
+      "pairs": 21
+    },
+    {
+      "l": 11,
+      "splitPrimes": 3,
+      "pairs": 55
+    },
+    {
+      "l": 13,
+      "splitPrimes": 2,
+      "pairs": 78
+    }
+  ],
+  "rootRankChecks": 850,
+  "pairNormChecks": 167,
+  "localRankChecks": 8350,
+  "splitCharacterChecks": 4166,
+  "fullFourierChecks": 24,
+  "tagBudgetChecks": 840,
+  "ramificationControls": 5,
+  "tensorChecks": 54
+}
