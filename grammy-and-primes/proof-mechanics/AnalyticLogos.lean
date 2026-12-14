@@ -770,3 +770,86 @@ theorem ordinate_weights_summable {C : ℂ} (hh : HadamardContract C)
 #print axioms ordinate_weights_summable
 
 end GrammyAndPrimes.ExactXiState
+
+
+namespace GrammyAndPrimes.ExactXiState
+open Complex Filter Set
+open scoped Topology
+
+/-- Exact cancellation of the genus-one subtraction terms under
+reflection. The factor of one half counts the full xi zero set. -/
+theorem reflected_kernel (u z : ℂ) (hu : u ≠ 0)
+    (ha : u-z ≠ 0) (hb : -u-z ≠ 0) :
+    (1/(u-z) - 1/(-u-z)) / (4*u) = 1/(2*(u^2-z^2)) := by
+  have hp : (u-z)*(-u-z) = -(u^2-z^2) := by ring
+  have hd : u^2-z^2 ≠ 0 := by
+    intro he
+    rw [he, neg_zero] at hp
+    exact mul_ne_zero ha hb hp
+  have hdiff : 1/(u-z) - 1/(-u-z) = (-2*u)/((u-z)*(-u-z)) := by
+    field_simp [ha, hb] <;> ring
+  rw [hdiff, hp]
+  field_simp [hu, hd] <;> ring
+
+/-- The actual prime germ is the centered-square resolvent of ALL xi
+zeros, before RH is imposed. Only the precise upstream Hadamard sum
+is supplied as an external analytic premise. -/
+theorem germ_hasSum_centered {C : ℂ} (hh : HadamardContract C)
+    {w : ℂ} (hs : xi (point w) ≠ 0) (hu0 : Complex.sqrt (1-w) ≠ 0) :
+    HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) /
+      (2*(1-w-(ρ.1-(1/2 : ℂ))^2))) (germ w) := by
+  let u : ℂ := Complex.sqrt (1-w)
+  have hu : u ≠ 0 := hu0
+  have hu2 : u^2 = 1-w := by
+    simp [u, Complex.sqrt]
+  have hpt : point w = 1/2 + u := rfl
+  have hsr : xi (1-point w) ≠ 0 := by rwa [xi_symm]
+  have h := (reflected_hadamard hh (point w) hs).div_const (4*u)
+  convert h using 1
+  · funext ρ
+    let z : ℂ := ρ.1-(1/2 : ℂ)
+    have e1 : point w - ρ.1 = u-z := by rw [hpt]; dsimp [z]; ring
+    have e2 : 1-point w-ρ.1 = -u-z := by rw [hpt]; dsimp [z]; ring
+    have ha : u-z ≠ 0 := by
+      rw [← e1]
+      exact sub_ne_zero.mpr (fun he => hs (he.symm ▸ ρ.2))
+    have hb : -u-z ≠ 0 := by
+      rw [← e2]
+      exact sub_ne_zero.mpr (fun he => hsr (he.symm ▸ ρ.2))
+    rw [e1, e2]
+    change (multiplicity ρ : ℂ) / (2*(1-w-z^2)) =
+      (multiplicity ρ : ℂ) * (1/(u-z) - 1/(-u-z)) / (4*u)
+    rw [← mul_div_assoc, reflected_kernel u z hu ha hb, hu2, div_eq_mul_inv, one_div]
+  · change germ w = (2 * (deriv xi (point w) / xi (point w))) / (4*u)
+    unfold germ
+    change (deriv xi (point w) / xi (point w)) / (2*u) =
+      (2*(deriv xi (point w) / xi (point w))) / (4*u)
+    field_simp [hu] <;> ring
+
+theorem germ_hasSum_centered_near_zero {C : ℂ} (hh : HadamardContract C) :
+    ∀ᶠ w in 𝓝 (0 : ℂ), HasSum (fun ρ : XiZero => (multiplicity ρ : ℂ) /
+      (2*(1-w-(ρ.1-(1/2 : ℂ))^2))) (germ w) := by
+  have hb : point 0 ∈ {s : ℂ | 1 < s.re} := by rw [point_zero]; norm_num
+  have hnear : ∀ᶠ w in 𝓝 (0 : ℂ), point w ∈ {s : ℂ | 1 < s.re} :=
+    point_analytic.continuousAt.tendsto.eventually
+      ((isOpen_lt continuous_const continuous_re).mem_nhds hb)
+  have hv : ∀ᶠ w in 𝓝 (0 : ℂ), 1-w ∈ Complex.slitPlane := by
+    have hc : Continuous (fun w : ℂ => 1-w) := by fun_prop
+    have ht : Tendsto (fun w : ℂ => 1-w) (𝓝 0) (𝓝 1) := by
+      have h := (hc.continuousAt (x := (0 : ℂ))).tendsto
+      simpa using h
+    exact ht.eventually (Complex.isOpen_slitPlane.mem_nhds Complex.one_mem_slitPlane)
+  filter_upwards [hnear, hv] with w hw hvw
+  have hs : (1 : ℝ) < (point w).re := hw
+  have hu : Complex.sqrt (1-w) ≠ 0 := by
+    intro h
+    have hp := sqrt_re_positive hvw
+    rw [h, Complex.zero_re] at hp
+    exact lt_irrefl _ hp
+  exact germ_hasSum_centered hh (xi_right_ne_zero hs.le) hu
+
+#print axioms reflected_kernel
+#print axioms germ_hasSum_centered
+#print axioms germ_hasSum_centered_near_zero
+
+end GrammyAndPrimes.ExactXiState
