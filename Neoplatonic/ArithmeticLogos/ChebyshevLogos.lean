@@ -230,7 +230,9 @@ theorem rh_of_diskMoment_bound (K : ℝ)
     apply diskSeries.le_radius_of_bound K
     intro n
     rw [FormalMultilinearSeries.norm_apply_eq_norm_coef]
-    simpa [diskMoment, FormalMultilinearSeries.coeff] using h n
+    change ‖diskMoment n‖ * ((1 : ℝ≥0) : ℝ)^n ≤ K
+    rw [NNReal.coe_one, one_pow, mul_one]
+    exact h n
   simpa using hb
 
 #print axioms shifted_eval_two_roots
@@ -475,7 +477,7 @@ private theorem power_summable_four {ι : Type*} (a q : ι → ℂ)
 private theorem double_series_four {ι : Type*} (a q : ι → ℂ)
     (ha : Summable (fun i => ‖a i‖)) (hq : ∀ i, ‖q i‖ ≤ 4)
     (r : ℂ) (hr : ‖r‖ < 1/4) :
-    HasSum (fun n : ℕ => powerCoeff a q n * r^n) (resolvent a q r) := by
+    HasSum (fun n : ℕ => powerCoeff a q n * r^n) (GrammyAndPrimes.AtomicSeries.resolvent a q r) := by
   let q' : ι → ℂ := fun i => q i/2
   have hq' (i : ι) : ‖q' i‖ ≤ 2 := by
     dsimp [q']
@@ -485,8 +487,8 @@ private theorem double_series_four {ι : Type*} (a q : ι → ℂ)
     rw [norm_mul,show ‖(2:ℂ)‖ = 2 by norm_num]
     linarith
   have h := double_series_identity a q' ha hq' (2*r) hr'
-  have he : resolvent a q' (2*r) = resolvent a q r := by
-    unfold resolvent
+  have he : GrammyAndPrimes.AtomicSeries.resolvent a q' (2*r) = GrammyAndPrimes.AtomicSeries.resolvent a q r := by
+    unfold GrammyAndPrimes.AtomicSeries.resolvent
     apply tsum_congr
     intro i
     dsimp [q']
@@ -537,10 +539,10 @@ private theorem traceMoment_pair_coeff {C : ℂ} (hh : HadamardContract C)
       powerCoeff centeredWeight rootB n)/2 := by
   rw [traceMoment_spectral hh]
   unfold powerCoeff
-  rw [← tsum_add (power_summable_four centeredWeight rootA
-      (centeredWeight_norm_summable hh) rootA_bound n)
+  rw [← (power_summable_four centeredWeight rootA
+      (centeredWeight_norm_summable hh) rootA_bound n).tsum_add
     (power_summable_four centeredWeight rootB
-      (centeredWeight_norm_summable hh) rootB_bound n),← tsum_div_const]
+      (centeredWeight_norm_summable hh) rootB_bound n), ← tsum_div_const]
   apply tsum_congr
   intro ρ
   ring
@@ -548,7 +550,7 @@ private theorem traceMoment_pair_coeff {C : ℂ} (hh : HadamardContract C)
 theorem trace_hasSum_pair {C : ℂ} (hh : HadamardContract C)
     (r : ℂ) (hr : ‖r‖ < 1/4) :
     HasSum (fun n : ℕ => traceMoment n*r^n)
-      ((resolvent centeredWeight rootA r+resolvent centeredWeight rootB r)/2) := by
+      ((GrammyAndPrimes.AtomicSeries.resolvent centeredWeight rootA r+GrammyAndPrimes.AtomicSeries.resolvent centeredWeight rootB r)/2) := by
   have ha := centeredWeight_norm_summable hh
   have h := ((double_series_four centeredWeight rootA ha rootA_bound r hr).add
     (double_series_four centeredWeight rootB ha rootB_bound r hr)).div_const 2
@@ -571,11 +573,11 @@ theorem trace_warp_germ {C : ℂ} (hh : HadamardContract C) :
   have hn : ∀ᶠ r in 𝓝 (0:ℂ), ‖r‖ < 1/4 := by
     filter_upwards [Metric.ball_mem_nhds (0:ℂ) (by norm_num : (0:ℝ)<1/4)] with r hr
     simpa [Metric.mem_ball,dist_eq_norm] using hr
-  filter_upwards [hn,(germ_hasSum_centered_near_zero hh).comp_tendsto ht] with r hr hg
+  filter_upwards [hn, ht.eventually (germ_hasSum_centered_near_zero hh)] with r hr hg
   have ha := centeredWeight_norm_summable hh
   have hsum := trace_hasSum_pair hh r hr
   have htrace : traceSeries.sum r =
-      (resolvent centeredWeight rootA r+resolvent centeredWeight rootB r)/2 := by
+      (GrammyAndPrimes.AtomicSeries.resolvent centeredWeight rootA r+GrammyAndPrimes.AtomicSeries.resolvent centeredWeight rootB r)/2 := by
     simpa [traceSeries,FormalMultilinearSeries.sum,smul_eq_mul,mul_comm] using hsum.tsum_eq
   have hA := resolvent_family_summable centeredWeight rootA ha rootA_bound r hr
   have hB := resolvent_family_summable centeredWeight rootB ha rootB_bound r hr
@@ -596,12 +598,15 @@ theorem trace_warp_germ {C : ℂ} (hh : HadamardContract C) :
     have he := two_root_generating_kernel r (centeredNode ρ) (rootA ρ) (rootB ρ)
       (roots_product ρ) (roots_sum ρ) hr1
       (root_den_ne _ _ (rootA_bound ρ) hr) (root_den_ne _ _ (rootB_bound ρ) hr)
-    have h := congrArg (fun z : ℂ => centeredWeight ρ*z) he
-    unfold cayley warp
-    simpa only [mul_add,mul_sub,mul_one,one_div,div_eq_mul_inv,mul_assoc,
-      mul_left_comm,mul_comm] using h
+    change centeredWeight ρ/(1-r*rootA ρ)+centeredWeight ρ/(1-r*rootB ρ)-centeredWeight ρ =
+      ((1-r)/(1+r))*(centeredWeight ρ/(1-(4*r/(1+r)^2)*centeredNode ρ))
+    calc
+      _ = centeredWeight ρ*(1/(1-r*rootA ρ)+1/(1-r*rootB ρ)-1) := by
+        simp only [div_eq_mul_inv]
+        ring
+      _ = _ := by rw [he]; simp only [div_eq_mul_inv]; ring
   have he := hleft.unique ((hright.mul_left (cayley r)).congr_fun hmatch)
-  change resolvent centeredWeight rootA r+resolvent centeredWeight rootB r-rawMoment 0 =
+  change GrammyAndPrimes.AtomicSeries.resolvent centeredWeight rootA r+GrammyAndPrimes.AtomicSeries.resolvent centeredWeight rootB r-rawMoment 0 =
     cayley r*germ (warp r) at he
   rw [htrace]
   linear_combination he/2
