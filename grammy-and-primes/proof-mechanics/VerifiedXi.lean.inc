@@ -97,8 +97,7 @@ end GrammyAndPrimes.AnalyticLogos
 
 
 /-! GAP-DEC-10: verify the identity of the locally defined xi with
-the upstream xi in the existing xi correspondence fragment. The
-full Hilbert integration remains in its separate optional fragment.
+the upstream xi in the existing xi correspondence fragment.
 -/
 namespace GrammyAndPrimes.ExactXiState
 open Complex
@@ -133,5 +132,32 @@ theorem pinned_xi_positive_moments (hRH : RiemannHypothesis) (n : ℕ) :
 #print axioms pinned_xi_normalizer_positive
 #print axioms pinned_xi_all_coefficients
 #print axioms pinned_xi_positive_moments
+
+end GrammyAndPrimes.ExactXiState
+
+
+namespace GrammyAndPrimes.ExactXiState
+open Polynomial
+open scoped Polynomial
+
+/-- Composition of the actual pinned Hadamard theorem with the local,
+already separately checked initial-state construction. -/
+theorem pinned_xi_initial_model (hRH : RiemannHypothesis) :
+    ∃ (L : Polynomial ℝ →ₗ[ℝ] ℝ), L 1 = 1 ∧
+      (∀ n : ℕ, (L (X^n) : ℂ) = rawMoment n / rawMoment 0) ∧
+      ∃ M : GrammyAndPrimes.HilbertMoments.Model L,
+        ∀ N : GrammyAndPrimes.HilbertMoments.Ambient L,
+          ∃! U : M.H →ₗᵢ[ℝ] N.H,
+            GrammyAndPrimes.HilbertMoments.PointedIntertwiner M N U :=
+  initial_model_of_hadamard pinned_xi_hadamard hRH
+
+theorem pinned_rh_iff_concrete_interval_state :
+    RiemannHypothesis ↔
+      ∃ φ : GrammyAndPrimes.IntervalAlgebra.Algebra →L[ℂ] ℂ,
+        ∀ n : ℕ, φ (GrammyAndPrimes.IntervalAlgebra.coordinate^n) = rawMoment n :=
+  rh_iff_concrete_interval_state pinned_xi_hadamard
+
+#print axioms pinned_xi_initial_model
+#print axioms pinned_rh_iff_concrete_interval_state
 
 end GrammyAndPrimes.ExactXiState
