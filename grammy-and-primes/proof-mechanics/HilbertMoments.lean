@@ -409,7 +409,8 @@ theorem universalMap_unique (U : M.H →ₗᵢ[ℝ] N.H)
   symm
   apply LinearMap.extendOfIsometry_unique (f := N.obs) (e := M.obs)
     M.dense (equal_observation_norm M N)
-  ext p
+  apply LinearMap.ext
+  intro p
   exact pointed_preserves_observations M N U h p
 
 /-- Explicit initial-object universal property, with continuous linear
