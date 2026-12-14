@@ -234,9 +234,10 @@ theorem germ_analytic : AnalyticAt ℂ germ 0 := by
     norm_num
   have h2 : (2 * Complex.sqrt (1 - (0 : ℂ))) ≠ 0 := by norm_num
   have ha : AnalyticAt ℂ (fun w : ℂ => Complex.sqrt (1 - w)) 0 := by
-    apply AnalyticAt.comp (f := fun w : ℂ => 1 - w)
-    · simpa using sqrt_analytic_slit Complex.one_mem_slitPlane
-    · fun_prop
+    have hf : AnalyticAt ℂ (fun w : ℂ => 1 - w) 0 := by fun_prop
+    have hg : AnalyticAt ℂ Complex.sqrt ((fun w : ℂ => 1 - w) 0) := by
+      simpa using sqrt_analytic_slit Complex.one_mem_slitPlane
+    exact hg.comp hf
   have hn : AnalyticAt ℂ (fun w => deriv xi (point w)) 0 :=
     (xi_analytic (point 0)).deriv.comp point_analytic
   have hd : AnalyticAt ℂ (fun w => xi (point w)) 0 :=
@@ -276,8 +277,12 @@ theorem arch_differentiable {s : ℂ} (hs : 1 < s.re) :
     DifferentiableAt ℂ arch s := by
   have hg := Gammaℝ_ne_zero_of_re_pos (show 0 < s.re by linarith)
   have hd : DifferentiableAt ℂ Gammaℝ s := by
-    simpa only [inv_inv] using
-      (differentiable_Gammaℝ_inv s).inv (inv_ne_zero hg)
+    have he : (fun z : ℂ => (Gammaℝ z)⁻¹)⁻¹ = Gammaℝ := by
+      funext z
+      change ((Gammaℝ z)⁻¹)⁻¹ = Gammaℝ z
+      exact inv_inv _
+    rw [← he]
+    exact (differentiable_Gammaℝ_inv s).inv (inv_ne_zero hg)
   exact (((differentiableAt_id.mul
     (differentiableAt_id.sub_const (1 : ℂ))).mul hd).div_const 2)
 
@@ -302,7 +307,9 @@ theorem xi_log_prime {s : ℂ} (hs : 1 < s.re) :
     exact xi_factor hz
   have hd := ((arch_differentiable hs).hasDerivAt.mul
     (differentiableAt_riemannZeta h1).hasDerivAt).deriv
-  rw [hloc.deriv_eq, hd, xi_factor hs,
+  rw [hloc.deriv_eq]
+  change deriv (arch * riemannZeta) s / xi s = _
+  rw [hd, xi_factor hs,
     ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs]
   field_simp
   <;> ring
@@ -353,8 +360,13 @@ theorem germ_xi_identity : deriv xi =ᶠ[𝓝 (3 / 2 : ℂ)]
   have hx := xi_right_ne_zero hs'.le
   unfold germ
   rw [he, hp]
-  field_simp
-  <;> ring
+  have hden : 2 * (s - (1 / 2 : ℂ)) ≠ 0 := mul_ne_zero two_ne_zero hn
+  calc
+    deriv xi s = (deriv xi s / xi s) * xi s := (div_mul_cancel₀ _ hx).symm
+    _ = xi s * (((deriv xi s / xi s) / (2 * (s - (1 / 2 : ℂ)))) *
+        (2 * (s - (1 / 2 : ℂ)))) := by
+      rw [div_mul_cancel₀ _ hden, mul_comm (xi s)]
+    _ = _ := by ring
 
 /-- Explicitly fixing the entire xi function and its local prime-defined
 germ removes the arbitrary-F hypothesis from the analytic converse. -/
@@ -369,7 +381,9 @@ theorem rh_of_prime_germ_extension (G : ℂ → ℂ)
   have hw : Continuous W := by dsimp [W]; fun_prop
   have hw0 : W (3 / 2 : ℂ) = 0 := by norm_num [W]
   have hwt : Tendsto W (𝓝 (3 / 2 : ℂ)) (𝓝 (0 : ℂ)) := by
-    simpa only [hw0] using hw.continuousAt.tendsto
+    have ht : Tendsto W (𝓝 (3 / 2 : ℂ)) (𝓝 (W (3 / 2 : ℂ))) :=
+      hw.continuousAt.tendsto
+    rwa [hw0] at ht
   have hloc : deriv xi =ᶠ[𝓝 (3 / 2 : ℂ)] xi * J := by
     filter_upwards [germ_xi_identity, hmatch.comp_tendsto hwt] with s hs hm
     change germ (W s) = G (1 - W s) at hm
@@ -392,7 +406,7 @@ theorem rh_of_prime_germ_extension (G : ℂ → ℂ)
     have hf : AnalyticAt ℂ (fun z : ℂ => (z - (1 / 2 : ℂ)) ^ 2) s := by
       fun_prop
     have hg : AnalyticAt ℂ (fun z : ℂ => G ((z - (1 / 2 : ℂ)) ^ 2)) s :=
-      (hG _ hmem).comp hf
+      (hG _ hmem).comp (f := fun z : ℂ => (z - (1 / 2 : ℂ)) ^ 2) hf
     have hlin : AnalyticAt ℂ (fun z : ℂ => 2 * (z - (1 / 2 : ℂ))) s := by
       fun_prop
     exact hlin.mul hg
@@ -484,9 +498,11 @@ theorem prime_germ_extension_of_rh (hRH : RiemannHypothesis) :
     have hpoint : AnalyticAt ℂ (fun z : ℂ => 1 / 2 + Complex.sqrt z) v :=
       analyticAt_const.add hsqrt
     have hnum : AnalyticAt ℂ (fun z => deriv xi (1 / 2 + Complex.sqrt z)) v :=
-      (xi_analytic ((1 / 2 : ℂ) + Complex.sqrt v)).deriv.comp hpoint
+      (xi_analytic ((1 / 2 : ℂ) + Complex.sqrt v)).deriv.comp
+        (f := fun z : ℂ => 1 / 2 + Complex.sqrt z) hpoint
     have hdiv : AnalyticAt ℂ (fun z => xi (1 / 2 + Complex.sqrt z)) v :=
-      (xi_analytic ((1 / 2 : ℂ) + Complex.sqrt v)).comp hpoint
+      (xi_analytic ((1 / 2 : ℂ) + Complex.sqrt v)).comp
+        (f := fun z : ℂ => 1 / 2 + Complex.sqrt z) hpoint
     have hdena : AnalyticAt ℂ (fun z : ℂ => 2 * Complex.sqrt z) v :=
       analyticAt_const.mul hsqrt
     exact (hnum.div hdiv hn).div hdena hden
