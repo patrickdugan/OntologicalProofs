@@ -51,6 +51,9 @@ jobs:
       - name: Check prime-defined moment and hidden-sector controls
         shell: bash
         run: diff -u grammy-and-primes/proof-mechanics/moment_results.json <(node grammy-and-primes/proof-mechanics/moment_audit.js)
+      - name: Check completion bounds and multiple-zero order obstruction
+        shell: bash
+        run: diff -u grammy-and-primes/proof-mechanics/completion_results.json <(node grammy-and-primes/proof-mechanics/completion_audit.js)
       - name: Compile every new Lean script and report all errors
         shell: bash
         run: |
@@ -68,7 +71,7 @@ jobs:
           done < <(find grammy-and-primes -type f -name '*.lean' -print0 | sort -z)
           exit "$status"
 
-      - name: Replay pinned Schoenfeld import and conditional theorem
+      - name: Replay pinned Schoenfeld and actual xi bridges
         timeout-minutes: 15
         shell: bash
         run: bash grammy-and-primes/proof-mechanics/check_schoenfeld.sh
