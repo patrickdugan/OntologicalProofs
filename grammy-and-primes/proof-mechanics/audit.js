@@ -110,8 +110,11 @@ function audit() {
   for(const f of [[1,0,0],[0,1,0],[0,0,1],[3,-2,7],[1,1,1]]){
     const w=[2,3,5];const num=f.reduce((s,x,i)=>s+x*w[i],0);
     assert(2*num===f.concat(f).reduce((s,x,i)=>s+x*w[i%3],0),"same weighted state");
-    assert(f.every(x=>x-x===0),"anti-diagonal invisible");spectralChecks+=2;
+    const g=[-4,7,2], diagonal=f.concat(f), anti=g.concat(g.map(x=>-x));
+    assert(diagonal.reduce((s,x,i)=>s+x*anti[i]*w[i%3],0)===0,"anti-diagonal invisible");spectralChecks+=2;
   }
+  const cyclic=[[1,0,0],[0,1,0],[0,0,1],[1,0,0],[0,1,0],[0,0,1]];
+  assert(rank(cyclic,5)===3&&cyclic.length===6,"doubled state is not cyclic");spectralChecks++;
   return {scope:"finite synthetic controls, no RH or ontology claim",graphs,rankChecks,directed,splitDirected,uniqueDirected,matrices,rankDivisibilityChecks,qSurviving,tensorChecks,towerChecks,ledgerChecks,spectralChecks,negativeControls:["two-root merge","disconnected roots","rank-losing projection","higher elementary divisor","zero detector","doubled cyclic state"]};
 }
 console.log(JSON.stringify(audit(), null, 2));
