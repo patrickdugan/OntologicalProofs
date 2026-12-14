@@ -11,7 +11,7 @@
   "tensorChecks": 1250,
   "towerChecks": 64,
   "ledgerChecks": 1620,
-  "spectralChecks": 10,
+  "spectralChecks": 11,
   "negativeControls": [
     "two-root merge",
     "disconnected roots",
