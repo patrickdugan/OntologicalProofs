@@ -5,9 +5,8 @@ The existing replay shell script is unchanged. This fragment is not
 included in the standalone recursive CI gate.
 
 The Hadamard theorem is imported from the actual pinned upstream, rather
-than promoted to a new axiom. The exact all-order coefficient extraction
-and the nonemptiness of the xi zero set remain explicit inputs in the
-final normalization theorem.
+than promoted to a new axiom. The all-order coefficient extraction is now supplied by the standalone
+GAP-DEC-08 source. Nonemptiness of the xi zero set remains explicit.
 -/
 
 namespace GrammyAndPrimes.ExactXiState
@@ -38,12 +37,13 @@ theorem xi_atomic_mass (hRH : RiemannHypothesis) (hne : Nonempty XiZero) :
   rw [Complex.ofReal_tsum]
   exact (normalizer_atoms_of_rh imported_hadamard_contract hRH).tsum_eq
 
-/-- The remaining coefficient extraction is precisely the equality
-proved in ordinary mathematics in HADAMARD_REFLECTION.md. Once it is
-kernel-checked, the normalized positive polynomial state follows. -/
-theorem xi_normalized_state (hRH : RiemannHypothesis) (hne : Nonempty XiZero)
-    (hc : ∀ n : ℕ, rawMoment n =
-      (GrammyAndPrimes.AtomicMoments.raw (xiAtomicState hRH hne) n : ℂ)) :
+/-- The all-order identification is now derived from the precise
+Hadamard contract, rather than supplied as a premise. -/
+theorem xi_atomic_raw (hRH : RiemannHypothesis) (hne : Nonempty XiZero) (n : ℕ) :
+    rawMoment n = (GrammyAndPrimes.AtomicMoments.raw (xiAtomicState hRH hne) n : ℂ) :=
+  rawMoment_ordinate_all imported_hadamard_contract hRH n
+
+theorem xi_normalized_state (hRH : RiemannHypothesis) (hne : Nonempty XiZero) :
     ∃ L : Polynomial ℝ →ₗ[ℝ] ℝ, L 1 = 1 ∧
       (∀ n : ℕ, (L (X^n) : ℂ) = rawMoment n / rawMoment 0) ∧
       (∀ p : Polynomial ℝ, 0 ≤ L (X*(p*p))) ∧
@@ -54,7 +54,20 @@ theorem xi_normalized_state (hRH : RiemannHypothesis) (hne : Nonempty XiZero)
     GrammyAndPrimes.AtomicMoments.normalized_localizers D⟩
   intro n
   rw [GrammyAndPrimes.AtomicMoments.normalized_power, Complex.ofReal_div,
-    ← hc n, xi_atomic_mass hRH hne]
+    ← xi_atomic_raw hRH hne n, xi_atomic_mass hRH hne]
+
+
+/-- In a context also containing HilbertMoments.lean, the actual
+normalized functional now feeds the existing completeModel theorem. -/
+theorem xi_hilbert_model (hRH : RiemannHypothesis) (hne : Nonempty XiZero) :
+    ∃ (L : Polynomial ℝ →ₗ[ℝ] ℝ), L 1 = 1 ∧
+      (∀ n : ℕ, (L (X^n) : ℂ) = rawMoment n / rawMoment 0) ∧
+      Nonempty (GrammyAndPrimes.HilbertMoments.Model L) := by
+  obtain ⟨L, h1, hpow, hlo, hhi⟩ := xi_normalized_state hRH hne
+  exact ⟨L, h1, hpow, ⟨GrammyAndPrimes.HilbertMoments.completeModel L ⟨hlo,hhi⟩⟩⟩
+
+#print axioms xi_atomic_raw
+#print axioms xi_hilbert_model
 
 #print axioms imported_hadamard_contract
 #print axioms xi_atomic_mass
