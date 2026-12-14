@@ -2,6 +2,8 @@ import Neoplatonic.RH
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Tactic
+import Mathlib.Analysis.Complex.SqrtDeriv
+import Mathlib.NumberTheory.LSeries.Dirichlet
 
 /-!
 # Analytic converse interface for the arithmetic moment model
@@ -127,3 +129,309 @@ theorem rh_of_slit_logderivative {H G : ℂ → ℂ}
 #print axioms rh_of_slit_logderivative
 
 end GrammyAndPrimes.AnalyticLogos
+
+
+/-!
+# GAP-DEC-06: fix the actual arithmetic germ before choosing a representation
+
+The function below is the classical xi written using Mathlib's pole-removed
+completed zeta. It is definitionally the formula used by the pinned
+Schoenfeld library, but this section only needs Mathlib. In particular the
+coefficient sequence is no longer an arbitrary analytic F supplied by a
+caller. The proof of a complex spectral realization with these moments
+remains separate.
+-/
+
+namespace GrammyAndPrimes.ExactXiState
+open Complex Filter Set
+open scoped Topology ArithmeticFunction LSeries.notation
+
+noncomputable def xi (s : ℂ) : ℂ :=
+  (s * (s - 1) * completedRiemannZeta₀ s + 1) / 2
+
+theorem xi_entire : Differentiable ℂ xi := by
+  exact (((differentiable_id.mul (differentiable_id.sub
+    (differentiable_const (1 : ℂ)))).mul differentiable_completedZeta₀).add
+    (differentiable_const (1 : ℂ))).div_const 2
+
+theorem xi_analytic (s : ℂ) : AnalyticAt ℂ xi s :=
+  ((analyticOnNhd_univ_iff_differentiable).mpr xi_entire) s (mem_univ s)
+
+theorem xi_one : xi 1 = 1 / 2 := by simp [xi]
+
+theorem xi_symm (s : ℂ) : xi (1 - s) = xi s := by
+  unfold xi
+  rw [completedRiemannZeta₀_one_sub]
+  ring
+
+theorem xi_completed {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
+    xi s = s * (s - 1) * completedRiemannZeta s / 2 := by
+  rw [xi, completedRiemannZeta_eq]
+  have hs' : 1 - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hs1)
+  field_simp [hs0, hs']
+  ring
+
+theorem xi_right_ne_zero {s : ℂ} (hs : 1 ≤ s.re) : xi s ≠ 0 := by
+  rcases eq_or_ne s 1 with rfl | h1
+  · rw [xi_one]; norm_num
+  have h0 : s ≠ 0 := by
+    rintro rfl
+    norm_num at hs
+  have hζ := riemannZeta_ne_zero_of_one_le_re hs
+  rw [riemannZeta_def_of_ne_zero h0] at hζ
+  have hΛ : completedRiemannZeta s ≠ 0 := by
+    intro h
+    exact hζ (by rw [h, zero_div])
+  rw [xi_completed h0 h1]
+  exact div_ne_zero (mul_ne_zero (mul_ne_zero h0 (sub_ne_zero.mpr h1)) hΛ)
+    two_ne_zero
+
+theorem xi_critical_zero (s : ℂ) (hs : Neoplatonic.CriticalZero s) :
+    xi s = 0 := by
+  obtain ⟨hz, ht, hp⟩ := hs
+  have h0 : s ≠ 0 := by
+    rintro rfl
+    norm_num [riemannZeta_zero] at hz
+  have hg : Gammaℝ s ≠ 0 := by
+    intro h
+    obtain ⟨n, hn⟩ := Gammaℝ_eq_zero_iff.mp h
+    cases n with
+    | zero => exact h0 (by simpa using hn)
+    | succ n =>
+      apply ht
+      refine ⟨n, ?_⟩
+      rw [hn, Nat.cast_succ]
+      ring
+  rw [riemannZeta_def_of_ne_zero h0] at hz
+  have hΛ : completedRiemannZeta s = 0 :=
+    (div_eq_zero_iff.mp hz).resolve_right hg
+  rw [xi_completed h0 hp, hΛ]
+  ring
+
+/-- The arithmetic coordinate and the unnormalized moment germ. -/
+noncomputable def point (w : ℂ) : ℂ := 1 / 2 + Complex.sqrt (1 - w)
+
+noncomputable def germ (w : ℂ) : ℂ :=
+  (deriv xi (point w) / xi (point w)) / (2 * Complex.sqrt (1 - w))
+
+theorem point_zero : point 0 = 3 / 2 := by norm_num [point]
+
+theorem sqrt_analytic_slit {v : ℂ} (hv : v ∈ Complex.slitPlane) :
+    AnalyticAt ℂ Complex.sqrt v :=
+  (analyticOnNhd_iff_differentiableOn Complex.isOpen_slitPlane).mpr
+    Complex.differentiableOn_sqrt v hv
+
+theorem point_analytic : AnalyticAt ℂ point 0 := by
+  have ha : AnalyticAt ℂ (fun w : ℂ => 1 - w) 0 := by fun_prop
+  have hb : AnalyticAt ℂ Complex.sqrt ((fun w : ℂ => 1 - w) 0) := by
+    simpa using sqrt_analytic_slit Complex.one_mem_slitPlane
+  exact analyticAt_const.add (hb.comp ha)
+
+theorem germ_analytic : AnalyticAt ℂ germ 0 := by
+  have h1 : xi (point 0) ≠ 0 := by
+    rw [point_zero]
+    apply xi_right_ne_zero
+    norm_num
+  have h2 : (2 * Complex.sqrt (1 - (0 : ℂ))) ≠ 0 := by norm_num
+  have ha : AnalyticAt ℂ (fun w : ℂ => Complex.sqrt (1 - w)) 0 := by
+    apply AnalyticAt.comp (f := fun w : ℂ => 1 - w)
+    · simpa using sqrt_analytic_slit Complex.one_mem_slitPlane
+    · fun_prop
+  have hn : AnalyticAt ℂ (fun w => deriv xi (point w)) 0 :=
+    (xi_analytic (point 0)).deriv.comp point_analytic
+  have hd : AnalyticAt ℂ (fun w => xi (point w)) 0 :=
+    (xi_analytic (point 0)).comp point_analytic
+  have hden : AnalyticAt ℂ (fun w : ℂ => 2 * Complex.sqrt (1 - w)) 0 :=
+    analyticAt_const.mul ha
+  exact (hn.div hd h1).div hden h2
+
+/-- The chosen all-order coefficients are canonical: any other power
+series at zero is equal by the one-variable uniqueness theorem. -/
+noncomputable def arithmeticSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
+  Classical.choose germ_analytic
+
+theorem arithmeticSeries_valid :
+    HasFPowerSeriesAt germ arithmeticSeries 0 :=
+  Classical.choose_spec germ_analytic
+
+noncomputable def rawMoment (n : ℕ) : ℂ :=
+  arithmeticSeries n (fun _ => 1)
+
+theorem arithmeticSeries_unique (p : FormalMultilinearSeries ℂ ℂ ℂ)
+    (h : HasFPowerSeriesAt germ p 0) : p = arithmeticSeries :=
+  h.eq_formalMultilinearSeries arithmeticSeries_valid
+
+/-- Fixed prime-side archimedean factor; leave its derivative explicit
+rather than requiring a separate digamma simplification. -/
+noncomputable def arch (s : ℂ) : ℂ := s * (s - 1) * Gammaℝ s / 2
+
+theorem arch_ne_zero {s : ℂ} (hs : 1 < s.re) : arch s ≠ 0 := by
+  have h0 : s ≠ 0 := by rintro rfl; norm_num at hs
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hs
+  have hg := Gammaℝ_ne_zero_of_re_pos (show 0 < s.re by linarith)
+  exact div_ne_zero (mul_ne_zero (mul_ne_zero h0 (sub_ne_zero.mpr h1)) hg)
+    two_ne_zero
+
+theorem arch_differentiable {s : ℂ} (hs : 1 < s.re) :
+    DifferentiableAt ℂ arch s := by
+  have hg := Gammaℝ_ne_zero_of_re_pos (show 0 < s.re by linarith)
+  have hd : DifferentiableAt ℂ Gammaℝ s := by
+    simpa only [inv_inv] using
+      (differentiable_Gammaℝ_inv s).inv (inv_ne_zero hg)
+  exact (((differentiableAt_id.mul
+    (differentiableAt_id.sub_const (1 : ℂ))).mul hd).div_const 2)
+
+theorem xi_factor {s : ℂ} (hs : 1 < s.re) :
+    xi s = arch s * riemannZeta s := by
+  have h0 : s ≠ 0 := by rintro rfl; norm_num at hs
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hs
+  have hg := Gammaℝ_ne_zero_of_re_pos (show 0 < s.re by linarith)
+  rw [xi_completed h0 h1, riemannZeta_def_of_ne_zero h0, arch]
+  field_simp
+  <;> ring
+
+/-- A genuine Mathlib Dirichlet-series identity for the xi logarithmic
+derivative, valid on the absolutely convergent prime-side half-plane. -/
+theorem xi_log_prime {s : ℂ} (hs : 1 < s.re) :
+    deriv xi s / xi s = deriv arch s / arch s - L ↗Λ s := by
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hs
+  have hζ := riemannZeta_ne_zero_of_one_lt_re hs
+  have ha := arch_ne_zero hs
+  have hloc : xi =ᶠ[𝓝 s] (fun z => arch z * riemannZeta z) := by
+    filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds hs] with z hz
+    exact xi_factor hz
+  have hd := ((arch_differentiable hs).hasDerivAt.mul
+    (differentiableAt_riemannZeta h1).hasDerivAt).deriv
+  rw [hloc.deriv_eq, hd, xi_factor hs,
+    ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs]
+  field_simp
+  <;> ring
+
+noncomputable def primeGerm (w : ℂ) : ℂ :=
+  (deriv arch (point w) / arch (point w) - L ↗Λ (point w)) /
+    (2 * Complex.sqrt (1 - w))
+
+theorem germ_prime_identity : germ =ᶠ[𝓝 (0 : ℂ)] primeGerm := by
+  have hbase : point 0 ∈ {s : ℂ | 1 < s.re} := by
+    rw [point_zero]
+    norm_num
+  have hnear : ∀ᶠ w in 𝓝 (0 : ℂ), point w ∈ {s : ℂ | 1 < s.re} :=
+    point_analytic.continuousAt.tendsto.eventually
+      ((isOpen_lt continuous_const continuous_re).mem_nhds hbase)
+  filter_upwards [hnear] with w hw
+  unfold germ primeGerm
+  rw [xi_log_prime hw]
+
+theorem primeSeries_valid : HasFPowerSeriesAt primeGerm arithmeticSeries 0 :=
+  arithmeticSeries_valid.congr germ_prime_identity
+
+/-- The branch of sqrt is fixed near 3/2, giving the required xi identity
+without assuming a global entire squared-coordinate function. -/
+theorem germ_xi_identity : deriv xi =ᶠ[𝓝 (3 / 2 : ℂ)]
+    (fun s => xi s * (2 * (s - (1 / 2 : ℂ)) *
+      germ (1 - (s - (1 / 2 : ℂ)) ^ 2))) := by
+  have hopen : IsOpen {s : ℂ | 1 < s.re} :=
+    isOpen_lt continuous_const continuous_re
+  have hbase : (3 / 2 : ℂ) ∈ {s : ℂ | 1 < s.re} := by norm_num
+  filter_upwards [hopen.mem_nhds hbase] with s hs
+  have hs' : 1 < s.re := hs
+  have hu : 0 < (s - (1 / 2 : ℂ)).re := by
+    simp [Complex.sub_re]
+    linarith
+  have he : Complex.sqrt (1 - (1 - (s - (1 / 2 : ℂ)) ^ 2)) =
+      s - (1 / 2 : ℂ) := by
+    rw [sub_sub_cancel, Complex.sqrt]
+    exact Complex.sq_cpow_two_inv hu
+  have hp : point (1 - (s - (1 / 2 : ℂ)) ^ 2) = s := by
+    unfold point
+    rw [he]
+    ring
+  have hn : s - (1 / 2 : ℂ) ≠ 0 := by
+    intro h
+    rw [h, Complex.zero_re] at hu
+    exact (lt_irrefl _ hu)
+  have hx := xi_right_ne_zero hs'.le
+  unfold germ
+  rw [he, hp]
+  field_simp
+  <;> ring
+
+/-- Explicitly fixing the entire xi function and its local prime-defined
+germ removes the arbitrary-F hypothesis from the analytic converse. -/
+theorem rh_of_prime_germ_extension (G : ℂ → ℂ)
+    (hG : AnalyticOnNhd ℂ G Complex.slitPlane)
+    (hmatch : germ =ᶠ[𝓝 (0 : ℂ)] (fun w => G (1 - w))) :
+    RiemannHypothesis := by
+  let U : Set ℂ := {s : ℂ | (1 / 2 : ℝ) < s.re}
+  let W : ℂ → ℂ := fun s => 1 - (s - (1 / 2 : ℂ)) ^ 2
+  let J : ℂ → ℂ := fun s => 2 * (s - (1 / 2 : ℂ)) *
+    G ((s - (1 / 2 : ℂ)) ^ 2)
+  have hw : Continuous W := by dsimp [W]; fun_prop
+  have hw0 : W (3 / 2 : ℂ) = 0 := by norm_num [W]
+  have hwt : Tendsto W (𝓝 (3 / 2 : ℂ)) (𝓝 (0 : ℂ)) := by
+    simpa only [hw0] using hw.continuousAt.tendsto
+  have hloc : deriv xi =ᶠ[𝓝 (3 / 2 : ℂ)] xi * J := by
+    filter_upwards [germ_xi_identity, hmatch.comp_tendsto hwt] with s hs hm
+    change germ (W s) = G (1 - W s) at hm
+    have hW : 1 - W s = (s - (1 / 2 : ℂ)) ^ 2 := by simp [W]
+    rw [hW] at hm
+    change deriv xi s = xi s * J s
+    dsimp [J]
+    change deriv xi s = xi s * (2 * (s - (1 / 2 : ℂ)) *
+      germ (W s)) at hs
+    rw [hm] at hs
+    exact hs
+  have hJ : AnalyticOnNhd ℂ J U := by
+    intro s hs
+    have hs' : (1 / 2 : ℝ) < s.re := hs
+    have hmem : (s - (1 / 2 : ℂ)) ^ 2 ∈ Complex.slitPlane := by
+      by_contra h
+      have hr := GrammyAndPrimes.AnalyticLogos.re_zero_of_square_outside_slit _ h
+      simp [Complex.sub_re] at hr
+      linarith
+    have hf : AnalyticAt ℂ (fun z : ℂ => (z - (1 / 2 : ℂ)) ^ 2) s := by
+      fun_prop
+    have hg : AnalyticAt ℂ (fun z : ℂ => G ((z - (1 / 2 : ℂ)) ^ 2)) s :=
+      (hG _ hmem).comp hf
+    have hlin : AnalyticAt ℂ (fun z : ℂ => 2 * (z - (1 / 2 : ℂ))) s := by
+      fun_prop
+    exact hlin.mul hg
+  have hd : AnalyticOnNhd ℂ (deriv xi) U := fun s _ => (xi_analytic s).deriv
+  have hp : AnalyticOnNhd ℂ (xi * J) U :=
+    (show AnalyticOnNhd ℂ xi U from fun s _ => xi_analytic s).mul hJ
+  have hbase : (3 / 2 : ℂ) ∈ U := by norm_num [U]
+  have hU : IsPreconnected U := (convex_halfSpace_re_gt (1 / 2)).isPreconnected
+  have hopen : IsOpen U := isOpen_lt continuous_const continuous_re
+  have hall := hd.eqOn_of_preconnected_of_eventuallyEq hp hU hbase hloc
+  have hnz : ∀ s ∈ U, xi s ≠ 0 := by
+    intro s hs
+    have h1 : xi 1 ≠ 0 := by rw [xi_one]; norm_num
+    exact GrammyAndPrimes.AnalyticLogos.no_zero_of_logderivative_germ
+      (xi_analytic s) (hJ s hs)
+      (GrammyAndPrimes.AnalyticLogos.finite_order xi_analytic h1 s)
+      (eventually_of_mem (hopen.mem_nhds hs) hall)
+  intro s hz ht hpole
+  have hx := xi_critical_zero s ⟨hz, ht, hpole⟩
+  by_contra hre
+  rcases lt_or_gt_of_ne hre with h | h
+  · have hs : (1 - s : ℂ) ∈ U := by
+      change (1 / 2 : ℝ) < (1 - s).re
+      simp only [Complex.sub_re, Complex.one_re]
+      linarith
+    exact hnz _ hs (by rw [xi_symm, hx])
+  · exact hnz s h hx
+
+#print axioms xi_entire
+#print axioms xi_symm
+#print axioms xi_completed
+#print axioms xi_critical_zero
+#print axioms germ_analytic
+#print axioms arithmeticSeries_valid
+#print axioms arithmeticSeries_unique
+#print axioms xi_log_prime
+#print axioms germ_prime_identity
+#print axioms primeSeries_valid
+#print axioms germ_xi_identity
+#print axioms rh_of_prime_germ_extension
+
+end GrammyAndPrimes.ExactXiState
