@@ -143,7 +143,9 @@ theorem no_split_of_envelope {α : Type u} {prior : α → α → Prop}
         add_le_add_right (hb t htT) _
       _ = _ := by ring
   have hcancel : (d : ℝ) * t ^ 2 ≤ A * t + C :=
-    (mul_le_mul_right hp).mp hmul
+    by
+      by_contra hn
+      exact (not_lt_of_ge hmul) (mul_lt_mul_of_pos_right (lt_of_not_ge hn) hp)
   have hunit : t ^ 2 ≤ (d : ℝ) * t ^ 2 := by
     simpa using mul_le_mul_of_nonneg_right hdR (sq_nonneg t)
   have hbad := hunit.trans hcancel
