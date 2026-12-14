@@ -1,4 +1,5 @@
 import Mathlib
+import Neoplatonic.Core
 
 /-!
 # From polynomial localizers to a completed real Hilbert model
@@ -461,3 +462,141 @@ theorem localizers_iff_initial (L : Poly →ₗ[ℝ] ℝ) :
 #print axioms localizers_iff_initial
 
 end GrammyAndPrimes.HilbertMoments
+
+
+/-! # Grounding boundary: strict arithmetic extension versus physical reach. -/
+namespace GrammyAndPrimes.HilbertMoments
+
+variable {L : Poly →ₗ[ℝ] ℝ}
+
+/-- Existence of a pointed, isometric intertwiner between ambient
+representations. This is a preorder even when literal object equality
+depends on the choice of a Hilbert carrier. -/
+def Embeds (A B : Ambient L) : Prop :=
+  ∃ U : A.H →ₗᵢ[ℝ] B.H,
+    U (A.obs 1) = B.obs 1 ∧ ∀ x, U (A.T x) = B.T (U x)
+
+theorem embeds_refl (A : Ambient L) : Embeds A A :=
+  ⟨LinearIsometry.id, rfl, fun _ => rfl⟩
+
+theorem embeds_trans {A B C : Ambient L} (hab : Embeds A B)
+    (hbc : Embeds B C) : Embeds A C := by
+  obtain ⟨U, hu, hU⟩ := hab
+  obtain ⟨V, hv, hV⟩ := hbc
+  refine ⟨V.comp U, ?_, ?_⟩
+  · change V (U (A.obs 1)) = C.obs 1
+    rw [hu, hv]
+  · intro x
+    change V (U (A.T x)) = C.T (V (U x))
+    rw [hU, hV]
+
+def StrictEmbeds (A B : Ambient L) : Prop :=
+  Embeds A B ∧ ¬ Embeds B A
+
+theorem strictEmbeds_irrefl (A : Ambient L) : ¬ StrictEmbeds A A :=
+  fun h => h.2 h.1
+
+theorem strictEmbeds_trans {A B C : Ambient L}
+    (hab : StrictEmbeds A B) (hbc : StrictEmbeds B C) :
+    StrictEmbeds A C :=
+  ⟨embeds_trans hab.1 hbc.1, fun hca => hab.2 (embeds_trans hbc.1 hca)⟩
+
+theorem cyclic_embeds_all (M : Model L) (N : Ambient L) :
+    Embeds M.toAmbient N :=
+  ⟨universalMap M N, universalMap_pointed M N⟩
+
+/-- The roots of strict extension are exactly the mutual-embedding
+class of the cyclic model. In the quotient by mutual embedding this
+is a single least class. No well-foundedness assumption is required. -/
+theorem arithmetic_root_class (M : Model L) (N : Ambient L) :
+    Neoplatonic.Root StrictEmbeds N ↔ Embeds N M.toAmbient := by
+  constructor
+  · intro h
+    by_contra hn
+    exact h ⟨M.toAmbient, cyclic_embeds_all M N, hn⟩
+  · intro h
+    rintro ⟨P, hp⟩
+    exact hp.2 (embeds_trans h (cyclic_embeds_all M P))
+
+theorem strict_extension_from_cyclic (M : Model L) (N : Ambient L)
+    (h : ¬ Embeds N M.toAmbient) : StrictEmbeds M.toAmbient N :=
+  ⟨cyclic_embeds_all M N, h⟩
+
+end GrammyAndPrimes.HilbertMoments
+
+namespace GrammyAndPrimes.GroundingBridge
+
+/-- Transitivity of the existing inductive reachability relation. -/
+theorem reach_trans {α : Type*} {prior : α → α → Prop} {x y z : α}
+    (hxy : Neoplatonic.Reach prior x y) (hyz : Neoplatonic.Reach prior y z) :
+    Neoplatonic.Reach prior x z := by
+  induction hyz with
+  | refl => exact hxy
+  | step _ hstep ih => exact Neoplatonic.Reach.step ih hstep
+
+/-- Any universe admitting a universal ancestor, and with no cycles
+through that ancestor, has a unique first principle. This isolates
+the exact non-arithmetic obligation of the proposed bridge. -/
+theorem firstPrinciple_of_universal_ancestor {α : Type*}
+    (prior : α → α → Prop) (a : α)
+    (hall : ∀ x, Neoplatonic.Reach prior a x)
+    (hacyclic : ∀ x y, prior x y → ¬ Neoplatonic.Reach prior y x) :
+    ∃! x, Neoplatonic.FirstPrinciple prior x := by
+  have hr : Neoplatonic.Root prior a := by
+    rintro ⟨x, hx⟩
+    exact hacyclic x a hx (hall x)
+  refine ⟨a, ⟨hr, hall⟩, ?_⟩
+  intro x hx
+  exact Neoplatonic.ancestor_of_root_eq hr (hx.2 a)
+
+open GrammyAndPrimes.HilbertMoments
+
+/-- Conditional ontological transport for the actual arithmetic
+representation type. The map, preservation of explanatory reach,
+coverage of all entities, and acyclicity are separate hypotheses.
+
+The moment theorem supplies the cyclic M. The remaining premises
+must come from an independently justified ontology. -/
+theorem arithmetic_to_ground {L : Poly →ₗ[ℝ] ℝ} (M : Model L)
+    {α : Type*} (prior : α → α → Prop) (f : Ambient L → α)
+    (hpres : ∀ A B, Embeds A B → Neoplatonic.Reach prior (f A) (f B))
+    (hcoverage : ∀ x : α, ∃ N : Ambient L, Neoplatonic.Reach prior (f N) x)
+    (hacyclic : ∀ x y, prior x y → ¬ Neoplatonic.Reach prior y x) :
+    ∃! x : α, Neoplatonic.FirstPrinciple prior x := by
+  apply firstPrinciple_of_universal_ancestor prior (f M.toAmbient) _ hacyclic
+  intro x
+  obtain ⟨N, hN⟩ := hcoverage x
+  exact reach_trans (hpres _ _ (cyclic_embeds_all M N)) hN
+
+/-- Coverage does not follow from a faithful arithmetic embedding:
+two disjoint well-founded chains have no common first principle. -/
+def disjointPrior (x y : Bool × ℕ) : Prop := x.1 = y.1 ∧ x.2 < y.2
+
+theorem disjoint_reach_component {x y : Bool × ℕ}
+    (h : Neoplatonic.Reach disjointPrior x y) : x.1 = y.1 := by
+  induction h with
+  | refl => rfl
+  | step _ hstep ih => exact ih.trans hstep.1
+
+theorem disjointPrior_wf : WellFounded disjointPrior :=
+  (InvImage.wf Prod.snd Nat.lt_wfRel.wf).mono (fun _ _ h => h.2)
+
+theorem disjoint_no_first_principle :
+    ¬ ∃ x : Bool × ℕ, Neoplatonic.FirstPrinciple disjointPrior x := by
+  rintro ⟨x, hx⟩
+  have hc := disjoint_reach_component (hx.2 (!x.1, 0))
+  cases h : x.1 <;> simp [h] at hc
+
+theorem arithmetic_copy_faithful (a b : ℕ) :
+    disjointPrior (false, a) (false, b) ↔ a < b := by
+  simp [disjointPrior]
+
+#print axioms embeds_trans
+#print axioms arithmetic_root_class
+#print axioms firstPrinciple_of_universal_ancestor
+#print axioms arithmetic_to_ground
+#print axioms disjointPrior_wf
+#print axioms disjoint_no_first_principle
+#print axioms arithmetic_copy_faithful
+
+end GrammyAndPrimes.GroundingBridge
