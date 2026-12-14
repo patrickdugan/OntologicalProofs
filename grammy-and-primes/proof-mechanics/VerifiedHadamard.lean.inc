@@ -6,7 +6,7 @@ included in the standalone recursive CI gate.
 
 The Hadamard theorem is imported from the actual pinned upstream, rather
 than promoted to a new axiom. The all-order coefficient extraction is now supplied by the standalone
-GAP-DEC-08 source. Nonemptiness of the xi zero set remains explicit.
+GAP-DEC-08 source. GAP-DEC-09 derives nonemptiness from xi(2) ≠ xi(1) and the reflected Hadamard sum.
 -/
 
 namespace GrammyAndPrimes.ExactXiState
@@ -65,6 +65,24 @@ theorem xi_hilbert_model (hRH : RiemannHypothesis) (hne : Nonempty XiZero) :
       Nonempty (GrammyAndPrimes.HilbertMoments.Model L) := by
   obtain ⟨L, h1, hpow, hlo, hhi⟩ := xi_normalized_state hRH hne
   exact ⟨L, h1, hpow, ⟨GrammyAndPrimes.HilbertMoments.completeModel L ⟨hlo,hhi⟩⟩⟩
+
+
+/-- The exact xi state, nonempty spectrum, completed Hilbert model,
+and continuous universal property are now composed in this optional
+integration target. RH is the sole non-library premise. -/
+theorem xi_initial_model (hRH : RiemannHypothesis) :
+    ∃ (L : Polynomial ℝ →ₗ[ℝ] ℝ), L 1 = 1 ∧
+      (∀ n : ℕ, (L (X^n) : ℂ) = rawMoment n / rawMoment 0) ∧
+      ∃ M : GrammyAndPrimes.HilbertMoments.Model L,
+        ∀ N : GrammyAndPrimes.HilbertMoments.Ambient L,
+          ∃! U : M.H →ₗᵢ[ℝ] N.H,
+            GrammyAndPrimes.HilbertMoments.PointedIntertwiner M N U := by
+  obtain ⟨L, h1, hp, ⟨M⟩⟩ :=
+    xi_hilbert_model hRH (xi_nonempty_of_hadamard imported_hadamard_contract)
+  exact ⟨L, h1, hp, M, fun N =>
+    GrammyAndPrimes.HilbertMoments.existsUnique_pointed M N⟩
+
+#print axioms xi_initial_model
 
 #print axioms xi_atomic_raw
 #print axioms xi_hilbert_model
