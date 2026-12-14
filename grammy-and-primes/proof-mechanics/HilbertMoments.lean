@@ -226,3 +226,93 @@ theorem model_orbit {L : Poly →ₗ[ℝ] ℝ} (M : Model L) (n : ℕ) :
 #print axioms model_orbit
 
 end GrammyAndPrimes.HilbertMoments
+
+
+/-!
+# GAP-DEC-06: finite positive representing measures
+
+This section constructs the Bernstein-grid probability weights from the
+same localizers. They give a direct route to the scalar resolvent by
+compactness, without first requiring a formal complexification of the real
+Hilbert model. The weak-limit argument is in EXACT_ARITHMETIC_STATE.md.
+-/
+
+namespace GrammyAndPrimes.HilbertMoments
+open Polynomial
+open scoped Polynomial BigOperators
+
+/-- Every product X^a(1-X)^b is positive under the two localizers.
+The odd/odd case follows from X(1-X)=X(1-X)^2+(1-X)X^2. -/
+theorem mixed_powers_nonneg {L : Poly →ₗ[ℝ] ℝ} (h : Localizers L)
+    (a b : ℕ) : 0 ≤ L (X ^ a * (1 - X) ^ b) := by
+  obtain ⟨i, hi | hi⟩ := Nat.even_or_odd' a
+  all_goals obtain ⟨j, hj | hj⟩ := Nat.even_or_odd' b
+  · have ha : a = i + i := by omega
+    have hb : b = j + j := by omega
+    rw [ha, hb, pow_add, pow_add]
+    rw [show X ^ i * X ^ i * ((1 - X) ^ j * (1 - X) ^ j) =
+      (X ^ i * (1 - X) ^ j) * (X ^ i * (1 - X) ^ j) by ring]
+    exact gram_nonneg h _
+  · have ha : a = i + i := by omega
+    have hb : b = j + j + 1 := by omega
+    rw [ha, hb, pow_succ, pow_add, pow_add]
+    rw [show X ^ i * X ^ i * ((1 - X) ^ j * (1 - X) ^ j * (1 - X)) =
+      (1 - X) * ((X ^ i * (1 - X) ^ j) * (X ^ i * (1 - X) ^ j)) by ring]
+    exact h.upper _
+  · have ha : a = i + i + 1 := by omega
+    have hb : b = j + j := by omega
+    rw [ha, hb, pow_succ, pow_add, pow_add]
+    rw [show X ^ i * X ^ i * X * ((1 - X) ^ j * (1 - X) ^ j) =
+      X * ((X ^ i * (1 - X) ^ j) * (X ^ i * (1 - X) ^ j)) by ring]
+    exact h.lower _
+  · have ha : a = i + i + 1 := by omega
+    have hb : b = j + j + 1 := by omega
+    rw [ha, hb, pow_succ, pow_succ, pow_add, pow_add]
+    let p : Poly := X ^ i * (1 - X) ^ j
+    have he :
+      X ^ i * X ^ i * X * ((1 - X) ^ j * (1 - X) ^ j * (1 - X)) =
+        X * (((1 - X) * p) * ((1 - X) * p)) +
+        (1 - X) * ((X * p) * (X * p)) := by
+      dsimp [p]
+      ring
+    rw [he, map_add]
+    exact add_nonneg (h.lower _) (h.upper _)
+
+noncomputable def bernsteinWeight (L : Poly →ₗ[ℝ] ℝ) (n k : ℕ) : ℝ :=
+  L (bernsteinPolynomial ℝ n k)
+
+theorem bernstein_weight_nonneg {L : Poly →ₗ[ℝ] ℝ} (h : Localizers L)
+    (n k : ℕ) : 0 ≤ bernsteinWeight L n k := by
+  unfold bernsteinWeight bernsteinPolynomial
+  have he : (n.choose k : Poly) * X ^ k * (1 - X) ^ (n - k) =
+      (n.choose k : ℕ) • (X ^ k * (1 - X) ^ (n - k)) := by
+    rw [nsmul_eq_mul]
+    ring
+  rw [he, map_nsmul]
+  exact nsmul_nonneg (mixed_powers_nonneg h k (n - k)) _
+
+theorem bernstein_mass (L : Poly →ₗ[ℝ] ℝ) (n : ℕ) :
+    (∑ k ∈ Finset.range (n + 1), bernsteinWeight L n k) = L 1 := by
+  unfold bernsteinWeight
+  rw [← map_sum, bernsteinPolynomial.sum]
+
+theorem bernstein_first (L : Poly →ₗ[ℝ] ℝ) (n : ℕ) :
+    (∑ k ∈ Finset.range (n + 1), k • bernsteinWeight L n k) = n • L X := by
+  unfold bernsteinWeight
+  simp_rw [← map_nsmul]
+  rw [← map_sum, bernsteinPolynomial.sum_smul]
+
+theorem bernstein_second_factorial (L : Poly →ₗ[ℝ] ℝ) (n : ℕ) :
+    (∑ k ∈ Finset.range (n + 1), (k * (k - 1)) • bernsteinWeight L n k) =
+      (n * (n - 1)) • L (X ^ 2) := by
+  unfold bernsteinWeight
+  simp_rw [← map_nsmul]
+  rw [← map_sum, bernsteinPolynomial.sum_mul_smul]
+
+#print axioms mixed_powers_nonneg
+#print axioms bernstein_weight_nonneg
+#print axioms bernstein_mass
+#print axioms bernstein_first
+#print axioms bernstein_second_factorial
+
+end GrammyAndPrimes.HilbertMoments
