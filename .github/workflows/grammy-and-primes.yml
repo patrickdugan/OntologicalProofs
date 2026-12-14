@@ -48,6 +48,9 @@ jobs:
       - name: Check cyclotomic descent and exact norm budgets
         shell: bash
         run: diff -u grammy-and-primes/proof-mechanics/cyclotomic_results.json <(node grammy-and-primes/proof-mechanics/cyclotomic_audit.js)
+      - name: Check prime-defined moment and hidden-sector controls
+        shell: bash
+        run: diff -u grammy-and-primes/proof-mechanics/moment_results.json <(node grammy-and-primes/proof-mechanics/moment_audit.js)
       - name: Compile every new Lean script and report all errors
         shell: bash
         run: |
