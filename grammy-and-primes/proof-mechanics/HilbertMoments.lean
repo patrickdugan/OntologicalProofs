@@ -316,3 +316,148 @@ theorem bernstein_second_factorial (L : Poly →ₗ[ℝ] ℝ) (n : ℕ) :
 #print axioms bernstein_second_factorial
 
 end GrammyAndPrimes.HilbertMoments
+
+
+/-! # GAP-DEC-09: continuous universal property of the cyclic state.
+
+The target may have additional Hilbert directions and an arbitrary
+bounded generator consistent with the polynomial observations. Thus
+the universal theorem also applies to the smaller category in which
+every generator is a symmetric positive contraction.
+-/
+
+namespace GrammyAndPrimes.HilbertMoments
+open Polynomial
+open scoped Polynomial
+
+/-- An ambient representation of the full Gram kernel. Generation is
+deliberately not required of the ambient space. -/
+structure Ambient (L : Poly →ₗ[ℝ] ℝ) where
+  H : Type
+  [normed : NormedAddCommGroup H]
+  [hilbert : InnerProductSpace ℝ H]
+  [complete : CompleteSpace H]
+  T : H →L[ℝ] H
+  obs : Poly →ₗ[ℝ] H
+  reproduces : ∀ p q, inner ℝ (obs p) (obs q) = L (p * q)
+  intertwines : ∀ p, T (obs p) = obs (X * p)
+
+attribute [instance] Ambient.normed Ambient.hilbert Ambient.complete
+
+def Model.toAmbient {L : Poly →ₗ[ℝ] ℝ} (M : Model L) : Ambient L where
+  H := M.H
+  T := M.T
+  obs := M.obs
+  reproduces := M.reproduces
+  intertwines := M.intertwines
+
+variable {L : Poly →ₗ[ℝ] ℝ} (M : Model L) (N : Ambient L)
+
+theorem equal_observation_norm (p : Poly) : ‖N.obs p‖ = ‖M.obs p‖ := by
+  apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  calc
+    ‖N.obs p‖ ^ 2 = inner ℝ (N.obs p) (N.obs p) :=
+      (real_inner_self_eq_norm_sq _).symm
+    _ = L (p * p) := N.reproduces p p
+    _ = inner ℝ (M.obs p) (M.obs p) := (M.reproduces p p).symm
+    _ = ‖M.obs p‖ ^ 2 := real_inner_self_eq_norm_sq _
+
+/-- Extension through the dense source observations, automatically
+well-defined even if the polynomial functional has null vectors. -/
+def universalMap : M.H →ₗᵢ[ℝ] N.H :=
+  N.obs.extendOfIsometry (e := M.obs) M.dense (equal_observation_norm M N)
+
+@[simp]
+theorem universalMap_obs (p : Poly) :
+    universalMap M N (M.obs p) = N.obs p :=
+  LinearMap.extendOfIsometry_eq (f := N.obs) (e := M.obs)
+    M.dense (equal_observation_norm M N) p
+
+theorem universalMap_intertwines (x : M.H) :
+    universalMap M N (M.T x) = N.T (universalMap M N x) := by
+  refine M.dense.induction_on x (isClosed_eq (by fun_prop) (by fun_prop)) ?_
+  intro p
+  rw [M.intertwines, universalMap_obs, universalMap_obs, N.intertwines]
+
+def PointedIntertwiner (U : M.H →ₗᵢ[ℝ] N.H) : Prop :=
+  U (M.obs 1) = N.obs 1 ∧ ∀ x, U (M.T x) = N.T (U x)
+
+theorem universalMap_pointed : PointedIntertwiner M N (universalMap M N) :=
+  ⟨universalMap_obs M N 1, universalMap_intertwines M N⟩
+
+/-- The pointed state and the generator suffice to determine every
+polynomial observation, including arbitrary real linear combinations. -/
+theorem pointed_preserves_observations (U : M.H →ₗᵢ[ℝ] N.H)
+    (h : PointedIntertwiner M N U) (p : Poly) : U (M.obs p) = N.obs p := by
+  refine Polynomial.induction_on p ?_ ?_ ?_
+  · intro a
+    rw [show Polynomial.C a = a • (1 : Poly) by
+      rw [Polynomial.smul_eq_C_mul, mul_one]]
+    simp only [map_smul, h.1]
+  · intro p q hp hq
+    simp only [map_add, hp, hq]
+  · intro n a ih
+    have he : Polynomial.C a * (X : Poly) ^ (n + 1) =
+        X * (Polynomial.C a * X ^ n) := by
+      rw [pow_succ]
+      ring
+    rw [he, ← M.intertwines, ← N.intertwines, h.2, ih]
+
+theorem universalMap_unique (U : M.H →ₗᵢ[ℝ] N.H)
+    (h : PointedIntertwiner M N U) : U = universalMap M N := by
+  symm
+  apply LinearMap.extendOfIsometry_unique (f := N.obs) (e := M.obs)
+    M.dense (equal_observation_norm M N)
+  ext p
+  exact pointed_preserves_observations M N U h p
+
+/-- Explicit initial-object universal property, with continuous linear
+isometries as the morphisms. The target can be noncyclic. -/
+theorem existsUnique_pointed : ∃! U : M.H →ₗᵢ[ℝ] N.H,
+    PointedIntertwiner M N U :=
+  ⟨universalMap M N, universalMap_pointed M N, universalMap_unique M N⟩
+
+/-- Exactly the closed cyclic subspace is recovered by the universal map.
+Invisible ambient directions are outside this image. -/
+theorem universalMap_range :
+    Set.range (universalMap M N) = closure (Set.range N.obs) := by
+  apply Set.Subset.antisymm
+  · rintro y ⟨x, rfl⟩
+    refine M.dense.induction_on x
+      (isClosed_closure.preimage (universalMap M N).continuous) ?_
+    intro p
+    rw [universalMap_obs]
+    exact subset_closure ⟨p, rfl⟩
+  · apply closure_minimal
+    · rintro y ⟨p, rfl⟩
+      exact ⟨M.obs p, universalMap_obs M N p⟩
+    · exact (universalMap M N).isometry.isClosedEmbedding.isClosed_range
+
+theorem universalMap_surjective_of_dense (hN : DenseRange N.obs) :
+    Function.Surjective (universalMap M N) := by
+  apply Set.range_eq_univ.mp
+  rw [universalMap_range, hN.closure_eq]
+
+/-- A localizer functional has a cyclic model carrying the stated
+universal property, and any such model supplies the two localizers. -/
+theorem localizers_iff_initial (L : Poly →ₗ[ℝ] ℝ) :
+    Localizers L ↔ ∃ M : Model L, ∀ N : Ambient L,
+      ∃! U : M.H →ₗᵢ[ℝ] N.H, PointedIntertwiner M N U := by
+  constructor
+  · intro h
+    exact ⟨completeModel L h, fun N => existsUnique_pointed (completeModel L h) N⟩
+  · rintro ⟨M, _⟩
+    exact localizers_of_model M
+
+#print axioms equal_observation_norm
+#print axioms universalMap
+#print axioms universalMap_obs
+#print axioms universalMap_intertwines
+#print axioms pointed_preserves_observations
+#print axioms universalMap_unique
+#print axioms existsUnique_pointed
+#print axioms universalMap_range
+#print axioms universalMap_surjective_of_dense
+#print axioms localizers_iff_initial
+
+end GrammyAndPrimes.HilbertMoments
