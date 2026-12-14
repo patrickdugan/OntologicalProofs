@@ -824,7 +824,8 @@ theorem germ_hasSum_centered {C : ℂ} (hh : HadamardContract C)
     rw [e1, e2]
     change (multiplicity ρ : ℂ) / (2*(1-w-z^2)) =
       (multiplicity ρ : ℂ) * (1/(u-z) - 1/(-u-z)) / (4*u)
-    rw [mul_div_assoc, reflected_kernel u z hu ha hb, hu2, div_eq_mul_inv, one_div]
+    rw [mul_div_assoc, reflected_kernel u z hu ha hb, hu2]
+    ring
   · change germ w = (2 * (deriv xi (point w) / xi (point w))) / (4*u)
     unfold germ
     change (deriv xi (point w) / xi (point w)) / (2*u) =
@@ -952,7 +953,7 @@ theorem resolvent_powerSeries (a t : ι → ℂ)
     r_pos := by norm_num [r]
     hasSum := ?_
   }
-  · apply FormalMultilinearSeries.le_radius_of_bound (∑' i, ‖a i‖)
+  · apply (powerSeries a t).le_radius_of_bound (∑' i, ‖a i‖)
     intro n
     change ‖ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (powerCoeff a t n)‖ *
       (r : ℝ)^n ≤ _
@@ -1024,7 +1025,8 @@ theorem centeredNode_norm_le (ρ : XiZero) : ‖centeredNode ρ‖ ≤ 2 := by
     (centeredDen_re_bound ρ).trans_le (Complex.re_le_norm _)
   unfold centeredNode
   rw [norm_inv]
-  apply (inv_le_iff₀ (by linarith : 0 < ‖centeredDen ρ‖)).mpr
+  rw [← one_div]
+  apply (div_le_iff₀ (by linarith : 0 < ‖centeredDen ρ‖)).mpr
   linarith
 
 /-- Absolute summability follows from the actual centered sum at zero:
@@ -1084,14 +1086,13 @@ theorem centeredDen_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
 theorem centeredNode_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
     centeredNode ρ = (ordinateNode ρ : ℂ) := by
   unfold centeredNode ordinateNode
-  rw [centeredDen_of_rh]
-  push_cast
-  rfl
+  rw [centeredDen_of_rh hRH ρ]
+  push_cast <;> rfl
 
 theorem centeredWeight_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
     centeredWeight ρ = (ordinateWeight ρ : ℂ) := by
   unfold centeredWeight ordinateWeight ordinateNode
-  rw [centeredDen_of_rh]
+  rw [centeredDen_of_rh hRH ρ]
   push_cast
   ring
 
@@ -1105,8 +1106,7 @@ theorem rawMoment_ordinate_all {C : ℂ} (hh : HadamardContract C)
   apply tsum_congr
   intro ρ
   rw [centeredWeight_of_rh hRH, centeredNode_of_rh hRH]
-  push_cast
-  rfl
+  push_cast <;> rfl
 
 theorem rawMoment_real_of_rh {C : ℂ} (hh : HadamardContract C)
     (hRH : RiemannHypothesis) (n : ℕ) : (rawMoment n).im = 0 := by
