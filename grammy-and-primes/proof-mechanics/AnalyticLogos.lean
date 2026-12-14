@@ -991,3 +991,134 @@ theorem coefficients_of_germ (a t : ι → ℂ)
 #print axioms coefficients_of_germ
 
 end GrammyAndPrimes.AtomicSeries
+
+
+namespace GrammyAndPrimes.ExactXiState
+open Complex Filter Set
+open scoped Topology
+
+/-- These are defined without RH. Off-line zeros have complex nodes. -/
+def centeredDen (ρ : XiZero) : ℂ := 1-(ρ.1-(1/2 : ℂ))^2
+def centeredNode (ρ : XiZero) : ℂ := (centeredDen ρ)⁻¹
+def centeredWeight (ρ : XiZero) : ℂ :=
+  (multiplicity ρ : ℂ) / (2*centeredDen ρ)
+
+theorem centeredDen_re_bound (ρ : XiZero) :
+    (3/4 : ℝ) < (centeredDen ρ).re := by
+  obtain ⟨hp, hq⟩ := xi_zero_strip ρ
+  have hm : 0 < ρ.1.re * (1-ρ.1.re) := mul_pos hp (by linarith)
+  unfold centeredDen
+  simp only [pow_two, Complex.sub_re, Complex.one_re, Complex.mul_re,
+    Complex.sub_im]
+  norm_num
+  nlinarith [sq_nonneg ρ.1.im]
+
+theorem centeredDen_ne_zero (ρ : XiZero) : centeredDen ρ ≠ 0 := by
+  intro h
+  have hp := centeredDen_re_bound ρ
+  rw [h, Complex.zero_re] at hp
+  norm_num at hp
+
+theorem centeredNode_norm_le (ρ : XiZero) : ‖centeredNode ρ‖ ≤ 2 := by
+  have hnorm : (3/4 : ℝ) < ‖centeredDen ρ‖ :=
+    (centeredDen_re_bound ρ).trans_le (Complex.re_le_norm _)
+  unfold centeredNode
+  rw [norm_inv]
+  apply (inv_le_iff₀ (by linarith : 0 < ‖centeredDen ρ‖)).mpr
+  linarith
+
+/-- Absolute summability follows from the actual centered sum at zero:
+the target space is finite-dimensional over the reals. No additional
+zero-count estimate is required at this point. -/
+theorem centeredWeight_hasSum {C : ℂ} (hh : HadamardContract C) :
+    HasSum centeredWeight (rawMoment 0) := by
+  have h := (germ_hasSum_centered_near_zero hh).self_of_nhds
+  rw [← raw_zero_is_germ] at h
+  simpa [centeredWeight, centeredDen] using h
+
+theorem centeredWeight_norm_summable {C : ℂ} (hh : HadamardContract C) :
+    Summable (fun ρ : XiZero => ‖centeredWeight ρ‖) :=
+  summable_norm_iff.mpr (centeredWeight_hasSum hh).summable
+
+theorem centered_resolvent_term (ρ : XiZero) (w : ℂ) :
+    centeredWeight ρ / (1-w*centeredNode ρ) =
+      (multiplicity ρ : ℂ) / (2*(1-w-(ρ.1-(1/2 : ℂ))^2)) := by
+  let d := centeredDen ρ
+  have hd : d ≠ 0 := centeredDen_ne_zero ρ
+  have he : 1-w-(ρ.1-(1/2 : ℂ))^2 = d-w := by dsimp [d, centeredDen]; ring
+  change (multiplicity ρ : ℂ) / (2*d) / (1-w*d⁻¹) = _
+  rw [he]
+  have hfactor : 1-w*d⁻¹ = (d-w)/d := by
+    field_simp [hd] <;> ring
+  rw [hfactor]
+  by_cases hz : d-w = 0
+  · simp [hz]
+  · field_simp [hd, hz] <;> ring
+
+theorem germ_centered_resolvent {C : ℂ} (hh : HadamardContract C) :
+    germ =ᶠ[𝓝 (0 : ℂ)]
+      GrammyAndPrimes.AtomicSeries.resolvent centeredWeight centeredNode := by
+  filter_upwards [germ_hasSum_centered_near_zero hh] with w hw
+  change germ w = ∑' ρ : XiZero, centeredWeight ρ / (1-w*centeredNode ρ)
+  simp_rw [centered_resolvent_term]
+  exact hw.tsum_eq.symm
+
+/-- All exact prime-side coefficients, conditional solely on the
+specified Hadamard theorem, with no RH or finite cutoff assumption. -/
+theorem rawMoment_centered_all {C : ℂ} (hh : HadamardContract C) (n : ℕ) :
+    rawMoment n = GrammyAndPrimes.AtomicSeries.powerCoeff centeredWeight centeredNode n :=
+  GrammyAndPrimes.AtomicSeries.coefficients_of_germ centeredWeight centeredNode
+    (centeredWeight_norm_summable hh) centeredNode_norm_le
+    germ arithmeticSeries arithmeticSeries_valid (germ_centered_resolvent hh) n
+
+theorem centeredDen_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
+    centeredDen ρ = ((1+ρ.1.im^2 : ℝ) : ℂ) := by
+  have hre := xi_zero_line_of_rh hRH ρ.2
+  have hz : ρ.1-(1/2 : ℂ) = Complex.I*(ρ.1.im : ℂ) := by
+    apply Complex.ext <;> simp [Complex.sub_re, Complex.sub_im, hre]
+  unfold centeredDen
+  rw [hz, mul_pow, Complex.I_sq]
+  push_cast
+  ring
+
+theorem centeredNode_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
+    centeredNode ρ = (ordinateNode ρ : ℂ) := by
+  unfold centeredNode ordinateNode
+  rw [centeredDen_of_rh]
+  push_cast
+  rfl
+
+theorem centeredWeight_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
+    centeredWeight ρ = (ordinateWeight ρ : ℂ) := by
+  unfold centeredWeight ordinateWeight ordinateNode
+  rw [centeredDen_of_rh]
+  push_cast
+  ring
+
+/-- The precise positive real moment identity at every order. -/
+theorem rawMoment_ordinate_all {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) (n : ℕ) :
+    rawMoment n = ((∑' ρ : XiZero, ordinateWeight ρ * ordinateNode ρ^n : ℝ) : ℂ) := by
+  rw [rawMoment_centered_all hh n]
+  unfold GrammyAndPrimes.AtomicSeries.powerCoeff
+  rw [Complex.ofReal_tsum]
+  apply tsum_congr
+  intro ρ
+  rw [centeredWeight_of_rh hRH, centeredNode_of_rh hRH]
+  push_cast
+  rfl
+
+theorem rawMoment_real_of_rh {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) (n : ℕ) : (rawMoment n).im = 0 := by
+  rw [rawMoment_ordinate_all hh hRH]
+  simp
+
+#print axioms centeredDen_re_bound
+#print axioms centeredWeight_norm_summable
+#print axioms centered_resolvent_term
+#print axioms germ_centered_resolvent
+#print axioms rawMoment_centered_all
+#print axioms rawMoment_ordinate_all
+#print axioms rawMoment_real_of_rh
+
+end GrammyAndPrimes.ExactXiState
