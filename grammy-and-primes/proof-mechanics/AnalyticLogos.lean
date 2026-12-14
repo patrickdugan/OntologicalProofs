@@ -593,7 +593,9 @@ theorem multiplicity_pos (ρ : XiZero) : 0 < multiplicity ρ := by
 
 theorem xi_deriv_reflect (s : ℂ) : deriv xi (1-s) = -deriv xi s := by
   have h : HasDerivAt (fun z : ℂ => 1-z) (-1) s := by
-    simpa using (hasDerivAt_const s (1 : ℂ)).sub (hasDerivAt_id s)
+    have h := (hasDerivAt_const s (1 : ℂ)).sub (hasDerivAt_id s)
+    change HasDerivAt (fun z : ℂ => 1-z) (0-1) s at h
+    simpa only [zero_sub] using h
   have hd := ((xi_entire (1-s)).hasDerivAt.comp s h).deriv
   have he : (fun z : ℂ => xi (1-z)) = xi := funext xi_symm
   change deriv (fun z : ℂ => xi (1-z)) s = deriv xi (1-s) * (-1) at hd
@@ -678,9 +680,12 @@ theorem normalizer_re_positive {C : ℂ} (hh : HadamardContract C)
   have hpos (ρ : XiZero) :
       0 < (((multiplicity ρ : ℂ) *
         (1/((3/2 : ℂ)-ρ.1) - 1/((1-(3/2 : ℂ))-ρ.1))) / 4).re := by
-    rw [div_eq_mul_inv, Complex.mul_re]
-    norm_num
-    linarith [reflected_mass_term_pos ρ]
+    have he (z : ℂ) : (z / (4 : ℂ)).re = z.re / 4 := by
+      rw [div_eq_mul_inv, Complex.mul_re]
+      norm_num
+      <;> ring
+    rw [he]
+    exact div_pos (reflected_mass_term_pos ρ) (by norm_num)
   have hp := h.summable.tsum_pos (fun ρ => (hpos ρ).le) ρ₀ (hpos ρ₀)
   simpa only [h.tsum_eq] using hp
 
@@ -732,7 +737,7 @@ theorem reflected_term_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
       _ = (-2 : ℂ) / (((1 : ℂ) - Complex.I * (y : ℂ)) *
         ((-1 : ℂ) - Complex.I * (y : ℂ))) := by
         field_simp [ha, hb] <;> ring
-      _ = _ := by rw [hp]; ring
+      _ = _ := by rw [hp, div_neg, neg_div, neg_neg]
   have h1 : (3/2 : ℂ) - ρ.1 = 1 - Complex.I * (y : ℂ) := by rw [hr]; ring
   have h2 : (1-(3/2 : ℂ)) - ρ.1 = -1 - Complex.I * (y : ℂ) := by rw [hr]; ring
   rw [h1, h2, hdiff]
@@ -746,7 +751,7 @@ theorem normalizer_atoms_of_rh {C : ℂ} (hh : HadamardContract C)
     (hRH : RiemannHypothesis) :
     HasSum (fun ρ : XiZero => (ordinateWeight ρ : ℂ)) (rawMoment 0) := by
   apply (reflected_normalizer_hasSum hh).congr_fun
-  exact reflected_term_of_rh hRH
+  exact fun ρ => (reflected_term_of_rh hRH ρ).symm
 
 theorem normalizer_real_of_rh {C : ℂ} (hh : HadamardContract C)
     (hRH : RiemannHypothesis) : (rawMoment 0).im = 0 := by
@@ -819,7 +824,7 @@ theorem germ_hasSum_centered {C : ℂ} (hh : HadamardContract C)
     rw [e1, e2]
     change (multiplicity ρ : ℂ) / (2*(1-w-z^2)) =
       (multiplicity ρ : ℂ) * (1/(u-z) - 1/(-u-z)) / (4*u)
-    rw [← mul_div_assoc, reflected_kernel u z hu ha hb, hu2, div_eq_mul_inv, one_div]
+    rw [mul_div_assoc, reflected_kernel u z hu ha hb, hu2, div_eq_mul_inv, one_div]
   · change germ w = (2 * (deriv xi (point w) / xi (point w))) / (4*u)
     unfold germ
     change (deriv xi (point w) / xi (point w)) / (2*u) =
