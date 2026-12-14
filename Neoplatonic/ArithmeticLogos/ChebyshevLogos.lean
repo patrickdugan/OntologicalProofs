@@ -83,7 +83,7 @@ theorem cayley_involutive (z : ℂ) (hz : 1+z ≠ 0) :
   have h' : 1-cayley z = 2*z/(1+z) := by
     unfold cayley
     field_simp [hz] <;> ring
-  conv_lhs => unfold cayley
+  change (1-cayley z)/(1+cayley z) = z
   rw [h,h']
   field_simp [hz] <;> ring
 
@@ -242,5 +242,214 @@ theorem rh_of_diskMoment_bound (K : ℝ)
 #print axioms rh_of_disk_extension
 #print axioms rh_of_diskSeries_radius
 #print axioms rh_of_diskMoment_bound
+
+end GrammyAndPrimes.ChebyshevLogos
+
+
+namespace GrammyAndPrimes.ChebyshevLogos
+open Polynomial Complex Filter Set
+open scoped Polynomial Topology NNReal ENNReal
+open GrammyAndPrimes.ExactXiState
+
+/-- Cayley roots of the centered-square spectral coordinate. -/
+def centered (ρ : XiZero) : ℂ := ρ.1-(1/2 : ℂ)
+def rootA (ρ : XiZero) : ℂ := cayley (centered ρ)
+def rootB (ρ : XiZero) : ℂ := cayley (-centered ρ)
+
+theorem centered_re_interval (ρ : XiZero) :
+    -(1/2 : ℝ) < (centered ρ).re ∧ (centered ρ).re < 1/2 := by
+  obtain ⟨hl,hu⟩ := xi_zero_strip ρ
+  simp [centered, Complex.sub_re]
+  constructor <;> linarith
+
+private theorem one_add_ne_of_strip (z : ℂ) (hz : -(1/2 : ℝ) < z.re) :
+    1+z ≠ 0 := by
+  intro h
+  have he := congrArg Complex.re h
+  simp at he
+  linarith
+
+theorem roots_product (ρ : XiZero) : rootA ρ * rootB ρ = 1 := by
+  let z := centered ρ
+  have ha := one_add_ne_of_strip z (centered_re_interval ρ).1
+  have hb : 1-z ≠ 0 := by
+    have h : -(1/2 : ℝ) < (-z).re := by
+      rw [Complex.neg_re]
+      linarith [(centered_re_interval ρ).2]
+    simpa [sub_eq_add_neg] using one_add_ne_of_strip (-z) h
+  change (1-z)/(1+z)*((1-(-z))/(1+(-z))) = 1
+  rw [sub_neg_eq_add, ← sub_eq_add_neg]
+  field_simp [ha,hb]
+
+theorem roots_sum (ρ : XiZero) : rootA ρ + rootB ρ = 4*centeredNode ρ-2 := by
+  let z := centered ρ
+  have ha := one_add_ne_of_strip z (centered_re_interval ρ).1
+  have hb : 1-z ≠ 0 := by
+    have h : -(1/2 : ℝ) < (-z).re := by
+      rw [Complex.neg_re]
+      linarith [(centered_re_interval ρ).2]
+    simpa [sub_eq_add_neg] using one_add_ne_of_strip (-z) h
+  have hd : 1-z^2 ≠ 0 := centeredDen_ne_zero ρ
+  change (1-z)/(1+z)+(1-(-z))/(1+(-z)) = 4*(1-z^2)⁻¹-2
+  rw [sub_neg_eq_add, ← sub_eq_add_neg]
+  field_simp [ha,hb,hd] <;> ring
+
+theorem root_norm_le_three (z : ℂ) (hz : -(1/2 : ℝ) < z.re) :
+    ‖cayley z‖ ≤ 3 := by
+  have hn := one_add_ne_of_strip z hz
+  unfold cayley
+  rw [norm_div]
+  apply (div_le_iff₀ (norm_pos_iff.mpr hn)).mpr
+  rw [← sq_le_sq₀ (norm_nonneg _) (by positivity), mul_pow,
+    Complex.sq_norm, Complex.sq_norm]
+  simp only [Complex.normSq_apply, Complex.sub_re, Complex.add_re,
+    Complex.sub_im, Complex.add_im, Complex.one_re, Complex.one_im]
+  have h := mul_nonneg (show 0 ≤ z.re+1/2 by linarith)
+    (show 0 ≤ z.re+2 by linarith)
+  nlinarith [sq_nonneg z.im]
+
+theorem rootA_bound (ρ : XiZero) : ‖rootA ρ‖ ≤ 4 :=
+  (root_norm_le_three _ (centered_re_interval ρ).1).trans (by norm_num)
+
+theorem rootB_bound (ρ : XiZero) : ‖rootB ρ‖ ≤ 4 := by
+  apply (root_norm_le_three _ ?_).trans (by norm_num)
+  rw [Complex.neg_re]
+  linarith [(centered_re_interval ρ).2]
+
+theorem cayley_norm_one_of_re_zero (z : ℂ) (hz : z.re = 0) :
+    ‖cayley z‖ = 1 := by
+  have hn := one_add_ne_of_strip z (by rw [hz]; norm_num)
+  have he : ‖1-z‖ = ‖1+z‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [Complex.sq_norm, Complex.sq_norm]
+    simp [Complex.normSq_apply, Complex.sub_re, Complex.add_re,
+      Complex.sub_im, Complex.add_im, hz]
+  unfold cayley
+  rw [norm_div, he, div_self (norm_ne_zero_iff.mpr hn)]
+
+theorem roots_norm_one_of_rh (hRH : RiemannHypothesis) (ρ : XiZero) :
+    ‖rootA ρ‖ = 1 ∧ ‖rootB ρ‖ = 1 := by
+  have h : (centered ρ).re = 0 := by
+    simp [centered, Complex.sub_re, xi_zero_line_of_rh hRH ρ.2]
+  exact ⟨cayley_norm_one_of_re_zero _ h,
+    cayley_norm_one_of_re_zero _ (by simp [Complex.neg_re,h])⟩
+
+/-- The finite polynomial transformation of the raw arithmetic data. -/
+def traceMoment (n : ℕ) : ℂ :=
+  GrammyAndPrimes.IntervalAlgebra.coefficientFunctional rawMoment
+    (shifted n).toFinsupp.coeff
+
+private theorem eval_family_summable {C : ℂ} (hh : HadamardContract C)
+    (p : Polynomial ℂ) :
+    Summable (fun ρ : XiZero => centeredWeight ρ * p.eval (centeredNode ρ)) := by
+  obtain ⟨K,hK⟩ := (isCompact_closedBall (0 : ℂ) 2).exists_bound_of_continuousOn
+    p.continuous.continuousOn
+  apply Summable.of_norm_bounded ((centeredWeight_norm_summable hh).mul_right K)
+  intro ρ
+  rw [norm_mul]
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+  apply hK
+  simpa [Metric.mem_closedBall,dist_eq_norm] using centeredNode_norm_le ρ
+
+theorem polynomial_from_centered_sum {C : ℂ} (hh : HadamardContract C)
+    (p : Polynomial ℂ) :
+    GrammyAndPrimes.IntervalAlgebra.coefficientFunctional rawMoment p.toFinsupp.coeff =
+      ∑' ρ : XiZero, centeredWeight ρ * p.eval (centeredNode ρ) := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    rw [Polynomial.toFinsupp_add, AddMonoidAlgebra.coeff_add, map_add, hp, hq]
+    simp only [Polynomial.eval_add,mul_add]
+    exact ((eval_family_summable hh p).tsum_add (eval_family_summable hh q)).symm
+  | monomial n c =>
+    rw [Polynomial.toFinsupp_monomial, AddMonoidAlgebra.coeff_single,
+      GrammyAndPrimes.IntervalAlgebra.coefficientFunctional_single,
+      rawMoment_centered_all hh n]
+    unfold GrammyAndPrimes.AtomicSeries.powerCoeff
+    rw [← tsum_mul_left]
+    apply tsum_congr
+    intro ρ
+    rw [Polynomial.eval_monomial]
+    ring
+
+/-- Exact all-order equality of finite Chebyshev transforms and paired
+Cayley powers, including complex off-line nodes. -/
+theorem traceMoment_spectral {C : ℂ} (hh : HadamardContract C) (n : ℕ) :
+    traceMoment n = ∑' ρ : XiZero, centeredWeight ρ *
+      ((rootA ρ)^n+(rootB ρ)^n)/2 := by
+  unfold traceMoment
+  rw [polynomial_from_centered_sum hh]
+  apply tsum_congr
+  intro ρ
+  rw [shifted_eval_two_roots _ _ _ (roots_product ρ) (roots_sum ρ)]
+  ring
+
+theorem traceMoment_bound {C : ℂ} (hh : HadamardContract C)
+    (K : ℝ) (hK : 0 ≤ K)
+    (ha : ∀ ρ : XiZero, ‖rootA ρ‖ ≤ K)
+    (hb : ∀ ρ : XiZero, ‖rootB ρ‖ ≤ K) (n : ℕ) :
+    ‖traceMoment n‖ ≤ (∑' ρ : XiZero, ‖centeredWeight ρ‖)*K^n := by
+  rw [traceMoment_spectral hh]
+  apply tsum_of_norm_bounded ((centeredWeight_norm_summable hh).hasSum.mul_right (K^n))
+  intro ρ
+  rw [norm_div,norm_mul]
+  have he : ‖(2 : ℂ)‖ = 2 := by norm_num
+  rw [he]
+  have h1 := pow_le_pow_left₀ (norm_nonneg _) (ha ρ) n
+  have h2 := pow_le_pow_left₀ (norm_nonneg _) (hb ρ) n
+  have hc : ‖(rootA ρ)^n+(rootB ρ)^n‖ ≤ 2*K^n := by
+    calc
+      _ ≤ ‖(rootA ρ)^n‖+‖(rootB ρ)^n‖ := norm_add_le _ _
+      _ ≤ 2*K^n := by rw [norm_pow,norm_pow]; linarith
+  rw [div_le_iff₀ (by norm_num : (0:ℝ)<2)]
+  nlinarith [mul_le_mul_of_nonneg_left hc (norm_nonneg (centeredWeight ρ))]
+
+theorem centered_mass_norm_of_rh {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) :
+    (∑' ρ : XiZero, ‖centeredWeight ρ‖) = ‖rawMoment 0‖ := by
+  have h : (fun ρ : XiZero => ‖centeredWeight ρ‖) = ordinateWeight := by
+    funext ρ
+    rw [centeredWeight_of_rh hRH, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg (ordinateWeight_pos ρ).le]
+  rw [h]
+  have he := (normalizer_atoms_of_rh hh hRH).tsum_eq
+  rw [← Complex.ofReal_tsum] at he
+  rw [← he, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg]
+  exact tsum_nonneg (fun ρ => (ordinateWeight_pos ρ).le)
+
+theorem traceMoment_sharp_of_rh {C : ℂ} (hh : HadamardContract C)
+    (hRH : RiemannHypothesis) (n : ℕ) : ‖traceMoment n‖ ≤ ‖rawMoment 0‖ := by
+  have h := traceMoment_bound hh 1 zero_le_one
+    (fun ρ => (roots_norm_one_of_rh hRH ρ).1.le)
+    (fun ρ => (roots_norm_one_of_rh hRH ρ).2.le) n
+  simpa [centered_mass_norm_of_rh hh hRH] using h
+
+/-- The formal finite-coefficient sequence has positive analytic
+radius even before RH. The safe radius here is 1/4. -/
+def traceSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
+  fun n => ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (traceMoment n)
+
+theorem traceSeries_radius {C : ℂ} (hh : HadamardContract C) :
+    ((1/4 : ℝ≥0) : ℝ≥0∞) ≤ traceSeries.radius := by
+  apply traceSeries.le_radius_of_bound (∑' ρ : XiZero, ‖centeredWeight ρ‖)
+  intro n
+  change ‖ContinuousMultilinearMap.mkPiRing ℂ (Fin n) (traceMoment n)‖ *
+    ((1/4 : ℝ≥0) : ℝ)^n ≤ _
+  rw [ContinuousMultilinearMap.norm_mkPiRing]
+  calc
+    _ ≤ ((∑' ρ : XiZero, ‖centeredWeight ρ‖)*(4:ℝ)^n) *
+        ((1/4 : ℝ≥0) : ℝ)^n :=
+      mul_le_mul_of_nonneg_right (traceMoment_bound hh 4 (by norm_num)
+        rootA_bound rootB_bound n) (by positivity)
+    _ = _ := by rw [mul_assoc, ← mul_pow]; norm_num
+
+#print axioms roots_product
+#print axioms roots_sum
+#print axioms root_norm_le_three
+#print axioms roots_norm_one_of_rh
+#print axioms polynomial_from_centered_sum
+#print axioms traceMoment_spectral
+#print axioms traceMoment_bound
+#print axioms traceMoment_sharp_of_rh
+#print axioms traceSeries_radius
 
 end GrammyAndPrimes.ChebyshevLogos
