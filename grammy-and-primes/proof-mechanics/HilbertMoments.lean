@@ -244,35 +244,35 @@ open scoped Polynomial BigOperators
 /-- Every product X^a(1-X)^b is positive under the two localizers.
 The odd/odd case follows from X(1-X)=X(1-X)^2+(1-X)X^2. -/
 theorem mixed_powers_nonneg {L : Poly →ₗ[ℝ] ℝ} (h : Localizers L)
-    (a b : ℕ) : 0 ≤ L (X ^ a * (1 - X) ^ b) := by
+    (a b : ℕ) : 0 ≤ L ((X : Poly) ^ a * (1 - (X : Poly)) ^ b) := by
   obtain ⟨i, hi | hi⟩ := Nat.even_or_odd' a
   all_goals obtain ⟨j, hj | hj⟩ := Nat.even_or_odd' b
   · have ha : a = i + i := by omega
     have hb : b = j + j := by omega
     rw [ha, hb, pow_add, pow_add]
-    rw [show X ^ i * X ^ i * ((1 - X) ^ j * (1 - X) ^ j) =
-      (X ^ i * (1 - X) ^ j) * (X ^ i * (1 - X) ^ j) by ring]
+    rw [show (X : Poly) ^ i * (X : Poly) ^ i * ((1 - (X : Poly)) ^ j * (1 - (X : Poly)) ^ j) =
+      ((X : Poly) ^ i * (1 - (X : Poly)) ^ j) * ((X : Poly) ^ i * (1 - (X : Poly)) ^ j) by ring]
     exact gram_nonneg h _
   · have ha : a = i + i := by omega
     have hb : b = j + j + 1 := by omega
     rw [ha, hb, pow_succ, pow_add, pow_add]
-    rw [show X ^ i * X ^ i * ((1 - X) ^ j * (1 - X) ^ j * (1 - X)) =
-      (1 - X) * ((X ^ i * (1 - X) ^ j) * (X ^ i * (1 - X) ^ j)) by ring]
+    rw [show (X : Poly) ^ i * (X : Poly) ^ i * ((1 - (X : Poly)) ^ j * (1 - (X : Poly)) ^ j * (1 - (X : Poly))) =
+      (1 - (X : Poly)) * (((X : Poly) ^ i * (1 - (X : Poly)) ^ j) * ((X : Poly) ^ i * (1 - (X : Poly)) ^ j)) by ring]
     exact h.upper _
   · have ha : a = i + i + 1 := by omega
     have hb : b = j + j := by omega
     rw [ha, hb, pow_succ, pow_add, pow_add]
-    rw [show X ^ i * X ^ i * X * ((1 - X) ^ j * (1 - X) ^ j) =
-      X * ((X ^ i * (1 - X) ^ j) * (X ^ i * (1 - X) ^ j)) by ring]
+    rw [show (X : Poly) ^ i * (X : Poly) ^ i * (X : Poly) * ((1 - (X : Poly)) ^ j * (1 - (X : Poly)) ^ j) =
+      (X : Poly) * (((X : Poly) ^ i * (1 - (X : Poly)) ^ j) * ((X : Poly) ^ i * (1 - (X : Poly)) ^ j)) by ring]
     exact h.lower _
   · have ha : a = i + i + 1 := by omega
     have hb : b = j + j + 1 := by omega
     rw [ha, hb, pow_succ, pow_succ, pow_add, pow_add]
-    let p : Poly := X ^ i * (1 - X) ^ j
+    let p : Poly := (X : Poly) ^ i * (1 - (X : Poly)) ^ j
     have he :
-      X ^ i * X ^ i * X * ((1 - X) ^ j * (1 - X) ^ j * (1 - X)) =
-        X * (((1 - X) * p) * ((1 - X) * p)) +
-        (1 - X) * ((X * p) * (X * p)) := by
+      (X : Poly) ^ i * (X : Poly) ^ i * (X : Poly) * ((1 - (X : Poly)) ^ j * (1 - (X : Poly)) ^ j * (1 - (X : Poly))) =
+        (X : Poly) * (((1 - (X : Poly)) * p) * ((1 - (X : Poly)) * p)) +
+        (1 - (X : Poly)) * (((X : Poly) * p) * ((X : Poly) * p)) := by
       dsimp [p]
       ring
     rw [he, map_add]
