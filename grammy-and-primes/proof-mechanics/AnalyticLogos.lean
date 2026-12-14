@@ -1,6 +1,6 @@
 import Neoplatonic.RH
 import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Complex.Convex
 import Mathlib.Tactic
 
 /-!
@@ -21,25 +21,8 @@ open scoped Topology
 
 /-- The natural domain in the squared coordinate v: remove the closed
 negative real ray. It is star-convex about 1. -/
-theorem slit_star : StarConvex ℝ (1 : ℂ) Complex.slitPlane := by
-  intro z hz a b ha hb hab
-  rw [Complex.mem_slitPlane_iff] at hz ⊢
-  by_cases hzero : b = 0
-  · left
-    have ha1 : a = 1 := by linarith
-    simp [hzero, ha1]
-  · have hbpos : 0 < b := lt_of_le_of_ne hb (Ne.symm hzero)
-    rcases hz with hz | hz
-    · left
-      have hre : (a • (1 : ℂ) + b • z).re = a + b * z.re := by
-        simp [Complex.add_re, RCLike.smul_re]
-      rw [hre]
-      exact add_pos_of_nonneg_of_pos ha (mul_pos hbpos hz)
-    · right
-      have him : (a • (1 : ℂ) + b • z).im = b * z.im := by
-        simp [Complex.add_im, RCLike.smul_im]
-      rw [him]
-      exact mul_ne_zero hzero hz
+theorem slit_star : StarConvex ℝ (1 : ℂ) Complex.slitPlane :=
+  Complex.starConvex_one_slitPlane
 
 theorem slit_preconnected : IsPreconnected Complex.slitPlane :=
   (slit_star.isPathConnected Complex.one_mem_slitPlane).isConnected.isPreconnected
