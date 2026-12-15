@@ -13,3 +13,4 @@ import Neoplatonic.GroundKernel
 import Neoplatonic.GodelScott
 import Neoplatonic.GodelAnderson
 import Neoplatonic.GodelGrounding
+import Neoplatonic.ArithmeticLogos.ChebyshevLogos

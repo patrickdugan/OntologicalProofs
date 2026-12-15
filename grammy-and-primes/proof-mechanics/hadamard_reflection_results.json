@@ -1,0 +1,14 @@
+{
+  "scope": "exact synthetic centered spectra; not zeta zero data or a test of RH",
+  "spectra": 6,
+  "reflectedTerms": 165,
+  "reflectedSums": 60,
+  "massTerms": 33,
+  "reality": 108,
+  "majorants": 66,
+  "seriesChecks": 90,
+  "positivityChecks": 126,
+  "tailChecks": 306,
+  "centralChecks": 1,
+  "total": 955
+}

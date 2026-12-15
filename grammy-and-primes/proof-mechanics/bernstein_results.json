@@ -1,0 +1,12 @@
+{
+  "scope": "exact rational synthetic Bernstein measures; not an RH test",
+  "models": 4,
+  "mass": 40,
+  "nonneg": 468,
+  "difference": 468,
+  "factorial": 260,
+  "secondMoment": 36,
+  "resolventBounds": 320,
+  "negativeControls": 1,
+  "maxGrid": 32
+}

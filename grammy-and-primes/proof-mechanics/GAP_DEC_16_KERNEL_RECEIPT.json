@@ -1,0 +1,1352 @@
+{
+  "phase": "GAP-DEC-16",
+  "scope": "successful integrated CI receipt for GAP-DEC-15; no proof of RH",
+  "verified_head": "394b5cc01fb3e18553543b9fb926a663d7e251eb",
+  "workflow_run": 49398209044,
+  "job_id": 152040526373,
+  "conclusion": "success",
+  "upstream_pin": "0e52d7b1a83fb548f6395546828a923a2e3d9627",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "merge_checkout_line": "HEAD is now at 4c09ed8 Merge 394b5cc01fb3e18553543b9fb926a663d7e251eb into 520006b4611f549ad9f0501dfee250f4052ce7e4",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run leanprover/lean-action@v1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build existing Neoplatonic imports",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reproduce finite arithmetic tests",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify finite Möbius cancellation checkpoints",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check finite-field irreducibility controls",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check exact reflection positivity and negative controls",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check divisor Gram forms and Mobius inverses",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check Logos projection controls and centered prime measure",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check root defect rank, amplification and spectral controls",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check cyclotomic descent and exact norm budgets",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check prime-defined moment and hidden-sector controls",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check completion bounds and multiple-zero order obstruction",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile every new Lean script and report all errors",
+      "conclusion": "success"
+    },
+    {
+      "name": "Replay pinned Schoenfeld and actual xi bridges",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "total_axiom_report_occurrences": 600,
+  "distinct_reported_declarations": 252,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "headline_reports": {
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_sharp_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_unique_concrete_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_polynomial_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_diskMoment_eq_traceMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_trace_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_bounded_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_unit_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_reported_declarations": {
+    "GrammyAndPrimes.AnalyticLogos.finite_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.no_zero_of_logderivative_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.re_zero_of_square_outside_slit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.rh_of_actual_xi_squared_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.rh_of_slit_logderivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.rh_of_xi_right_logderivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.slit_preconnected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.slit_star": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.slit_zero_free_of_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AnalyticLogos.xi_zero_of_critical_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.arithmetic_expansion_with_two_roots": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.contrast_evaluates": [
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.contrast_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.contrast_norm": [
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.contrast_transport_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.evaluation_detects_contrast": [
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.evaluation_preserves_mul": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.invariant_cocycle_zero": [
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.mul_assoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.norm_conjugate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.norm_is_determinant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.norm_multiplicative": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.norm_scaled": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.one_root": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.rh_expansion_with_two_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.root_ne_one": [
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.symmetric_scalar_annihilates_contrast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.tagged_contrast_norm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.two_root_common_effect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.two_root_no_first": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ArithmeticDescent.two_root_wf": [],
+    "GrammyAndPrimes.ArithmeticDescent.zero_root": [
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.eval_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.exists_normalized_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.functional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.functional_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.mass_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.normalized_localizers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.ordinate_node_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.ordinate_weight_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.raw_le_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.raw_mono_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.raw_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.raw_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicMoments.raw_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicSeries.coefficients_of_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicSeries.double_series_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicSeries.powerCoeff_norm_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.AtomicSeries.resolvent_powerSeries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.cayley_involutive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.cayley_norm_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.diskGerm_analytic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.diskGerm_warp_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.diskMoment_eq_traceMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.polynomial_from_centered_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.rh_iff_bounded_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.rh_iff_trace_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.rh_iff_unit_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.rh_of_disk_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.rh_of_diskMoment_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.rh_of_diskSeries_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.root_norm_le_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.roots_norm_one_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.roots_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.roots_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.shifted_eval_two_roots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.trace_hasSum_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.trace_warp_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.traceMoment_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.traceMoment_sharp_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.traceMoment_spectral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.traceSeries_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.two_root_generating_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ChebyshevLogos.warp_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.DivisorGram.divisor_energy_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.DivisorGram.two_point_divisor_energy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.DivisorGram.unit_amplitude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.arithmeticSeries_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.arithmeticSeries_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.atomicMass_eq_rawMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.atomicRaw_eq_rawMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.centered_resolvent_term": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.centeredDen_re_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.centeredWeight_norm_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.germ_analytic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.germ_centered_resolvent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.germ_hasSum_centered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.germ_hasSum_centered_near_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.germ_prime_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.germ_xi_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.initial_model_of_hadamard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.multiplicity_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.normalized_state_of_hadamard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.normalizer_atoms_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.normalizer_re_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.normalizer_real_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.ordinate_weights_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_diskMoment_eq_traceMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_polynomial_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_bounded_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_concrete_interval_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_sharp_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_trace_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_rh_iff_unit_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_unique_concrete_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_xi_all_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_xi_hadamard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_xi_initial_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_xi_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_xi_normalizer_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.pinned_xi_positive_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.polynomial_witness_of_not_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.prime_germ_extension_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.primeSeries_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.raw_zero_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rawMoment_centered_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rawMoment_ordinate_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rawMoment_real_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.reflected_hadamard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.reflected_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.reflected_mass_term_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.reflected_term_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_iff_concrete_interval_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_iff_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_iff_prime_germ_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_iff_sharp_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_of_exact_interval_resolvent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_of_exact_moment_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.rh_of_prime_germ_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.sqrt_re_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.unique_concrete_state_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_completed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_critical_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_deriv_reflect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_entire": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_eq_pinned_xi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_log_prime": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_nonempty_of_hadamard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_zero_line_of_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ExactXiState.xi_zero_strip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.GroundingBridge.arithmetic_copy_faithful": [
+      "propext"
+    ],
+    "GrammyAndPrimes.GroundingBridge.arithmetic_to_ground": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.GroundingBridge.disjoint_no_first_principle": [
+      "propext"
+    ],
+    "GrammyAndPrimes.GroundingBridge.disjointPrior_wf": [],
+    "GrammyAndPrimes.GroundingBridge.firstPrinciple_of_universal_ancestor": [],
+    "GrammyAndPrimes.HilbertMoments.arithmetic_root_class": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.bernstein_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.bernstein_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.bernstein_second_factorial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.bernstein_weight_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.completeModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.embeds_trans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.equal_observation_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.existsUnique_pointed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.gram_cauchy_schwarz": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.gram_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.gram_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.localizers_iff_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.localizers_iff_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.localizers_of_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.lower_le_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.mixed_powers_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.model_moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.model_orbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.model_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.null_shift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.pointed_preserves_observations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.shift_gram_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.universalMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.universalMap_intertwines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.universalMap_obs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.universalMap_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.universalMap_surjective_of_dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.HilbertMoments.universalMap_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.coordinate_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.eval_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.eval_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.eval_summable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.evalCLM_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.evalLinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.exact_on_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.exists_extension_of_polynomial_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.polynomial_bound_of_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.polynomialEval_dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.polynomialStarAlgebra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.polynomialStarAlgebra_separates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.IntervalAlgebra.unique_extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.creation_of_spectral_logos_implies_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.ordinate_forgets_real_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.projection_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.real_parametrization_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.rh_failure_rejects_creation_bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.rh_iff_full_real_parametrization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.rh_iff_real_spectral_coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.spectral_coordinate_im": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.spectral_coordinate_real_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.spectral_logos_implies_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.LogosQuasicrystal.symmetric_complete_spectrum_implies_rh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.complex_pair_negative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.diagonal_anti_orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.embed_bijective_of_generated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.embed_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.embed_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.embed_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.eval_eq_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.hullOp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.intertwines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.isolated_above_one_negative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.localizers_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.lower_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.observed_distance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.MomentLogos.upper_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.certificate_forces_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.contrast_separates": [
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.imported_schoenfeld": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.log_sq_le_four_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.no_split_of_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.power_envelope_of_schoenfeld": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.rh_unique_first_principle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.rh_unique_first_principle_imported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.split_ledger_iff_no_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.split_ledger_iff_unique_first_principle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ProofMechanics.unique_first_principle_of_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.common_root_scott_a6_with_negative_reflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.gram_realization_forces_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.invariant_test_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.negative_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.ordinary_norm_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.positive_forces_alignment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.positive_iff_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.positive_on_separating_tests_forces_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.shrinking_odd_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.swap_involutive": [],
+    "GrammyAndPrimes.ReflectionPositivity.swap_negative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.symmetric_tests_miss_negative_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ReflectionPositivity.zero_weights_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.germ_of_matching_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.interval_of_positive_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.moment_coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.positive_contraction_resolvent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.reciprocal_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.scalar_analytic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.scalar_has_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.scaled_moment_coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GrammyAndPrimes.ResolventLogos.unit_on_slit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Neoplatonic.GroundKernel.normalized_kernel_splits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Neoplatonic.GroundKernel.remainder_support_iff_common_ground": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Neoplatonic.GroundKernel.remainder_support_iff_not_coprime": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Neoplatonic.GroundKernel.universal_is_rank_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "nonstandard_axiom_reports": []
+}

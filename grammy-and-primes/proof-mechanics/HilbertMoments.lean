@@ -1,0 +1,39 @@
+import Neoplatonic.ArithmeticLogos.HilbertMoments
+
+/-! Compatibility entry point. Canonical source moved to the ordinary
+Neoplatonic/ArithmeticLogos library so its theorems can be composed. -/
+
+#print axioms GrammyAndPrimes.HilbertMoments.gram_split
+#print axioms GrammyAndPrimes.HilbertMoments.gram_nonneg
+#print axioms GrammyAndPrimes.HilbertMoments.lower_le_gram
+#print axioms GrammyAndPrimes.HilbertMoments.gram_cauchy_schwarz
+#print axioms GrammyAndPrimes.HilbertMoments.shift_gram_le
+#print axioms GrammyAndPrimes.HilbertMoments.null_shift
+#print axioms GrammyAndPrimes.HilbertMoments.completeModel
+#print axioms GrammyAndPrimes.HilbertMoments.localizers_of_model
+#print axioms GrammyAndPrimes.HilbertMoments.localizers_iff_model
+#print axioms GrammyAndPrimes.HilbertMoments.model_unit
+#print axioms GrammyAndPrimes.HilbertMoments.model_moment
+#print axioms GrammyAndPrimes.HilbertMoments.model_orbit
+#print axioms GrammyAndPrimes.HilbertMoments.mixed_powers_nonneg
+#print axioms GrammyAndPrimes.HilbertMoments.bernstein_weight_nonneg
+#print axioms GrammyAndPrimes.HilbertMoments.bernstein_mass
+#print axioms GrammyAndPrimes.HilbertMoments.bernstein_first
+#print axioms GrammyAndPrimes.HilbertMoments.bernstein_second_factorial
+#print axioms GrammyAndPrimes.HilbertMoments.equal_observation_norm
+#print axioms GrammyAndPrimes.HilbertMoments.universalMap
+#print axioms GrammyAndPrimes.HilbertMoments.universalMap_obs
+#print axioms GrammyAndPrimes.HilbertMoments.universalMap_intertwines
+#print axioms GrammyAndPrimes.HilbertMoments.pointed_preserves_observations
+#print axioms GrammyAndPrimes.HilbertMoments.universalMap_unique
+#print axioms GrammyAndPrimes.HilbertMoments.existsUnique_pointed
+#print axioms GrammyAndPrimes.HilbertMoments.universalMap_range
+#print axioms GrammyAndPrimes.HilbertMoments.universalMap_surjective_of_dense
+#print axioms GrammyAndPrimes.HilbertMoments.localizers_iff_initial
+#print axioms GrammyAndPrimes.HilbertMoments.embeds_trans
+#print axioms GrammyAndPrimes.HilbertMoments.arithmetic_root_class
+#print axioms GrammyAndPrimes.GroundingBridge.firstPrinciple_of_universal_ancestor
+#print axioms GrammyAndPrimes.GroundingBridge.arithmetic_to_ground
+#print axioms GrammyAndPrimes.GroundingBridge.disjointPrior_wf
+#print axioms GrammyAndPrimes.GroundingBridge.disjoint_no_first_principle
+#print axioms GrammyAndPrimes.GroundingBridge.arithmetic_copy_faithful

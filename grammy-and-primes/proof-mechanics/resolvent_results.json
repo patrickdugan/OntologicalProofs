@@ -1,0 +1,12 @@
+{
+  "scope": "exact rational complex finite-spectrum controls, not a test of RH",
+  "slitChecks": 255,
+  "inverseChecks": 136,
+  "remainderChecks": 544,
+  "boundaryControls": 16,
+  "momentEqualityChecks": 299,
+  "momentSeparationChecks": 23,
+  "resolventSeparationChecks": 115,
+  "productIdentityChecks": 115,
+  "maxMatchedOrder": 23
+}

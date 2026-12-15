@@ -1,0 +1,16 @@
+{
+  "scope": "synthetic exact rational complex spectra; not a computation of zeta zeros",
+  "suites": 5,
+  "derivativeChecks": 125,
+  "gramChecks": 1080,
+  "psdChecks": 21,
+  "negativeWitnessChecks": 5,
+  "interpolationChecks": 13,
+  "hiddenMinorChecks": 12,
+  "doubledChecks": 50,
+  "hiddenPairWitnessDegree": 6,
+  "exteriorWitnessDegree": 5,
+  "offAxisGram": "-116985024/540285749",
+  "hiddenOffAxisGram": "-1827891/6614073828125000001827891",
+  "exteriorUpperGram": "-1989/31432"
+}

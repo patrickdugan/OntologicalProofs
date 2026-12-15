@@ -1,0 +1,70 @@
+import Neoplatonic.ArithmeticLogos.ChebyshevLogos
+
+/-! Compatibility entry point. Canonical source moved to the ordinary
+Neoplatonic/ArithmeticLogos library so its theorems can be composed. -/
+
+#print axioms GrammyAndPrimes.AnalyticLogos.slit_star
+#print axioms GrammyAndPrimes.AnalyticLogos.slit_preconnected
+#print axioms GrammyAndPrimes.AnalyticLogos.finite_order
+#print axioms GrammyAndPrimes.AnalyticLogos.no_zero_of_logderivative_germ
+#print axioms GrammyAndPrimes.AnalyticLogos.slit_zero_free_of_extension
+#print axioms GrammyAndPrimes.AnalyticLogos.re_zero_of_square_outside_slit
+#print axioms GrammyAndPrimes.AnalyticLogos.rh_of_slit_logderivative
+#print axioms GrammyAndPrimes.ExactXiState.xi_zero_line_of_rh
+#print axioms GrammyAndPrimes.ExactXiState.sqrt_re_positive
+#print axioms GrammyAndPrimes.ExactXiState.prime_germ_extension_of_rh
+#print axioms GrammyAndPrimes.ExactXiState.rh_iff_prime_germ_extension
+#print axioms GrammyAndPrimes.ExactXiState.rh_of_exact_moment_extension
+#print axioms GrammyAndPrimes.ExactXiState.xi_entire
+#print axioms GrammyAndPrimes.ExactXiState.xi_symm
+#print axioms GrammyAndPrimes.ExactXiState.xi_completed
+#print axioms GrammyAndPrimes.ExactXiState.xi_critical_zero
+#print axioms GrammyAndPrimes.ExactXiState.germ_analytic
+#print axioms GrammyAndPrimes.ExactXiState.arithmeticSeries_valid
+#print axioms GrammyAndPrimes.ExactXiState.arithmeticSeries_unique
+#print axioms GrammyAndPrimes.ExactXiState.xi_log_prime
+#print axioms GrammyAndPrimes.ExactXiState.germ_prime_identity
+#print axioms GrammyAndPrimes.ExactXiState.primeSeries_valid
+#print axioms GrammyAndPrimes.ExactXiState.germ_xi_identity
+#print axioms GrammyAndPrimes.ExactXiState.rh_of_prime_germ_extension
+#print axioms GrammyAndPrimes.ExactXiState.xi_zero_strip
+#print axioms GrammyAndPrimes.ExactXiState.multiplicity_pos
+#print axioms GrammyAndPrimes.ExactXiState.xi_deriv_reflect
+#print axioms GrammyAndPrimes.ExactXiState.reflected_hadamard
+#print axioms GrammyAndPrimes.ExactXiState.raw_zero_value
+#print axioms GrammyAndPrimes.ExactXiState.reflected_mass_term_pos
+#print axioms GrammyAndPrimes.ExactXiState.normalizer_re_positive
+#print axioms GrammyAndPrimes.ExactXiState.reflected_term_of_rh
+#print axioms GrammyAndPrimes.ExactXiState.normalizer_atoms_of_rh
+#print axioms GrammyAndPrimes.ExactXiState.normalizer_real_of_rh
+#print axioms GrammyAndPrimes.ExactXiState.ordinate_weights_summable
+#print axioms GrammyAndPrimes.ExactXiState.reflected_kernel
+#print axioms GrammyAndPrimes.ExactXiState.germ_hasSum_centered
+#print axioms GrammyAndPrimes.ExactXiState.germ_hasSum_centered_near_zero
+#print axioms GrammyAndPrimes.AtomicSeries.powerCoeff_norm_bound
+#print axioms GrammyAndPrimes.AtomicSeries.double_series_identity
+#print axioms GrammyAndPrimes.AtomicSeries.resolvent_powerSeries
+#print axioms GrammyAndPrimes.AtomicSeries.coefficients_of_germ
+#print axioms GrammyAndPrimes.ExactXiState.centeredDen_re_bound
+#print axioms GrammyAndPrimes.ExactXiState.centeredWeight_norm_summable
+#print axioms GrammyAndPrimes.ExactXiState.centered_resolvent_term
+#print axioms GrammyAndPrimes.ExactXiState.germ_centered_resolvent
+#print axioms GrammyAndPrimes.ExactXiState.rawMoment_centered_all
+#print axioms GrammyAndPrimes.ExactXiState.rawMoment_ordinate_all
+#print axioms GrammyAndPrimes.ExactXiState.rawMoment_real_of_rh
+#print axioms GrammyAndPrimes.ExactXiState.xi_two
+#print axioms GrammyAndPrimes.ExactXiState.xi_nonempty_of_hadamard
+
+-- Audit the composition as well as the analytic components.
+#print axioms GrammyAndPrimes.ExactXiState.initial_model_of_hadamard
+#print axioms GrammyAndPrimes.ExactXiState.rh_of_exact_interval_resolvent
+#print axioms GrammyAndPrimes.ExactXiState.rh_iff_concrete_interval_state
+
+#print axioms GrammyAndPrimes.ExactXiState.rh_iff_polynomial_bound
+#print axioms GrammyAndPrimes.ExactXiState.rh_iff_sharp_polynomial_bound
+#print axioms GrammyAndPrimes.ChebyshevLogos.shifted_eval_two_roots
+#print axioms GrammyAndPrimes.ChebyshevLogos.traceMoment_spectral
+#print axioms GrammyAndPrimes.ChebyshevLogos.trace_warp_germ
+#print axioms GrammyAndPrimes.ChebyshevLogos.diskMoment_eq_traceMoment
+#print axioms GrammyAndPrimes.ChebyshevLogos.rh_iff_trace_bound
+#print axioms GrammyAndPrimes.ChebyshevLogos.rh_iff_unit_radius

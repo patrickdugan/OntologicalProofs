@@ -1,0 +1,94 @@
+{
+  "scope": "exact algebraic synthetic tests; floating evaluation of written upper bounds is illustrative only; compensated bound assumes RH",
+  "checks": {
+    "laguerre": 768,
+    "derivative": 768,
+    "triangular": 65,
+    "sector": 48,
+    "highOrdinate": 168
+  },
+  "total": 1817,
+  "largestChebyshevCoefficientOneNorm": "4946041176255201878775086487573351061418968498177",
+  "bounds": [
+    {
+      "N": 1000000,
+      "n": 1,
+      "rawRadius": 0.0324,
+      "rawBound": "6.76357219e-1",
+      "conditionalCompensatedRadius": 0.0339,
+      "conditionalCompensatedBound": "2.71734375e-4"
+    },
+    {
+      "N": 1000000,
+      "n": 4,
+      "rawRadius": 0.1396,
+      "rawBound": "1.35122005e+3",
+      "conditionalCompensatedRadius": 0.1642,
+      "conditionalCompensatedBound": "4.14527662e-1"
+    },
+    {
+      "N": 1000000,
+      "n": 8,
+      "rawRadius": 0.2378,
+      "rawBound": "9.57879396e+5",
+      "conditionalCompensatedRadius": 0.4223,
+      "conditionalCompensatedBound": "7.10504992e+1"
+    },
+    {
+      "N": 1000000,
+      "n": 16,
+      "rawRadius": 0.2906,
+      "rawBound": "3.32643149e+10",
+      "conditionalCompensatedRadius": 0.747,
+      "conditionalCompensatedBound": "3.49060086e+3"
+    },
+    {
+      "N": 1000000,
+      "n": 32,
+      "rawRadius": 0.3127,
+      "rawBound": "6.16381318e+18",
+      "conditionalCompensatedRadius": 0.8795,
+      "conditionalCompensatedBound": "6.95008428e+4"
+    },
+    {
+      "N": 1000000000000,
+      "n": 1,
+      "rawRadius": 0.0173,
+      "rawBound": "2.36340904e-3",
+      "conditionalCompensatedRadius": 0.0176,
+      "conditionalCompensatedBound": "1.92415716e-9"
+    },
+    {
+      "N": 1000000000000,
+      "n": 4,
+      "rawRadius": 0.0754,
+      "rawBound": "3.14900188e+1",
+      "conditionalCompensatedRadius": 0.0782,
+      "conditionalCompensatedBound": "2.37556156e-5"
+    },
+    {
+      "N": 1000000000000,
+      "n": 8,
+      "rawRadius": 0.165,
+      "rawBound": "1.69720940e+5",
+      "conditionalCompensatedRadius": 0.1854,
+      "conditionalCompensatedBound": "9.75129130e-2"
+    },
+    {
+      "N": 1000000000000,
+      "n": 16,
+      "rawRadius": 0.2751,
+      "rawBound": "2.15737472e+10",
+      "conditionalCompensatedRadius": 0.5506,
+      "conditionalCompensatedBound": "6.18396649e+2"
+    },
+    {
+      "N": 1000000000000,
+      "n": 32,
+      "rawRadius": 0.3106,
+      "rawBound": "5.49487267e+18",
+      "conditionalCompensatedRadius": 0.8609,
+      "conditionalCompensatedBound": "5.25579048e+4"
+    }
+  ]
+}
